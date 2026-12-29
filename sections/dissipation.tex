@@ -1,0 +1,124 @@
+\subsection{Quadratic dissipation towards the steady set}\label{sec:dissipation}
+
+Under test \textup{(i)} of Theorem~\ref{th:uniform}, test \textup{(ii)} excludes even a single optimal passage between wells far from the ends. If we retain only \textup{(i)} and \textup{(iii)}, we can bound the integrated squared distance to the steady set while allowing such passages. For an admissible path put
+\[
+                \mathfrak D_{s,t}=\int_s^t
+                \dist_{H\times U}((y(v),u(v)),S)^2\,\de v .
+\]
+We use a storage function in the sense of a dissipation inequality on all admissible segments. The supremum of the negative integrated supply over free durations is the classical available storage construction, as in \cite[(13), Theorem 1 and Remark 3]{FKJB}.
+
+\begin{theorem}\label{th:dissipation}
+Suppose \(S\) is finite. The following properties are equivalent.
+\begin{enumerate}
+ \item \(\rho=m,\ \A=S_y\), and the strict frequency test holds at all wells.
+ \item For some \(\alpha>0\), every periodic pair of any period \(P>0\) satisfies
+ \begin{equation}\label{eq:perall}
+                 \int_0^P(\ell-m)\,\de t\ \ge\ \alpha\mathfrak D_{0,P}.
+ \end{equation}
+ \item For some \(K\), every \(x\in H,\ T>0\) and every admissible input satisfy
+ \begin{equation}\label{eq:quantall}
+            \mathfrak D_{0,T}\le K\big(1+\norm x^2+J_T(x,u)-V_T(x)\big).
+ \end{equation}
+ \item There exist \(\alpha,K>0\) and \(S_0:H\to[0,\infty)\), Lipschitz on bounded balls with \(S_0(x)\le K(1+\norm x^2)\), such that for every admissible path
+ \[
+         S_0(y(T))-S_0(x)+\alpha\mathfrak D_{0,T}\le J_T(x,u)-mT .
+ \]
+\end{enumerate}
+In \textup{(iii)} it suffices to assume the estimate for all inputs and horizons at one initial state.
+\end{theorem}
+
+\begin{proof}
+\textbf{(i) \(\Rightarrow\) (ii).}
+We first estimate arbitrary arcs close to one well. We then count returns away from all wells for bounded periodic inputs. A second minimization will remove the input bound.
+
+\textbf{Step 1. Cost in a tube.}
+Let \(\snorm{y-a}\le h\) on \([l,r']\) and put \(w=y-a,\ v=u-u_a\),
+\(X=\int_l^{r'}\norm w^2,\ U_0=\int_l^{r'}\norm v^2,\ D_0=\norm{w(l)}^2+\norm{w(r')}^2\).
+By \eqref{eq:comparison}, \(X\le K(D_0+U_0)\). The first equation of \eqref{eq:dev} holds for this arbitrary input. Thus the comparison with the whole-line linear response in Lemma~\ref{lem:tube}, up to the use of the adjoint equation for the trajectory, gives
+\[
+ \int_l^{r'}(\norm v^2+\ip{M_a w}w)\,\de t
+      \ge c U_0-K_\eta D_0-(\eta+Kh)X
+\]
+for every \(\eta>0\). Testing the state equation against the steady adjoint gives
+\[
+ \int_l^{r'}(\ell-m)\,\de t
+  =-[\ip{p_a}w]_l^{r'}+\tfrac12\int_l^{r'}(\norm v^2+\ip{M_a w}w)\,\de t+O(hX).
+\]
+Indeed \(u_a=-B^*p_a\) and the reaction remainder after its quadratic term is bounded by \(Kh|w|^2\). Taking \(\eta\) and then \(h\) small, we get
+\begin{equation}\label{eq:arcdiss}
+               \mathfrak D_{l,r'}\le X+U_0\le K(1+\mathcal R_{l,r'}),
+\end{equation}
+since the two boundary pairings and endpoint values of \(W\) are bounded. The constants work at every well by finiteness.
+
+\textbf{Step 2. Arbitrary durations with bounded inputs.}
+Fix a space-time sup bound on periodic inputs. Their periodic states have common sup bounds by \eqref{eq:comparison} from the infinite past. They range in a common compact subset of \(C_0(\overline\Omega)\) with a common time modulus by the heat formula of Section~\ref{sec:profiles}. Take disjoint open sup norm balls of radius \(2d\le h\) about the wells, with inner balls of radius \(d\). Call a time bad if the state is outside all open inner balls.
+
+There exist \(\eta_0,\eta_1>0\) such that two bad times separated by at least one unit, with states within \(\eta_0\) in \(H\), enclose a defect at least \(\eta_1\). Otherwise we could take two such states converging in sup norm to the same bad state and the defect tending to zero. The excess tends to zero by continuity of \(W\). Lemma~\ref{lem:close} would put the common limit in \(\A=S_y\).
+
+On any interval \([0,L]\) take a maximal one-separated family of bad times. Cover the compact set of possible bad states, including its limit points, by finitely many sets of \(H\)-diameter smaller than \(\eta_0\). Within each set the number of chosen visits is at most \(1+\mathcal R_{0,L}/\eta_1\) by additivity and nonnegativity. Thus the total bad time is \(O(1+\mathcal R_{0,L})\) by maximality. As in Corollary~\ref{cor:single}, each component in an outer ball meeting an inner ball spends a fixed positive time at bad states before leaving, except possibly at the right end. There are \(O(1+\mathcal R_{0,L})\) such components. Apply \eqref{eq:arcdiss} on their closures. The omitted part consists of bad times, with bounded integrand in \(\mathfrak D\). Summation gives
+\(\mathfrak D_{0,L}\le K(1+\mathcal R_{0,L})\).
+Use \(L=NP\), divide by \(N\) and let \(N\to\infty\). This proves \eqref{eq:perall} for the prescribed input bound, with a constant depending on it.
+
+\textbf{Step 3. All periodic inputs.}
+For \(0<\tau\le\tau_0\) minimize the integral of
+\[
+           j_\tau(y,u)=\ell(y,u)-m-\tau\dist_{H\times U}((y,u),S)^2
+\]
+over periodic pairs of fixed period \(P\). The constants below are independent of \(\tau,P\). We have
+\[
+ j_\tau(y,u)\ge (1/2-2\tau)\norm u^2-K-2\tau\norm y^2,\qquad
+ |j_\tau(Y,u)-j_\tau(y,u)|\le K(1+\norm y+\norm Y)\norm{Y-y}.
+\]
+Integration of \eqref{eq:en1} over a period gives \(\int\norm y^2\le K\int\norm u^2\), so small fixed \(\tau_0\) gives coercivity. At fixed \(P\), bounded input sets give precompact periodic states in \(C(H)\) by \eqref{eq:statebound} from the past and positive-time compactness over two copies. The limit is identified by weak convergence of the inputs as in Section~\ref{sec:value}. For fixed state, \(j_\tau\) is a maximum of finitely many convex quadratics in the input. Its integral is norm continuous and convex, hence weakly lower semicontinuous. The state estimate just given proves existence of a minimizer.
+
+For such a minimizer put \(g(t)=\norm{u(t)}^2\), \(k(t)=\int_\R\ee^{-\lambda_D|s-t|}g(s)\,\de s\), with periodic extension. Delete the input on \([a,b]\) of length at most \(P\) and all its periodic translates. Use the modified periodic state \(Y\). Both squared state norms are bounded by \(K k(t)\) by \eqref{eq:statebound} from the past. On \([a,b]\) the original integrated price is at least
+\[
+                 c\int_a^b g-K(b-a+k(a))
+\]
+by integration of \eqref{eq:statebound} on this interval and small \(\tau_0\). The modified integral is at most \(K(b-a+k(a))\) by zero-input decay. On \([b,a+P]\) the state difference is bounded in \(H\) by \(K\sqrt{k(b)}\ee^{-\lambda_D(t-b)}\). The integrated price changes there by at most \(K(1+k(b))\), since
+\[
+ \int_b^\infty\ee^{-\lambda_D(t-b)}(\norm{Y(t)}^2+\norm{y(t)}^2)\,\de t\le K k(b)
+\]
+by the kernel calculation of \eqref{eq:delete}. Optimality therefore gives
+\(\int_a^b g\le K(1+b-a+k(a)+k(b))\).
+For \(P\ge3L\), average the two cuts over the adjacent length-\(L\) intervals about an interval of length \(L\). If \(G_L=\sup_t\int_t^{t+L}g\), each averaged \(k\) is at most \(2G_L/(\lambda_D L)\). As in Lemma~\ref{lem:bounds} choose \(L\) large and fixed to obtain a uniform \(G_L\) and hence a uniform state bound in \(H\).
+
+We need only these large periods. For a bounded periodic variation \(v\), compare both signs of the change \(u\pm s v\), \(s>0\). At the old state each quadratic in the maximum changes by at most
+\[
+ \pm (1-2\tau)s\ip uv+K s\norm v_{L^1(\omega)}+K s^2\norm v^2
+\]
+since every \(u_a\) is bounded. For the state change \(\xi\), the absolute changes in the state terms of the maximum are at most
+\[
+              \ip{b(t)}{|\xi|}+K\norm{\xi}^2,\qquad
+ b(t)=\beta C^*|Cy-z|+2\tau\sum_{a\in S_y}|y-a| .
+\]
+Here \(\sup_t\norm{b(t)}\le K\). Comparison from the past, duality and time translation modulo \(P\) give
+\[
+ \int_0^P\ip b{|\xi|}\,\de t
+    \le s\int_0^P\!\!\int_0^\infty
+              \ip{B^* S_D(l)b(t+l)}{|v(t)|}\,\de l\,\de t
+    \le K s\norm v_{L^1((0,P)\times\omega)}
+\]
+by \eqref{eq:smooth}. The squared changes integrate to \(O(s^2\norm v_{L^2_tU}^2)\) by stable convolution on periodic functions. Letting \(s\downarrow0\) with both signs gives a common sup bound on \(u\) by duality.
+
+Take \(\tau>0\) below the constant from Step 2 for this common bound and at most \(\tau_0\). A violation of \eqref{eq:perall} at \(\alpha=\tau\) would, by repetition, give a negative integral of \(j_\tau\) for a period \(P\ge3L\). Its minimizer has just been shown to satisfy the bound of Step 2, a contradiction.
+
+\textbf{(ii) \(\Rightarrow\) (i).}
+The period inequality gives \(\rho=m\). The common time modulus of critical loops implies \(\A\subset S_y\), and the steady periods give equality. Use small harmonic perturbations at a well as in Lemma~\ref{lem:harmonic}. They stay near the same pair for each bounded direction and small amplitude. The squared input distance alone on the right of \eqref{eq:perall} gives a strict lower bound for the frequency form after division by the squared amplitude. This lower bound is independent of frequency, including the static test. Use density to pass to all directions.
+
+\textbf{(ii) \(\Rightarrow\) (iii).}
+Write \(D_*=1+\norm x^2+\Delta_T\). For \(T\ge1\) repeat the input with period \(T\). By \eqref{eq:local} and contraction, the periodic initial state has norm \(O(\sqrt{D_*})\), and the cost on a period changes by \(O(D_*)\) by \eqref{eq:replay}. Since \(\rho=m\), its excess is \(O(D_*)\) by Lemma~\ref{lem:time}. Apply \eqref{eq:perall} and transfer back using the time \(L^2(H)\) norm of the state change, at most \(K\sqrt{D_*}\). Indeed the difference of square roots of the distance integrals is at most this norm. For \(T<1\) use \eqref{eq:local} directly.
+
+\textbf{(iii) \(\Rightarrow\) (ii).}
+Assume \eqref{eq:quantall} at even one fixed \(x\). Theorem~\ref{th:value} on exact optimizers excludes \(\rho<m\). Replay any fixed periodic input from \(x\) for \(N\) periods. By \eqref{eq:replay} and Lemma~\ref{lem:time} its error is \(N\int_0^P(\ell-m)\,\de t+O(1)\), with the integral on the periodic pair. Its integrated squared distance divided by \(N\) tends to \(\mathfrak D_{0,P}\) of that pair, by the same square-root estimate. Divide \eqref{eq:quantall} by \(N\) and pass to the limit.
+
+\textbf{(iii) \(\Rightarrow\) (iv).}
+For small \(\alpha>0\) take
+\[
+                  S_0(x)=\sup_{T\ge0,u}\{mT-J_T(x,u)+\alpha\mathfrak D_{0,T}\}.
+\]
+By \(\rho=m\), \eqref{eq:quantall} on all data and Lemma~\ref{lem:time}, the expression is at most \(K(1+\norm x^2)-\Delta_T/2\). Time zero gives nonnegativity. On bounded initial balls one may thus take a common error bound when approximating the supremum. Replay those inputs from a second initial point in the ball. Equation \eqref{eq:replay} gives the cost estimate. The distance integrands differ by at most \(K\norm{y-Y}\) on the bounded state range because the input is unchanged. Contraction gives the asserted Lipschitz bound, and concatenation gives the storage inequality.
+
+\textbf{(iv) \(\Rightarrow\) (ii).}
+On periodic pairs the storage increment is zero.
+\end{proof}

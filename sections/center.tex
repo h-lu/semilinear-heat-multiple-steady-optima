@@ -1,0 +1,188 @@
+\section{The minimizing branch and uniqueness of the approach}\label{sec:center}
+
+The relation \(d(a,0)=W(a)-W(0)\) puts the two wells in a definite order. We show how this global relation restricts the local trajectories near the coalescing steady states. We construct a two-dimensional surface for \eqref{eq:shifted}, prove that every minimizing approach is exponentially close to a motion on it, and use the sign of the interaction to select one branch on this surface.
+
+\subsection{A surface at the double root}
+
+At the reference \(\eps=\beta=0\) the operator \(\Hy_*\) has a double eigenvalue at zero with a single Jordan block. Indeed the kernel is simple by \eqref{eq:loss} and elimination. The pole has order at most two by \eqref{eq:double}, since the only singular scalar inverse in the elimination is \(1/q(s)\). The equation \(\Hy_*E'_0=E_0\) supplies the second vector. Let \(\Pi\) be the spectral projection at zero, \(Q_f=I-\Pi\), \(\mathcal C=\ran\Pi\), \(J_c=\Hy_*|_{\mathcal C}\). In \(\mathcal C\) use the basis
+\[
+        E_0,\qquad E_1=E'_0-\ip{\chi_*}{(E'_0)_y}E_0,\qquad
+     J_c E_1=E_0,\quad \om(E_0,E_1)=-\kappa_* .
+\]
+Here the subscript \(y\) denotes the state component. We have \(J_c^2=0\).
+
+The inverse transform on the imaginary axis of \((s-\Hy_*)^{-1}Q_f\), with the pole removed, is a kernel \(K_f\) satisfying
+\begin{equation}\label{eq:compl}
+ \norm{K_f(t)}_{X\to X}\le K\ee^{-b|t|},\quad
+ \norm{K_f(t)}_{\Hi\to X}\le K(1+|t|^{-\gamma})\ee^{-b|t|},\quad t\ne0 .
+\end{equation}
+It has strong one-sided limits on \(X\) with jump \(Q_f\). To see this take \(\Hy_d=\operatorname{diag}(-L_0,L_0)\) and \(d>2b\), reducing \(b\) if needed. Subtract from the projected resolvent
+\((s-\Hy_d)^{-1}-\Pi/(s+d)\).
+The difference is holomorphic in \(|\Rea s|\le b\), and is \(O(|s|^{\gamma-2})\) from \(\Hi\) to \(X\) at high imaginary frequencies. Indeed the diagonal resolvent there is \(O(|s|^{\gamma-1})\) in this norm and \(O(|s|^{-1})\) on \(\Hi\). Use the resolvent identity and \((s-\Hy_*)^{-1}\Pi=\Pi/s+\Hy_*\Pi/s^2\). Shift the contour for the difference to \(\Rea s=\mp b\) and restore the two one-sided heat kernels and the finite-rank exponential. This proves \eqref{eq:compl}, the jump, and
+\((\partial_t-\Hy_*)K_f=Q_f\delta_0\) in distributions.
+
+Write \eqref{eq:shifted} as \(Z'=\Hy_*Z+F(Z)\). Modify the nonlinearity by a smooth cutoff in \(\norm Z_X^2/\eta^2\), equal to one for \(\norm Z_X\le\eta\) and zero for \(\norm Z_X\ge2\eta\). The Lipschitz constant of \(F:X\to\Hi\) can be made arbitrarily small by taking \(\eta\) and then the parameters small. Indeed \(F(0)=0\), \(F'(0)\to0\), and the higher derivatives are bounded on a fixed small ball by the embedding into continuous functions. With the cutoff fixed the derivatives through any fixed finite order are bounded uniformly in the small parameters.
+
+For \(\xi_c\in\mathcal C\) solve
+\begin{equation}\label{eq:centerint}
+ \begin{aligned}
+   \Pi Z_c(t)&=\ee^{tJ_c}\xi_c+
+                 \int_0^t\ee^{(t-v)J_c}\Pi F(Z_c(v))\,\de v,\\
+   Q_f Z_c(t)&=\int_\R K_f(t-v) F(Z_c(v))\,\de v .
+ \end{aligned}
+\end{equation}
+On continuous paths with norm \(\sup_{t\in\R}\ee^{-\delta|t|}\norm{Z(t)}_X\), \(0<\delta<b\), the integral operators are bounded from the corresponding source space with values in \(\Hi\), by \eqref{eq:compl} and \(\ee^{tJ_c}=I+tJ_c\). Fix \(0<\delta<b/40\) and require contraction at the finitely many weights \(j\delta\), \(1\le j\le9\), as well as in the estimates below. The solution is unique and Lipschitz in \(\xi_c\). The map \(\psi(\xi_c)=Q_f Z_c(0)\) vanishes at zero and has arbitrarily small Lipschitz constant by the second equation. Translation and uniqueness imply \(Q_f Z_c(t)=\psi(\Pi Z_c(t))\).
+
+We give details about smoothness since we will divide an energy by two double zeros approaching each other. The graph is \(C^6\) locally, with uniform bounds and continuous dependence of those derivatives on the parameters. Differentiate \eqref{eq:centerint} in successively larger weights. The first variational equation has the same integral operators with \(F'(Z_c)\) and is invertible after moving its integral term to the left by contraction at each listed weight. At order \(j\) the other terms are products of lower derivatives of total order \(j\), acted on by bounded derivatives of \(F\). They have weight \(j\delta\) by induction. The difference of solutions is bounded by the parameter or initial increment in weight \(\delta\). Subtracting the order \(i\) equations recursively gives the same Lipschitz estimate for the differences of the \(i\)-th variations in weight \((i+1)\delta\), since a difference in a coefficient or one factor costs one additional weight. For the difference quotient at order \(j\), Taylor remainders in the sources therefore tend to zero on compact intervals and are uniformly bounded in weight \(j\delta\) after division by the increment. They tend to zero in weight \((j+1)\delta\) by splitting off the tails. Applying the bounded linearized inverse proves differentiability in that weight and hence at time zero. The same argument includes parameter derivatives, with a pure bounded parameter source counted at weight \(\delta\). At the reference the graph is tangent to \(\mathcal C\), since \(F'(0)=0\), and odd by the reference equations and uniqueness.
+
+The paths on the graph solve the equations in distributions by \eqref{eq:compl}. Their central projection solves a smooth ordinary differential equation, so the full graph path is differentiable in \(X\). The evolution implies membership in the operator domain with continuous \(\Hy_*\) image in \(\Hi\). These facts justify restricting \eqref{eq:shenergy} to the unmodified part of the graph.
+
+\subsection{Tracking solutions on a half-line}
+
+We need estimates for existing half-line solutions, including their differences and their bounded variations. A solution of the modified system on \(t\ge0\) bounded in the norm with weight \(\ee^{-\delta t}\) satisfies
+\begin{equation}\label{eq:fut}
+ Q_f Z(t)=K_f(t)Q_f Z(0)+\int_0^\infty K_f(t-v)F(Z(v))\,\de v,\quad t>0 .
+\end{equation}
+Indeed extend the complementary part by zero for \(t<0\) and include its jump as a delta source. Invert on a line \(\delta<\Rea s<b\) on the complementary space, or first cut at a finite right endpoint and let its remote jump term vanish by \eqref{eq:compl}. The analogous two remote jump terms vanish on the whole line for bounded entire solutions. Thus all sufficiently small entire solutions, including the wells, lie on \eqref{eq:centerint}. On the half-line use \eqref{eq:fut} and the first equation in \eqref{eq:centerint} with the actual initial projection. For two solutions, by the contraction bounds,
+\begin{equation}\label{eq:futlip}
+ \sup_{t\ge0}\ee^{-\delta t}\norm{Z^1(t)-Z^2(t)}_X
+                            \le K\norm{Z^1(0)-Z^2(0)}_X .
+\end{equation}
+
+For each small bounded half-line solution \(Z\) there is a graph solution \(\widehat Z\) with \(D=Z-\widehat Z\) satisfying
+\begin{align}
+ \sup_{t\ge0}\ee^{bt/2}\norm{D(t)}_X&\le K\norm{Z(0)}_X,\nonumber\\
+ \sup_{t\ge0}\ee^{bt/3}\norm{D^1(t)-D^2(t)}_X
+             &\le K\norm{Z^1(0)-Z^2(0)}_X .\label{eq:track}
+\end{align}
+For the construction set \(G_D=F(Z)-F(Z-D)\) and solve
+\begin{equation}\label{eq:trackint}
+ \begin{aligned}
+   \Pi D(t)&=-\int_t^\infty\ee^{(t-v)J_c}\Pi G_D(v)\,\de v,\\
+   Q_f D(t)&=K_f(t)\big[Q_f Z(0)-\psi(\Pi Z(0)-\Pi D(0))\big]
+                    +\int_0^\infty K_f(t-v)G_D(v)\,\de v .
+ \end{aligned}
+\end{equation}
+Use the right limit at zero. These equations are a contraction in the first norm of \eqref{eq:track} by \eqref{eq:compl} and the small Lipschitz constants of \(F,\psi\). This proves the first estimate. Subtraction shows that \(Z-D\) and the graph motion starting at central value \(\Pi Z(0)-\Pi D(0)\) have the same central initial data and the same \(K_f(t)\psi\) term in \eqref{eq:fut}. Uniqueness by contraction with weight \(\ee^{-\delta t}\) identifies them. For the second estimate subtract two copies of \eqref{eq:trackint}. The source difference is bounded by a small constant times \(\norm{D^1-D^2}_X\) plus \(K\norm{Z^1-Z^2}_X\norm{D^2}_X\), by the bounded second derivative. Use \eqref{eq:futlip} and the first estimate of \eqref{eq:track}, and absorb with weight \(\ee^{bt/3}\). For paths sufficiently small on the half-line the whole tracked motion stays in the unmodified neighborhood.
+
+There is a corresponding linear assertion. For a bounded Jacobi field \(J\) on this part with \(J(0)\in X\), there is a bounded field \(\widehat J\) tangent to the graph along \(\widehat Z\), with
+\begin{equation}\label{eq:ltrack}
+      \norm{J(t)-\widehat J(t)}_X\le K\ee^{-bt/3}\norm{J(0)}_X .
+\end{equation}
+In fact \(J\) is bounded in \(X\) by heat smoothing and has the bound of \eqref{eq:futlip} with \(J\) in place of the difference, by inversion with source \(F'(Z)J\). Solve for \(D_J\) by \eqref{eq:trackint} using in place of \(G_D\) and the initial bracket
+\[
+ \begin{split}
+ &F'(\widehat Z)D_J+\big(F'(Z)-F'(\widehat Z)\big)J,\\
+ &Q_fJ(0)-\psi'(\Pi\widehat Z(0))\big(\Pi J(0)-\Pi D_J(0)\big).
+ \end{split}
+\]
+The inhomogeneous term in the source is at most \(K\ee^{-(b/2-\delta)t}\norm{J(0)}_X\) by \eqref{eq:track}. The contraction with weight \(\ee^{bt/3}\) gives the bound for \(D_J\). Subtraction identifies \(J-D_J\) with the linearization of \eqref{eq:centerint} at the given central motion with initial central variation \(\Pi(J(0)-D_J(0))\), again by uniqueness in the growth norm. This proves \eqref{eq:ltrack}. On an entire small solution, a bounded entire field is already tangent to the graph by the linearized whole-line formula with both remote ends sent to infinity.
+\subsection{The zero-energy curves and their orientation}
+
+Use coordinates \(q=\ip{\chi_*}Y\) and \(v\) equal to the coefficient of \(E_1\) in \(\Pi Z\). Their Jacobian on the tangent basis at the reference origin is the identity. Write \(\mathcal Z(q,v)\) for the local parametrization, \(H_c=\mathsf E\circ\mathcal Z\), \(D_c=-\om(\mathcal Z_q,\mathcal Z_v)>0\). The Hamiltonian identity gives
+\[
+                    D_c q'=(H_c)_v,\qquad D_c v'=-(H_c)_q .
+\]
+At the reference origin \((H_c)_{vv}=\kappa_*>0\) by \eqref{eq:cross} and \(J_c E_1=E_0\). The two second derivatives involving \(q\) vanish. Solve \((H_c)_v(q,v_0(q))=0\), and let \(H_0(q)=H_c(q,v_0(q))\). The two wells are equilibria of energy zero, with \(q\)-coordinates \(q_a=\ip{\chi_*}a<0\) and zero. Thus \(H_0,H_0'\) vanish at both.
+
+At the reference \(\mathcal Z(q,v_0(q))=q E_0+O_X(q^3)\) by oddness and the vanishing mixed Hessian. The quadratic energy pairs \(E_0\) to zero with every vector. By \eqref{eq:shenergy},
+\[
+            H_0(q)=-\tfrac{\Lambda_*}{8}\int N Y_*^4\, q^4+O(q^6)
+                                \quad\text{at }\eps=\beta=0 .
+\]
+It follows that uniformly on a fixed small neighborhood
+\begin{equation}\label{eq:factor}
+ H_c(q,v)=(v-v_0(q))^2D(q,v)-q^2(q-q_a)^2G(q),\qquad D,G\ge c>0 .
+\end{equation}
+For \(D\) use Taylor's integral formula in \(v\). Divide \(H_0\) first by \(q^2\) by Taylor integration about zero. For \(\eps>0\) the quotient and its derivative vanish at \(q_a\). Divide again by \((q-q_a)^2\) by the same integral formula. These operations give uniform \(C^1\) bounds and continuity through the double limit by the smoothness just proved. The negative of the second quotient is positive there by the quartic coefficient. This establishes \eqref{eq:factor} without estimates involving an inverse power of the separation.
+
+Let \(\zeta=(v-v_0(q))\sqrt{D(q,v)}\). Then \(\zeta_v\ge c>0\), and at energy zero
+\begin{equation}\label{eq:twobranches}
+            \zeta^2=q^2(q-q_a)^2G(q),\qquad q'=2\zeta\zeta_v/D_c .
+\end{equation}
+Distinct branches meet only at the equilibria, which cannot be reached in finite time by a nonconstant graph motion. The calibrated crossing from \(a\) to zero in \eqref{eq:direction} lies on the graph by smallness of entire solutions and has zero energy. Consequently it increases in \(q_a<q<0\) and is unique up to translation. Its two slow coefficients are nonzero by Section~\ref{sec:modes}, positive on departure from \(a\) and negative on arrival at zero by projection on \(\chi_*\). A bounded Jacobi field along this crossing is tangent to the graph. Its energy variation is constant and zero, since the base converges to a critical point and the field is bounded in \(X\). The restricted energy level is regular at every finite point of the crossing, so this tangent is a multiple of the velocity there. Uniqueness of the linearized graph equation gives the same multiple for all time. This verifies the crossing condition in Theorem~\ref{th:curvature}.
+
+Fix \(K_1=4K_0+2\) as the enlarged initial bound. After one common time \(S_0\) every ray lies in the small ball for \eqref{eq:track}. Measure time in that formula from \(S_0\). Each tracked graph motion approaches the same well as the ray and has zero energy. For \(q<q_a\) its velocity must be positive and for \(q>0\) negative by convergence. In the gap a decreasing motion would approach \(q_a\) from above. There the right side on either branch in \eqref{eq:twobranches} has Lipschitz constant at most \(K|q_a|\), so
+\[
+          q(t)-q_a\ge(q(0)-q_a)\ee^{-K|q_a|t}.
+\]
+Take parameters small enough that \(K|q_a|<b/3\). The same strictly positive displacement to leading order holds for the tracked ray by \eqref{eq:track}. Its incoming slow coefficient at \(a\) must therefore be positive. Vanishing is excluded by \eqref{eq:ufast}, and the sign follows from \(\ip{\chi_*}{Y_{-\lambda_a}}>0\).
+
+This orientation is impossible. Join just that entry to the calibrated crossing from \(a\) to zero by the construction of \eqref{eq:plus}. Both slow coefficients are positive multiples of their oriented eigenvectors, so \eqref{eq:sig} gives a strictly negative correction. The cost of the joined path from \(x\) tending to zero would be strictly less than \(W(x)-W(0)=d(x,0)\) by \eqref{eq:direction} and calibration, contrary to \eqref{eq:lsc}. This argument uses only the ordinary join at this one well.
+
+All minimizing rays therefore track the graph over \(q\) specified by
+\begin{equation}\label{eq:chosen}
+           \zeta=-q|q-q_a|\sqrt{G(q)},\qquad
+           q'=-q|q-q_a|\,d_c(q),\qquad
+           d_c=2\sqrt G\,\zeta_v/D_c
+\end{equation}
+where the last expression is evaluated on that graph. The function \(d_c\) is uniformly positive, bounded and Lipschitz. The graph itself is uniformly Lipschitz into \(X\). On the small range chosen, the velocity is Lipschitz with constant \(\gamma_0<b/3\) and has upper slope at most \(K|q_a|\). Indeed outside the gap the derivative of \(-q|q-q_a|\) is negative of size at least \(c(|q|+|q_a|)\) and the contribution from the derivative of \(d_c\) has size at most \(K|q|(|q|+|q_a|)\). Inside use \(|q|\le |q_a|\). These estimates apply almost everywhere and hence to secants. For two such motions order is preserved and
+\begin{equation}\label{eq:slowdiff}
+ \ee^{-\gamma_0t}|q^1(0)-q^2(0)|
+       \le |q^1(t)-q^2(t)|
+       \le \ee^{K|q_a|t}|q^1(0)-q^2(0)|.
+\end{equation}
+
+Figure~\ref{fig:curves} shows why the direction on the interval between the wells matters. For \(q_a<0\) set
+\begin{equation}\label{eq:rescaled}
+       X_1=q/|q_a|,\qquad X_2=\zeta/(q_a^2\sqrt{G(q)}) .
+\end{equation}
+On the surface, the zero-energy level in \eqref{eq:twobranches} is \(X_2=\pm X_1(X_1+1)\). The sign of \(X_2\) gives the sign of \(\dot X_1\). Substitution of \eqref{eq:chosen} into \eqref{eq:rescaled} gives the solid branch \(X_2=-X_1|X_1+1|\). Between the wells both arcs converge forward to a well, but only the upper arc belongs to this branch. The coordinates in \eqref{eq:rescaled} describe motions on the surface. A minimizing ray can differ from its motion on the solid branch by the error in \eqref{eq:track}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=6.6cm,y=5.5cm,font=\small,
+    flow/.style={postaction={decorate},decoration={markings,
+           mark=at position .53 with {\arrow{Latex[length=2.65mm,width=2.05mm]}}}},
+    chosen/.style={inkblue,line width=1.35pt,flow},
+    other/.style={ochre,line width=1.05pt,dashed,flow}]
+   \draw[black!65,-Latex] (-1.3,-.44)--(-1.3,.47) node[left,black] {\(X_2\)};
+   \draw[black!65,-Latex] (-1.3,0)--(.40,0) node[right,black] {\(X_1\)};
+   \foreach \yy/\lab in {.25/{\tfrac14},-.25/{-\tfrac14},0/{0}}{
+     \draw (-1.32,\yy)--(-1.3,\yy);
+     \node[anchor=east] at (-1.325,\yy){\(\lab\)};
+   }
+   \draw (-.5,.013)--(-.5,-.013) node[below]{\(-\tfrac12\)};
+   % Each cubic is the degree elevation of the indicated quadratic.
+   % First the arcs excluded by convergence or the interaction sign.
+   \draw[other] (-1,0) .. controls (-1.1,-.1) and (-1.2,-.23) .. (-1.3,-.39);
+   \draw[other] (0,0) .. controls ({-1/3},{-1/3}) and ({-2/3},{-1/3}) .. (-1,0);
+   \draw[other] (0,0) .. controls (.1,.1) and (.2,.23) .. (.3,.39);
+   \draw[chosen] (-1.3,.39) .. controls (-1.2,.23) and (-1.1,.1) .. (-1,0);
+   \draw[chosen] (-1,0) .. controls ({-2/3},{1/3}) and ({-1/3},{1/3}) .. (0,0);
+   \draw[chosen] (.3,-.39) .. controls (.2,-.23) and (.1,-.1) .. (0,0);
+   \fill (-1,0) circle[radius=1.9pt] (0,0) circle[radius=1.9pt];
+   \node at (-1,-.095) {\(-1\)};
+   \node at (0,-.095) {\(0\)};
+   \node[inkblue] at (-.5,.34) {\(a\to0\)};
+   \node[ochre] at (-.5,-.34) {\(0\to a\)};
+\end{tikzpicture}
+\caption{Zero energy in \eqref{eq:rescaled} for \(-1.3\le X_1\le0.3\). Arrows show forward time and solid lines mark the branch selected in \eqref{eq:chosen}.}\label{fig:curves}
+\end{figure}
+
+\subsection{Recovering the initial adjoint from the initial state}
+
+The upper slope in \eqref{eq:slowdiff} tends to zero at coalescence. This permits a comparison with the nonnegative quadratic form in Lemma~\ref{lem:halfline}. We give the argument for both differences of rays and bounded Jacobi fields along a ray.
+
+For a difference \(J=Z^1-Z^2\), \eqref{eq:track} and \eqref{eq:slowdiff} give
+\begin{equation}\label{eq:growth}
+             \norm{J(S_0+t)}_X\le K\ee^{K|q_a|t}\norm{J(S_0)}_X,\qquad t\ge0 .
+\end{equation}
+In fact the initial central difference is bounded by the right side at \(t=0\) by \eqref{eq:track}. For a bounded Jacobi field use \eqref{eq:ltrack}. If the graph path is nonconstant, the bounded tangent field there has zero energy variation and hence lies along the smooth branch at every finite time. Its scalar component obeys the linearization of \eqref{eq:chosen}, with the same upper slope bound. If the path is constant, the two-dimensional tangent plane is invariant for the linearization, whose restriction tends to \(J_c\). Its two eigenvalues must be \(\pm\lambda_e\) by the strip result and simplicity, since the tangent equation is the restriction of the full equation. A bounded tangent field then decays by the scalar exponential on the stable line. This proves \eqref{eq:growth} for both types of \(J\), without differentiating the selected graph at a corner.
+
+We claim, in either case,
+\begin{equation}\label{eq:initiallip}
+             \max_{0\le t\le S_0+1}\norm{J(t)}\le K\norm{J_y(0)} .
+\end{equation}
+If this fails along parameters tending to zero, divide by the maximum on the left. The normalized initial state tends to zero. On \([0,S_0+1]\) the sources for the two heat equations are bounded in \(H\), since \eqref{eq:shifted} has bounded coefficients on the common range. Smoothing at \(S_0\) bounds the normalized \(X\)-norm there. Thus \eqref{eq:growth} gives bounds on any longer fixed window. In particular compactness holds also at \(S_0+1\), by smoothing from later times for the second component, and up to time zero in \(H\) using convergence of the first initial component. Take a limit on fixed windows. It is nonzero by normalization, bounded on the whole future since \(q_a\to0\), and satisfies
+\begin{equation}\label{eq:limitlin}
+     w'+L_0w=BB^*r_1,\qquad -r_1'+L_0r_1=K(t,\cdot)w,\qquad
+                         0\le K(t,\cdot)\le\Lambda_* N .
+\end{equation}
+For differences the coefficient is \(\Lambda_*N\) times the secant of \(h'\) between the two limiting states, extended by \(h''\) on the diagonal. For a field use the derivative itself. To pass to the limit, extract the base states on positive windows, omitting an arbitrarily short initial time in the source integrals by uniform boundedness. Extending \(K\) by \(\Lambda_* N\) before zero, \eqref{eq:nonneg} holds with \(M=-K\) by \eqref{eq:loss}. Lemma~\ref{lem:halfline} with \(q=-r_1\) and \(w(0)=0\) gives zero, a contradiction. This proves \eqref{eq:initiallip}.
+
+It follows that every ray from the enlarged ball is unique and has no nonzero bounded Jacobi field with zero initial state component. Indeed \eqref{eq:initiallip} and \eqref{eq:growth} give both conclusions directly. The map
+\begin{equation}\label{eq:sigma}
+          \sigma(x)=\ip{\chi_*}{\widehat Y(0)}
+\end{equation}
+is Lipschitz in the \(H\) metric with a common constant, where \(\widehat Y\) is the state of the graph motion tracking the unique ray from time \(S_0\). This uses smoothing at \(S_0\) for the difference bounded by \eqref{eq:initiallip}, and \eqref{eq:track}. A well tracks itself, so \(\sigma(a)=q_a\), \(\sigma(0)=0\).

@@ -1,0 +1,200 @@
+\begin{abstract}
+Which steady optimum attracts a long-horizon minimizer when several have equal cost?
+We study Dirichlet heat flow with monotone absorption, internal control, exterior observation and a free terminal state.
+We express the first two terms of the minimum cost through periodic operation and directed transition costs.
+For finitely many steady optima we characterize uniform exponential attraction to one steady optimum per minimizer.
+Under additional hypotheses including isolated simple real leading modes and nonvanishing interactions, we derive switching times and the accuracy needed to recover them.
+With nondegenerate limiting trajectories we compute the small eigenvalues of the second variation.
+On concentric balls in dimensions one to three we construct a fixed target for which the eventually unique minimizer starting at one steady optimum switches to another.
+A cubic example admits cheaper periodic operation despite strict frequency tests at both optima.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Suppose that a steady tracking problem has several global minima. If a long-horizon minimizer satisfies an exponential turnpike estimate, which steady pair attracts it? Pighin poses this conditional question for a prescribed bounded initial state in \cite[\S5.2, pp.~2148--2149]{PighinJ}. We first ask whether such a pair exists, even when the initial state is itself a steady optimum. We construct problems with two steady optima. Starting at the first, every sufficiently long optimal trajectory spends a positive fraction of the horizon near each of them, in that order. The terminal state is free. The time of the transition is selected by a cost difference exponentially small in the horizon.
+
+Let \(\Omega=B(0,R)\subset\R^n\), \(1\le n\le3\), \(\omega=B(0,r)\), \(0<r<R\), and \(D=\Omega\setminus\omega\). Put \(H=L^2(\Omega)\), \(U=L^2(\omega)\). Write \(B:U\to H\) for extension by zero and \(C:H\to L^2(D)\) for restriction. For a bounded target, the problem in \cite[(5.1)--(5.4)]{PighinJ} takes the form
+\begin{align}
+ V_T(x)&=\min_{u\in L^2(0,T;U)}J_T(x,u),&
+ J_T(x,u)&=\int_0^T\ell(y(t),u(t))\,\de t,\label{eq:cost}\\
+ \ell(y,u)&=\tfrac12\norm{u}^2+\tfrac\beta2\norm{Cy-z}^2,&
+ y_t-\Delta y+f(y)&=Bu,\qquad y(0)=x,\quad y|_{\partial\Omega}=0 .
+ \label{eq:heat}
+\end{align}
+Here \(\beta>0\), \(f\in C^3(\R)\) is nondecreasing, \(f(0)=0\), \(z\in L^\infty(D)\) is fixed, and \(x\in L^\infty(\Omega)\) unless indicated otherwise. There is no terminal cost. Let \(m\) be the minimum of \(\ell\) over all steady solutions, \(S\) the set of minimizing pairs and \(S_y\) their states. We call \(a\in S_y\) a well, and write \(u_a\) for its uniquely determined input.
+
+The steady formulation \cite[(1.6)--(1.7)]{PighinJ} allows \(z\in L^2(D)\). The multiplicity theorem \cite[Theorem 1.2]{PighinJ} assumes a strictly increasing reaction of class \(C^1(\R)\cap C^2(\R\setminus\{0\})\) with \(f(0)=0\) and \(f''(s)\ne0\) for \(s\ne0\). It supplies a bounded target with \emph{at least} two global minima. The cardinality, isolation and second variations of all minima are separate issues. Our examples satisfy both sets of reaction hypotheses. We prove the number of global minima for the targets used here.
+
+\subsection{The global tests}
+
+There are two different time scales in the comparison of a periodic control with steady operation. Let \(\rho\) be the infimum of the means of \(\ell\) over inputs in \(L^2(0,P;U)\) repeated periodically, of arbitrary period \(P>0\), evaluated on their periodic responses. These responses are unique by contraction. The constant inputs give \(\rho\le m\). The \emph{total} excess on a period is the integral of \(\ell-\rho\). The \emph{critical set} \(\A\) consists of all limits in \(H\) of states at arbitrary phases of periodic responses with \(P\ge1\) and total excess tending to zero. For \(x,b\in H\) define
+\begin{equation}\label{eq:costs}
+ \begin{split}
+ d(x,b)&=\lim_{\eta\downarrow0}\inf\{J_t(x,u)-\rho t:
+                t\ge0,\ \norm{y(t;x,u)-b}<\eta\},\\
+ e(b)&=\inf_{t\ge0}\big(V_t(b)-\rho t\big).
+ \end{split}
+\end{equation}
+Time zero is allowed, and the empty infimum is \(+\infty\). The distinction between the two endpoints in \(d\) matters. We prescribe the start and allow approximate arrival. The cost \(e\) optimizes the free exit, including its duration.
+
+Our first result gives the value and distinguishes a possible accumulation of time from a single transit. In this statement and below the error is the total \(J_T-V_T\).
+
+\begin{theorem}\label{th:value}
+The set \(\A\) is nonempty and compact. For \(x\in H\),
+\begin{equation}\label{eq:expansion}
+ V_T(x)=\rho T+W(x)+o(1),\qquad
+ W(x)=\min_{a\in\A}\{d(x,a)+e(a)\},\qquad W|_{\A}=e|_{\A}.
+\end{equation}
+Convergence is uniform on bounded balls of \(H\), and \(W\) is Lipschitz on each such ball. Fix \(x\in H\), \(\delta\ge0\), and set
+\[
+ I_\delta(x)=\{a\in\A:d(x,a)+e(a)\le W(x)+\delta\},\qquad I(x)=I_0(x).
+\]
+For a closed \(K\subset H\), the inclusion \(I_\delta(x)\subset K\) is equivalent to the following property. On every sequence of paths from \(x\) with \(T\to\infty\) and \(\limsup (J_T-V_T)\le\delta\), the time spent outside each fixed open metric tube about \(K\) is bounded along that sequence.
+If \(\rho<m\), for each bounded initial ball and fixed upper bound on the error, a common positive fraction of every sufficiently long subinterval is spent at a fixed positive distance from \(S_y\).
+\end{theorem}
+
+We call \(d(x,a)+e(a)\) the score of \(a\in\A\) and \(I(x)\) the active set at \(x\). To formulate the test for exact minimizers, put
+\begin{equation}\label{eq:test}
+ \begin{gathered}
+ A_a=-\Delta+f'(a),\qquad A_a p_a=\beta C^*(Ca-z),\qquad
+ M_a=\beta \Dobs-f''(a)p_a,\\
+ K_a(\nu)=(A_a+\ii\nu)^{-1}B,\qquad
+ Q_a(\nu)=I+K_a(\nu)^* M_a K_a(\nu)\qquad(\nu\in\R).
+ \end{gathered}
+\end{equation}
+The last term in \(M_a\) is multiplication. We use the Dirichlet realization of \(A_a\). The \emph{strict frequency test} at \(a\) is \(Q_a(\nu)\ge c I\) on the complexified input space for some \(c>0\) and all \(\nu\in\R\). At frequency zero this is coercivity of the reduced steady Hessian. In the next theorem the well may depend on \(x\), \(T\) and the chosen minimizer, but is fixed for its entire trajectory. The constants must work throughout the initial ball and over all horizons and minimizers. Here \(p\) is the Dirichlet adjoint solving \(-p_t-\Delta p+f'(y)p=\beta C^*(Cy-z)\), \(p(T)=0\). We use the representative \(u=-B^*p\), continuous in time.
+
+\begin{theorem}\label{th:uniform}
+Suppose \(S\) is finite. Consider the following property. For every \(R_0<\infty\) there exist \(K,\mu>0\) such that for every \(T>0\), every \(\snorm x\le R_0\) and every global minimizer there is \emph{one} \(a\in S_y\) satisfying
+\begin{equation}\label{eq:one}
+ \snorm{y(t)-a}+\snorm{u(t)-u_a}+\snorm{p(t)-p_a}
+   \le K(\ee^{-\mu t}+\ee^{-\mu(T-t)}),\qquad 0\le t\le T .
+\end{equation}
+This property is equivalent to the conjunction of the following tests.
+\begin{enumerate}
+ \item \(\rho=m\) and \(\A=S_y\).
+ \item \(d(a,b)+e(b)>e(a)\) for all distinct \(a,b\in S_y\).
+ \item The strict frequency test holds at every \(a\in S_y\).
+\end{enumerate}
+The same equivalence holds with just \(\dist_H(y(t),S_y)\) on the left of \eqref{eq:one}. For uniform convergence of this distance to zero as \(\min(t,T-t)\to\infty\), tests \textup{(i)} and \textup{(ii)} are necessary and sufficient.
+\end{theorem}
+
+Tests \textup{(i)} and \textup{(iii)} together characterize a quadratic estimate towards the set. By Theorem~\ref{th:dissipation} they are equivalent to
+\[
+ \int_0^T\dist_{H\times U}((y(t),u(t)),S)^2\,\de t
+       \le K\big(1+\norm x^2+J_T(x,u)-V_T(x)\big)
+\]
+for every initial state in \(H\), every horizon and every admissible input. This estimate allows an interior transition. Test \textup{(ii)} excludes it for exact optimizers.
+
+The first two tests involve arbitrary durations. Agreement with steady operation on a finite list of periods alone does not establish them. The quantifier over bounded initial balls is essential to the converse. For one fixed bounded \(x\), a unique minimizer in \eqref{eq:expansion} already selects the corresponding steady optimum in the interior (Propositions~\ref{prop:Z} and \ref{prop:order}). If its frequency test is strict we obtain \eqref{eq:one} by Corollary~\ref{cor:single}.
+\subsection{Which transitions are used?}
+
+For a finite \(I(x)\), every member is a steady optimum. A transition from \(a\) to a different \(b\) can occur far from the ends only if
+\begin{equation}\label{eq:arrow}
+                       d(a,b)+e(b)=e(a).
+\end{equation}
+These equalities give an acyclic order. Its chains have a direct interpretation for paths of vanishing total error. For exact minimizers there is a further comparison.
+
+Fix \(x\) with \(I(x)\) finite and take global minimizers with \(T\to\infty\). After extraction, the trajectory consists of an approach from \(x\), a finite sequence of transitions and a free exit, separated by diverging intervals near individual wells (Theorem~\ref{th:profiles}). We compare these lists using the asymptotic costs of joining their limiting trajectories. At each well the relevant linearization, in state and \emph{negative} adjoint deviations, is
+\begin{equation}\label{eq:H}
+                 \Hy_a=\begin{pmatrix}-A_a&\Dact\\ M_a&A_a\end{pmatrix}.
+\end{equation}
+Suppose the nearest spectrum to the imaginary axis consists of two simple real eigenvalues \(\pm\lambda_a\), \(\lambda_a>0\). When both adjacent trajectories have nonzero coefficients in these modes, a residence of length \(L\) contributes \(c\ee^{-\lambda_a L}\) to the leading correction to \(\rho T+W(x)\). With a nonzero departing coefficient, starting exactly at the well replaces \(\lambda_a\) by \(2\lambda_a\). The doubled exponent also occurs for certain nonconstant approaches with zero slow coefficient. In that case we solve an equation linearized along the entire approach.
+
+For the comparison of costs and the resulting time allocation we assume strict frequency tests and simple real leading pairs at the active wells. We also require nonvanishing interactions. In the case of a nonconstant fast approach this involves a further spectral separation and a condition on the linearized equation along the approach (Assumption~\ref{ass:tails} and the condition after \eqref{eq:alpha}). Under the hypotheses of Theorem~\ref{th:selection}, each contribution \(c_j\ee^{-\alpha_j L_j}\) for a switching trajectory has \(c_j>0\). When all competing coefficients are positive, exact minimization favors the largest
+\[
+                   \nu=\left(\sum_j\alpha_j^{-1}\right)^{-1}
+\]
+and the residence fractions are \(\nu/\alpha_j\). The theorem also compares coefficients at equal \(\nu\) and gives the bounded time offsets. A negative coefficient can occur for residence at a single well. Among such alternatives the smallest exponent wins. These conclusions compare the costs of feasible paths with the costs of arbitrary global minimizers. No isolation or prescribed number of the limiting connections is needed.
+
+For square-integrable controls with vanishing total error, the same comparison gives a lower bound at their limiting profiles, sharp at the scale of the sum of the exponentials (Theorem~\ref{th:price}). For instance, suppose the itinerary is unique up to translation and contains a transition. If the permitted total error \(\epsilon_T\to0\) has rate \(\gamma=\lim(-\log\epsilon_T)/T<\nu\), the possible fractions \(f_j\) are exactly those with \(\sum f_j=1\) and \(f_j\ge\gamma/\alpha_j\). For \(\gamma\ge\nu\) the fractions are fixed (Corollary~\ref{cor:budget}). Convergence to an optimal control in the unnormalized space-time \(L^2\) norm for every input within budget holds exactly when the budget is \(o(\ee^{-\nu T})\) (Corollary~\ref{cor:norm}).
+
+A further question concerns infinitesimal displacements of the crossing times. Suppose the bounded solutions of the linearized equations along each limiting crossing are just its time translations to first order, and the two endpoint profiles have no bounded variations satisfying the homogeneous endpoint condition. Theorem~\ref{th:curvature} gives one small eigenvalue of the full input second variation for each crossing. After division by the common magnitude \(\kappa\ee^{-\nu T}\) of the marginal costs of time, they converge to the eigenvalues of a weighted tridiagonal matrix determined by the exponents and the crossing controls. Here \(\kappa=\prod_j(\alpha_jc_j)^{\nu/\alpha_j}\). If a single collection of such profiles wins up to translation, the finite-horizon global minimizer is eventually unique.
+
+The following example puts both the global tests and the time allocation into the geometry of \eqref{eq:heat}. The target is chosen once before the horizon varies.
+
+\begin{theorem}\label{th:application}
+Fix any allowed \(n,r,R\), any \(K_0>0\) and any nonzero \(0\le N\in C_c^\infty(\Omega\setminus\overline\omega)\). Set
+\begin{equation}\label{eq:family}
+ f(s)=s+\eps(\sqrt{1+s^2}-1),\qquad
+ z=-\frac{\Lambda}{\beta\eps}(-\Delta+1)N\big|_D .
+\end{equation}
+For all sufficiently small \(\eps>0\) and then all sufficiently small \(\beta>0\), there is a \(\Lambda=\Lambda(\eps,\beta)>0\) with the following properties.
+\begin{enumerate}
+ \item There are exactly two wells \(a<0\) and \(0\), with \(\snorm a<K_0\). Both have strict frequency tests and simple nearest spectrum as above. We have \(\rho=m\), \(\A=\{a,0\}\), and \eqref{eq:arrow} holds precisely in the direction \(a\to0\).
+ \item For every fixed \(\snorm x\le K_0\), the global minimizer is unique for all sufficiently large horizons. We have
+ \[
+              W(x)=d(x,0)+W(0)\le d(x,a)+W(a).
+ \]
+ Strict inequality is equivalent to the existence of an admissible trajectory on \([0,\infty)\) from \(x\) with
+ \begin{equation}\label{eq:attain}
+           y(t)\longrightarrow0\ \text{in }H,\qquad
+           J_t(x,u)-mt\longrightarrow d(x,0).
+ \end{equation}
+ In this strict case every global minimizer satisfies \eqref{eq:one} at zero. At equality every sufficiently long global minimizer switches from \(a\) to zero. It satisfies \eqref{eq:one} on the two successive intervals with their respective endpoints and wells. The constants may depend on \(x\), and the time \(s_T\) separating the intervals satisfies
+ \begin{equation}\label{eq:share}
+ s_T=\frac{\lambda_0}{\lambda_0+\iota\lambda_a}T+O(1),\qquad \iota\in\{1,2\}.
+ \end{equation}
+ Corollary~\ref{cor:application} locates both regimes and the exceptional exponent \(\iota=2\) by two Lipschitz graphs over the mean-zero initial data.
+ \item The datum \(x=0\) satisfies \eqref{eq:attain}. The datum \(x=a\) forces switching with \(\iota=2\). For this datum the first fraction tends to \(1/3\) as the construction parameters tend to zero.
+\end{enumerate}
+\end{theorem}
+
+Only the lower graph separates the two regimes. For each fixed \(x\) in the prescribed ball with mean at or below this graph, every sufficiently long minimizer switches from \(a\) to zero. At equality the exponent for the first residence doubles from \(\lambda_a\) to \(2\lambda_a\), so \(\iota=2\) in \eqref{eq:share}. Above the lower graph there is just one residence, at zero. Its exponent doubles from \(\lambda_0\) to \(2\lambda_0\) on the upper graph.
+
+A different obstruction occurs when periodic operation improves on every steady pair.
+
+\begin{theorem}\label{th:failure}
+Let \(n=1\), \(f(s)=s^3\), \(R>0\), and \(\beta>0\). For every sufficiently small \(r>0\) there exists an even \(z\in C_c^\infty(\Omega\setminus\overline\omega)\) with exactly two wells, both satisfying the strict frequency test, and \(\rho<m\).
+\end{theorem}
+
+\subsection{Relation with earlier work}
+
+Pighin proposes an exponential estimate for arbitrary bounded initial data and targets, allowing local control \cite[preprint v3, Conjecture 4.1, (60)]{PighinH}. Take the observation region \(\Omega\setminus\overline\omega\), equal to \(D\) up to a null set. For fixed \(x,z\) the conjecture asks for a steady optimum \((a,u_a)\) for each minimizer such that, for \(0\le t\le T\),
+\[
+ \snorm{y(t)-a}+\snorm{u(t)-u_a}\le K\big(\ee^{-\mu t}+\ee^{-\mu(T-t)}\big),
+\]
+with \(K,\mu>0\) independent of \(T\). Even allowing a new choice at each horizon and for each minimizer, the state estimate alone would give
+\[
+ \dist_H(y(t),S_y)\le |\Omega|^{1/2} K\big(\ee^{-\mu t}+\ee^{-\mu(T-t)}\big).
+\]
+By continuity in \(H\) this consequence holds at every time even if the estimate is imposed only almost everywhere.
+
+Both constructions contradict the preprint conjecture. In Theorem~\ref{th:application} take \(x=a\). By \eqref{eq:share}, \(s_T/T\to\lambda_0/(\lambda_0+2\lambda_a)\in(0,1)\). The estimates on the two intervals give
+\[
+             y(s_T/2)\to a,\qquad y((T+s_T)/2)\to0\quad\text{in }H .
+\]
+At some time \(t_T\) between these midpoints, \(\norm{y(t_T)-a}=\norm a/2\). Hence \(\dist_H(y(t_T),\{a,0\})=\norm a/2\), whereas both distances in time to the ends grow at least linearly in \(T\). In Theorem~\ref{th:failure} take \(x=0\). Since \(\rho<m\), Theorem~\ref{th:value} gives a fixed positive fraction of the middle third of every sufficiently long horizon at a fixed positive distance from \(S_y\).
+
+The selection question in \cite[\S5.2]{PighinJ} presupposes a turnpike. For instance, with the same target as in Theorem~\ref{th:application} but \(x=0\), the selected well is zero. The two counterexamples concern specific targets. Pighin's positive results \cite[preprint v3, Theorems 0.1 and 0.4]{PighinH} give exponential attraction for small targets and convergence of the averaged minimum to \(m\) for arbitrary bounded targets under full actuation. With partial actuation the instantaneous elliptic residual need not vanish on \(D\), a fact used in Section~\ref{sec:failure}.
+
+Rapaport and Cartigny \cite[Fig.~4 and accompanying example]{RC} compare two approach values in a scalar discounted infinite-horizon problem. At the threshold either turnpike can be approached optimally at maximum speed. In Corollary~\ref{cor:application} the two scores agree throughout the region at and below the lower graph. At such a tie every sufficiently long minimizer has a long residence near \(a\) followed by one near zero.
+
+Geshkovski and Zuazua \cite[\S15]{GZ} ask about selection and exponential distance to a set. They suggest the largest Hamiltonian spectral abscissa as a possible selection rule in the numerical boundary example of their Figure~9.9. Our rates \(\lambda_a\) measure the distance of the nearest spectrum to the imaginary axis. A ranking of individual steady spectra cannot describe Theorem~\ref{th:application}. Both the initial state and the free exit matter, and a single winning well need not exist. We leave the particular boundary example aside. Trélat and Zuazua \cite[\S3.4.2]{TZsurvey} also discuss several steady optima, endpoint dependence and cheaper recurrent behavior. Sakamoto and Zuazua \cite[Theorem 4 and \S5.1]{SZ} use stable and unstable manifolds for a local nonlinear turnpike and discuss paths near two steady optima in a finite-dimensional example. Zaslavski \cite{Zas} studies multiple turnpikes for linear dynamics with nonconvex costs.
+
+Tr\'elat and Zhang \cite{TZhang} study integral and measure turnpikes for evolution equations. For connections with dissipativity, including converses, see \cite{FKJB} in continuous time and \cite{GM} in discrete time. Here the dissipation inequality towards a finite set is itself characterized by periodic returns and local quadratic forms. The discrete-time formulation of Gr\"une, Kellett and Weller \cite[\S4]{GKW} bounds the number of visits outside a neighborhood of an optimum on initial intervals, with a tolerance that may depend on the interval. Here we ask which transitions a total error budget permits and at which times.
+
+Gilbert \cite[Example 5.5, pp.~735--736]{Gilbert} already gives two global steady minima and cheaper periodic operation. In his example
+\[
+       \dot x_1=x_2,\qquad \dot x_2=-x_1-x_2+u,\qquad
+       \ell_G=(x_1^2-1)^2-x_2^2 .
+\]
+The minimum steady cost is zero at \((\pm1,0)\). To see the improvement directly, take \(\xi=h\cos(3t)\), \(x_1=1+\xi\), \(u=1+\xi+\dot\xi+\ddot\xi\), of allowed period \(2\pi/3\). Averaging \(4\xi^2+4\xi^3+\xi^4-\dot\xi^2\) gives \(-5h^2/2+3h^4/8<0\) for small nonzero \(h\). Thus a quadratic test detects the improvement. For earlier sinusoidal tests see the discussion of Test T2 in \cite[\S6, p.~738]{Gilbert}.
+
+Bernstein and Gilbert \cite[\S VII, second example, p.~678, (7.2)--(7.6)]{BG} give a scalar system \(\dot x=-x+u\) with running cost \(2ux-x^2-(u-x)_+^3\), where \(w_+=\max\{w,0\}\). At the unique steady minimum \(x=u=0\) the quadratic multiplier \(2/(1+\nu^2)\) is positive but tends to zero as the frequency \(\nu\) increases. For \(u=h\sin(t/h)\), \(0<h\le1/(2\pi)\), the periodic state has amplitude \(h^2/\sqrt{1+h^2}\) and \(u-x\) has amplitude \(h/\sqrt{1+h^2}\). Since \(2ux-x^2=x^2+(x^2)'\), the quadratic part has mean \(O(h^4)\) as \(h\downarrow0\), while the subtracted cube has mean of order \(h^3\). Thus arbitrarily small periodic inputs improve the cost.
+
+In Theorem~\ref{th:failure} the tracking cost is quadratic and both global steady minima have a strict gap uniform over all real frequencies. The limiting observation in \eqref{eq:signal} uses the mean cube of the time derivative of a boundary slope. Its first two variations vanish about every constant slope. We preserve the gaps for a smooth target and a distributed input on a ball of positive radius while lowering the mean cost by a periodic perturbation of finite amplitude. Lemma~\ref{lem:harmonic} derives the harmonic test for \eqref{eq:heat}. In Section~\ref{sec:converse}.3 we also deduce a strict gap from a uniform estimate on the state alone along exact optimizers.
+
+A\v{s}kovi\'c, Tr\'elat and Zidani \cite[published Theorem 5.1]{ATZ} obtain a two-term value expansion for finite-dimensional nonlinear problems with prescribed endpoints. The correction is the sum of forward and backward costs under assumptions A1--A6, including strict dissipativity (A4). Their linear-quadratic result \cite[\S4, Theorem 2, (34)]{ATZL} already treats a free terminal state, with a forward cost and an additive constant. In \eqref{eq:expansion} the rate can be below \(m\), and the constant term requires minimization over critical states with their individual exit costs.
+
+The return construction and the determination of \(W\) by its values on \(\A\) have antecedents in autonomous weak KAM theory \cite{Fathi,DFIZ}. For a graph theorem with constrained velocities see \cite[Corollary 5.1]{CM}. In our setting the heat flow contracts differences but need not steer exactly to a prescribed state. We obtain full convergence by stretching the control in time and using compactness at a positive-time cut. Recovering the full adjoint from a minimizing past requires observation only on the internal ball.
+
+Exponential costs for displacing a scalar interface with prescribed ends are already explicit in Bertini, Brassesco and Buttà \cite[Theorems 2.1 and 2.2]{BBB}. Fusco \cite[Theorems 1.1 and 2.5]{Fusco} obtains inverse-rate time fractions and exponential interactions for periodic motions near a cycle of connections. Our comparison allows different ordered lists, a prescribed initial state and an optimized free exit. The signs for a list with a transition follow by joining just two adjacent profiles. The lower bound for an exact optimum requires the converse operation, separating a continuous trajectory without resetting its state.
+
+Finite interaction matrices also appear in the spectral stability of multi-pulses. Parker, Kevrekidis and Sandstede \cite[Theorem 2]{PKS} reduce a lattice spectral problem to a finite determinant. Parker and Sandstede \cite[Theorem 5.3]{PS} treat periodic multi-pulses in Hamiltonian PDEs. In Theorem~\ref{th:curvature} the spectral problem is for the second variation in the input space of a finite-time minimizer. A prescribed state and a free endpoint fix the two ends of the matrix, and global time allocation determines its common exponential scale. For the two-well problem we also use a local reduction of bounded motions, a method with precedents in spatial dynamics \cite{Mielke}.
+
+\paragraph{Organization.}
+Sections~\ref{sec:value}--\ref{sec:transitions} prove Theorem~\ref{th:value}. Sections~\ref{sec:profiles}--\ref{sec:converse} identify the interior trajectories and characterize uniform exponential estimates and quadratic dissipation in Theorems~\ref{th:uniform} and \ref{th:dissipation}. Sections~\ref{sec:selection}--\ref{sec:reflection} compare the costs of distinct choices and compute the correction at a fast approach. Section~\ref{sec:tolerance} extends the comparison to approximate controls. Section~\ref{sec:curvature} relates timing, uniqueness and the second variation. Sections~\ref{sec:wells}--\ref{sec:tails} construct and analyze \eqref{eq:family}. Section~\ref{sec:failure} proves Theorem~\ref{th:failure}.
+
+\paragraph{Conventions and notation.}
+All spaces are real except in spectral calculations. Norms without subscripts are spatial \(L^2\) norms, or the associated product norms. We use the sum of spatial sup norms for tuples with subscript \(\infty\). For measurable functions we take essential suprema. The Dirichlet Laplacian has domain \(\Op\), and \(\lambda_D>0\) denotes the first eigenvalue of \(-\Delta\). In estimates \(c,K\) denote positive constants that may change from line to line. A time is interior along a sequence if its distances to both temporal endpoints diverge. All minima and minimizers refer to global ones unless qualified.

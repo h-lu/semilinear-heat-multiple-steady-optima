@@ -1,0 +1,149 @@
+\section{A cubic reaction with cheaper periodic operation}\label{sec:failure}
+
+We prove Theorem~\ref{th:failure}. The mechanism uses an exterior observation whose time average vanishes to second order about every steady profile in a limiting measurement. A finite periodic motion has a nonzero average for the same measurement. We approximate it by smooth targets, with bounds uniform in the temporal frequency, and keep two strict steady minima at equal value throughout the final comparison.
+
+\subsection{Two coefficients at the outer boundary}
+
+Take \(\Omega=(-R,R)\), \(0<r\le R/2\), \(f(y)=y^3\). On each exterior interval use \(s=R-|x|\), increasing inward. A steady profile there satisfies \(Y_b''=Y_b^3\), \(Y_b(0)=0,\ Y_b'(0)=b\). If \(F\) has initial slope one, then \(F'=\sqrt{1+F^4/2}\) up to blowup at the finite length \(l_*=\int_0^\infty(1+t^4/2)^{-1/2}\,\de t\). Thus
+\begin{equation}\label{eq:cubicslope}
+     Y_b(s)=\operatorname{sign}(b)\sqrt{|b|}\,F(\sqrt{|b|}\,s),
+             \qquad |b|< (l_* /(R-r))^2
+\end{equation}
+with \(Y_0=0\). Finiteness at the interface gives the strict bound. In particular, on a fixed shorter collar such as \(0\le s\le R/3\), all fixed-order spatial and slope derivatives are bounded uniformly even over all steady inputs. For slope zero use smooth dependence in the ordinary differential equation. Taylor recursion gives only powers \(s^{4j+1}\). In particular the coefficient of \(s^5\) is \(b^3/20\) and that of \(s^{11}\) vanishes.
+
+For a time-periodic state smooth on the collar, let \(b(t)=\partial_s y(t,0)\) on one side and let \(A_j(t)\) be its Taylor coefficient of \(s^{2j+1}\). The equation \(y_{ss}=y_t+y^3\) and the zero boundary data give vanishing even coefficients and
+\begin{equation}\label{eq:jets}
+       A_0=b,\qquad (2j+3)(2j+2)A_{j+1}
+                   =A_j'+\sum_{i+k+l=j-1}A_i A_k A_l .
+\end{equation}
+Here primes on time-dependent coefficients denote time derivatives. Thus
+\[
+ A_1=b'/6,\quad A_2=b''/120+b^3/20,\quad
+                      A_3=b'''/5040+13b^2b'/840 .
+\]
+With \(\langle\cdot\rangle_t\) denoting time average, this gives
+\begin{equation}\label{eq:signal}
+ 20\langle A_2\rangle_t=\langle b^3\rangle_t,\qquad
+                  103950\langle A_5\rangle_t=\langle(b')^3\rangle_t .
+\end{equation}
+Indeed \(110\langle A_5\rangle_t=\langle3b^2A_3+6bA_1A_2+A_1^3\rangle_t\).
+The terms proportional to \(b^4b'\) integrate to zero. Integration by parts gives
+\(\langle b^2 b'''\rangle_t=\langle(b')^3\rangle_t=-2\langle b b'b''\rangle_t\), with resulting coefficient \(3/5040-1/240+1/216=1/945\).
+
+Choose \(\psi_j\in C_c^\infty(1,2)\) with \(\int t^k\psi_j(t)\,\de t=\ind_{k=j}\) for \(0\le k\le11\), for \(j=5,11\). One may multiply a bump positive on an interval by a polynomial of degree at most eleven and solve using the positive definite moment matrix. For \(0<2\eta<R/3\) put
+\begin{equation}\label{eq:collar}
+ \begin{gathered}
+   Z_{j,\eta}(s)=\eta^{-j-1}\psi_j(s/\eta),\qquad a_5=20,\quad a_{11}=103950,\\
+   \cP_{j,\eta}(y)=\frac{a_j}{2}\sum_{\pm}\int Z_{j,\eta}(s)y(\pm(R-s))\,\de s .
+ \end{gathered}
+\end{equation}
+The integral on one side extracts the coefficient of \(s^j\) with error bounded by \(K\eta^{12-j}\sup|\partial_s^{12}y|\). The same bound applies to differentiated profiles. Thus \(\cP_{5,\eta}\) converges to the average of the two cubed slopes and \(\cP_{11,\eta}\) to zero on all steady states, including two derivatives in the slopes. Their time averages on smooth periodic motions have the two limits in \eqref{eq:signal}, averaged over the sides.
+
+For each fixed \(r>0\) there is a genuine periodic input with strictly positive limiting eleventh observation. Start on the exterior with the linear heat solution
+\[
+  v(t,s)=\Ima\left(
+   \ee^{\ii t}\frac{\sinh(\sqrt{\ii}\,s)}{\sqrt{\ii}}
+       +\ee^{2\ii t}\frac{\sinh(\sqrt{2\ii}\,s)}{2\sqrt{2\ii}}\right).
+\]
+Multiply its continuation by a smooth cutoff equal to one through the interface and slightly beyond, zero near the center. Reflect evenly. Then \(v_t-v_{xx}=Bu_1\) for a smooth \(2\pi\)-periodic input supported strictly inside \(\omega\). For input \(\delta u_1\) the cubic periodic response is \(y_\delta=\delta v+O(\delta^3)\), including the boundary slope and its first time derivative. Indeed the periodic Dirichlet heat inverse is bounded on \(C^k_{\rm per}(\R;C(\overline\Omega))\) by integration from the past, for each fixed integer \(k\). Apply the implicit function theorem to \(y=\delta v-(\partial_t-\partial_{xx})^{-1}y^3\) there. Taking \(k=10\), the equation for \(y_{xx}\) and interval Dirichlet inversion give spatial derivatives through order twelve, spending one time derivative per two spatial derivatives. On each side
+\[
+          b_\delta'(t)=\delta(\cos t+\cos 2t)+O(\delta^3),\qquad
+                 \langle(\cos t+\cos 2t)^3\rangle_t=3/4 .
+\]
+Fixing \(\delta>0\) small gives the claimed sign. It remains to make this observation large in the cost while keeping the entire family of frequency forms positive.
+\subsection{A small actuator and estimates uniform in frequency}
+
+Use the fixed space \(\mathcal U=L^2((-1,1),\de\xi/2)\), with mean \(\mu(g)=\int_{-1}^1g\,\de\xi/2\). Write \(u(x)=g(x/r)/(2r)\) on \(\omega\), so \(2r\norm u^2=\norm g_{\mathcal U}^2\), and let \(B_rg=Bu\). Put \(B_0g=\mu(g)\delta_0\) as an auxiliary limit. In the dual of the gradient norm on \(\V\),
+\begin{equation}\label{eq:point}
+                \norm{B_r-B_0}_{\mathcal U\to H^{-1}}\le\sqrt r
+\end{equation}
+by \(|\varphi(r\xi)-\varphi(0)|\le\sqrt r\norm{\varphi'}\). For every \(r\ge0\) in this range the steady state \(Y=Y_r(g)\) exists uniquely by minimizing the strictly convex Dirichlet plus quartic energy with forcing \(B_rg\). On bounded input balls it is bounded in \(\V\) by energy testing. By \eqref{eq:point} and monotonicity it converges in \(\V\) to \(Y_0(g)\) uniformly on such balls. Convergence includes the first two derivatives in operator norm. In fact \(A_Y=-\partial_{xx}+3Y^2\) has inverse \(H^{-1}\to\V\) of norm at most one in the gradient norms, and \(\V\hookrightarrow C(\overline\Omega)\). Use the implicit function theorem and subtract the derivative equations with sources \(B_r v\) and \(-6Yw_1w_2\), where \(w_i\) are first variations.
+
+For two parameters \(\theta,M\) take the even target on the two observation intervals
+\begin{equation}\label{eq:cubictarget}
+          z(\pm(R-s))=\frac{20\theta Z_{5,\eta}(s)+103950 M Z_{11,\eta}(s)}
+                                  {4r\beta} .
+\end{equation}
+The scaled steady cost \(2r(\ell-\ell(0,0))\) becomes
+\begin{equation}\label{eq:cubiccost}
+ \mathcal J_{r,\eta}(g)=\tfrac12\norm g_{\mathcal U}^2+
+       r\beta\norm{CY}^2-\theta\cP_{5,\eta}(Y)-M\cP_{11,\eta}(Y).
+\end{equation}
+The same formula for the running cost uses the actual time-dependent state. Denote the inward slopes of the steady \(Y\) at the two outer ends by \(b_\pm\). For a complex input direction \(v\in\mathcal U_\Cplx\) define
+\begin{equation}\label{eq:cubicvar}
+           W_1=(A_Y+\ii\nu)^{-1}B_r v,\qquad
+                    W_2=-A_Y^{-1}(6Y|W_1|^2)
+\end{equation}
+and write \(w_\pm,\xi_\pm\) for their respective inward slopes. The frequency form in the scaled variables is
+\begin{equation}\label{eq:cubicform}
+ \begin{split}
+ \mathcal Q_{r,\eta}(v,\nu)
+   ={}&\norm v_{\mathcal U}^2+
+       2r\beta\big(\norm{CW_1}^2+\ip{CY}{CW_2}\big)\\
+     &-\theta\cP_{5,\eta}(W_2)-M\cP_{11,\eta}(W_2).
+ \end{split}
+\end{equation}
+For nonzero frequency \(W_2\) is twice the mean second state variation in the real harmonic direction. Thus \eqref{eq:cubicform} is twice the mean second cost derivative as in Lemma~\ref{lem:harmonic}. At zero it is the complexified static Hessian. At a well with \(r>0\) it is exactly \(2r\) times the quadratic form in \eqref{eq:test} on the rescaled direction.
+
+We claim that for bounded \(\norm g_{\mathcal U}\), \(\norm v_{\mathcal U}\le1\), \(0\le r\le R/2\), uniformly for \emph{all} real \(\nu\),
+\begin{equation}\label{eq:uniformjets}
+ \cP_{5,\eta}(W_2)=\tfrac12\sum_\pm
+            (3b_\pm^2\xi_\pm+6b_\pm|w_\pm|^2)+O(\eta),\qquad
+                  \cP_{11,\eta}(W_2)=O(\eta).
+\end{equation}
+First compute the coefficients at a fixed frequency. On the collar the steady equation, the equation for \(\Rea(\ee^{\ii\nu t}W_1)\) and the second variation equation are exactly the equations through second order in a real amplitude for \(y_{ss}=y_t+y^3\). The second variation has mean \(W_2/2\) for \(\nu\ne0\). Its second harmonic can be obtained locally by solving the corresponding inhomogeneous linear ordinary differential equation with zero outer datum and any inward slope. This gives a formal expansion through order two satisfying the collar equations to that order, which is sufficient for the algebraic recursion \eqref{eq:jets}. Twice the mean second derivative of \(b^3\) is \(3b^2\xi+6b|w|^2\). That of \((b')^3\) vanishes at every constant \(b\). Apply \eqref{eq:signal}, and then continuity at \(\nu=0\).
+
+For the error bounds, real-part testing in \eqref{eq:cubicvar} gives uniform \(\V\) bounds on both variations. On the fixed collar \(W_1''=(3Y^2+\ii\nu)W_1\). Testing with a cutoff \(\zeta^2\overline{W_1}\) supported short of the inner edge, possibly nonzero at \(s=0\), gives
+\[
+      \int\zeta^2|W_1'|^2+|\nu|\int\zeta^2|W_1|^2
+                                  \le K\int|\zeta'|^2|W_1|^2 .
+\]
+Use the real part first to absorb the cross term, and then the imaginary part. Iterating on finitely many nested collars gives decay of the local \(L^2\) norms of \(W_1,W_1'\) by any prescribed power of \(|\nu|^{-1}\) at large frequency. Each further two derivatives from the equation cost at most one power of \(1+|\nu|\), since the steady coefficients have uniform derivatives. By one-dimensional Sobolev embedding the spatial derivatives through order twelve are uniformly bounded on a smaller fixed collar. The equation for \(W_2\) gives the same bounded derivatives there. Taylor estimation in \eqref{eq:collar} proves \eqref{eq:uniformjets}.
+
+Moreover, \(W_1,W_2\) converge in \(\V\) to their point-source counterparts uniformly over these directions and frequencies as \(r\to0\), by subtraction in \eqref{eq:cubicvar} and \eqref{eq:point}. Their slopes converge uniformly too, by the common collar \(C^2\) bounds and compactness into \(C^1\) there. The same argument applies to the static derivatives, and to continuity under small changes in \(g\) uniformly in \(\nu\). Consequently in the joint regime
+\begin{equation}\label{eq:joint}
+                       r\to0,\qquad (1+|M|)\eta\to0 ,
+\end{equation}
+for bounded \(\theta\), \eqref{eq:cubiccost} converges uniformly in \(C^2\) on bounded balls to
+\begin{equation}\label{eq:limitprice}
+      \mathcal J_0(g)=\tfrac12\norm g_{\mathcal U}^2-\theta b(\mu(g))^3 ,
+\end{equation}
+where \(b\) is the common slope at \(r=0\). The forms \eqref{eq:cubicform} converge uniformly on unit vectors and all frequencies to the expression using the limiting slopes in \eqref{eq:uniformjets}, with the terms in \(r\) and \(M\) removed. In particular \eqref{eq:joint} allows a large \(M\) chosen after \(r\).
+\subsection{The tie in the point-source limit}
+
+The state for \(B_0 g\) is even by uniqueness. On each side it equals \(Y_b\) on \([0,R]\), and the derivative jump gives \(\mu=2Y_b'(R)\). This is a smooth increasing bijection from \((-(l_*/R)^2,(l_*/R)^2)\) onto \(\R\). Indeed \(Z=\partial_bY_b\) satisfies \(Z''=3Y_b^2Z,\ Z(0)=0,\ Z'(0)=1\), so \(Z'(R)>0\), and blowup gives the endpoint limits. The least norm at fixed mean \(\mu\) is attained by the constant \(g=\mu\). Negative \(\mu\) has positive cost for \(\theta>0\), and for \(b>0\) the cost of this constant is \(b^3(\Theta(b)-\theta)\), where
+\[
+ \Theta(b)=\frac{2Y_b'(R)^2}{b^3}=\frac{2 F'(R\sqrt b)^2}{b},\qquad
+ \frac{b\Theta'(b)}{\Theta(b)}
+          =\frac{tF(t)^3}{F'(t)}-1,\qquad t=R\sqrt b .
+\]
+The ratio \(tF^3/F'\) goes from zero to infinity with positive derivative, since \(v^3/\sqrt{1+v^4/2}\) is strictly increasing for \(v>0\) with positive derivative. Thus \(\Theta\) has one nondegenerate minimum at \(b_*>0\). For \(\theta_*=\Theta(b_*)\), \eqref{eq:limitprice} has exactly two minima of value zero, at zero and at the constant \(\mu_*=2Y_{b_*}'(R)\). The scalar curvature is positive at each, and the part orthogonal to constants enters only by half its squared norm.
+
+At zero the limiting frequency form is the identity. At \(\mu_*\) put \(Y=Y_{b_*}\) and solve on \([0,R]\)
+\[
+  R_\nu''=(3Y^2+\ii\nu)R_\nu,\quad R_\nu(0)=0,\quad R_\nu'(0)=1 .
+\]
+Then \(W_1=wR_\nu\) on each half and \(2wR_\nu'(R)=\mu(v)\). Let \(K\) solve \(-K''+3Y^2K=0\), \(K(0)=1,\ K'(R)=0\), so \(K>0\). Since \(W_2'(R)=0\) in the half-coordinate, testing its equation against \(K\) gives
+\(\xi=W_2'(0)=-6|w|^2\int_0^R KY|R_\nu|^2\,\de s\).
+The limiting form is therefore
+\begin{equation}\label{eq:bracket}
+ \norm{v-\mu(v)}_{\mathcal U}^2+|w|^2
+ \left(4|R_\nu'(R)|^2-6\theta_* b_*
+        +18\theta_*b_*^2\int_0^R KY|R_\nu|^2\,\de s\right).
+\end{equation}
+Where \(V=|R_\nu|>0\), differentiation gives \(V''\ge3Y^2V\) since the angular contribution is nonnegative and the frequency term has zero real part. Near zero \(V(0)=0,\ V'(0+)=1\). Integration and comparison up to any first positive zero give \(V\ge R_0,\ V'\ge R_0'>0\), precluding such a zero. Thus \(|R_\nu'(R)|\ge R_0'(R)\). The bracket in \eqref{eq:bracket} at zero frequency is \(c_*>0\) by static coercivity. At frequency \(\nu\) it is at least \(c_*+4(|R_\nu'(R)|^2-R_0'(R)^2)\) by positivity of \(KY\). Consequently the form is bounded below by
+\[
+       \norm{v-\mu(v)}_{\mathcal U}^2+
+                \min\{1,c_*/(4R_0'(R)^2)\}|\mu(v)|^2 .
+\]
+This is a uniform positive gap, including frequencies at which the inward response is small.
+
+\subsection{Returning to distributed control}
+
+Choose two disjoint small closed input balls about the limiting minima, and then a short closed interval of positive \(\theta\) around \(\theta_*\). By the convergence in \eqref{eq:joint}, throughout both balls all frequency forms, including the steady Hessians, have common positive lower bounds for small \(r\) and \((1+|M|)\eta\). Zero remains a critical point with value zero, since a first steady variation at zero is linear on each exterior interval and both observations annihilate its first moment.
+
+On the ball of radius \(d\) at \(\mu_*\), the Hessian dominates \(\gamma I\) for some \(\gamma>0\). We can arrange that the gradient norm at the center is less than \(\gamma d/4\) by taking the parameter interval and perturbations small. The cost is strictly higher on the boundary than at the center, and has a unique minimum in the interior by weak lower semicontinuity of a continuous convex function on the ball. Its value varies continuously in \(\theta\), for example by uniform Lipschitz dependence on this ball. At the limiting tie its derivative in \(\theta\) is \(-b_*^3<0\), by the implicit function theorem at the nondegenerate minimum. Thus the two ends of the parameter interval give opposite signs, preserved by uniform convergence. An intermediate \(\theta\) gives a tie with zero.
+
+To exclude other global minima, the reward terms in \eqref{eq:cubiccost} are uniformly bounded on the full input space by \eqref{eq:cubicslope}, \eqref{eq:collar} and \eqref{eq:joint}. The squared norm therefore excludes the exterior of a fixed large ball. At \(\theta_*\) the limiting price has a positive gap off the two small balls. Indeed a sequence of costs tending to zero has orthogonal part tending to zero and scalar means approaching the two zeros by scalar coercivity. A sufficiently short interval in \(\theta\) and uniform convergence on the large ball preserve this gap. The rescaling from \(g\) to \(u\) is bijective at each \(r>0\) and has the same factor \(2r\) for squared norms and cost. Thus the frequency gaps transfer to \eqref{eq:test}.
+
+Finally fix any sufficiently small positive \(r\). Use the periodic competitor following \eqref{eq:signal} for that \(r\). Its positive energy terms in \eqref{eq:cubiccost} are finite, the fifth observation remains bounded as \(\eta\to0\) and the mean eleventh observation has a strictly positive limit. Choose \(M>0\) large enough for a strictly negative mean for all \(\theta\) in the fixed interval and all sufficiently small \(\eta\). Then take \(\eta\) small enough also for the preceding perturbation estimates, and tune \(\theta\) to the tie. The target \eqref{eq:cubictarget} is now a single smooth target compactly supported in the exterior. Both steady optima have scaled excess zero, whereas a periodic input has negative scaled excess. This proves Theorem~\ref{th:failure}. The time-fraction conclusion of Theorem~\ref{th:value} applies to the true finite-horizon minimizers.

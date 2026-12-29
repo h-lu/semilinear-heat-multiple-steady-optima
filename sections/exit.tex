@@ -1,0 +1,86 @@
+\section{Which steady state supplies the free exit?}\label{sec:exit}
+
+The exit determines which end of an ordered list can meet the free terminal condition. In \eqref{eq:shifted} this condition is positive and large in the second component. We first use the auxiliary cost to identify the sign on a terminal limit. We must then exclude a transition receding to the remote past, since such a transition would be invisible on fixed terminal windows.
+
+\begin{prop}\label{prop:exit}
+For every sufficiently small fixed \(\eps>0\) and then all sufficiently small \(\beta>0\) there is exactly one exit among the paths in Definition~\ref{def:profiles} when either well is allowed as the past limit. Its past well is zero and its departing coefficient is a positive multiple of \(E_+\) there. The exit satisfies the nondegeneracy condition of Section~\ref{sec:curvature}.
+\end{prop}
+
+\subsection{Limits at fixed nonlinearity}
+
+Fix \(\eps>0\) in the range of Section~\ref{sec:modes}. All estimates in this section may depend on it. We consider finite optima from bounded initial states and exits as \(\beta\downarrow0\). The uniform bounds from \eqref{eq:shifted} and heat compactness apply up to the free end, since \(p^0\) converges smoothly. There is also a common integral bound
+\begin{equation}\label{eq:exitd}
+              \int \dist_{H\times U}((y,u),S)^2\,\de t\le K_\eps .
+\end{equation}
+For finite optima use the zero input to bound the value for \(j_\beta\) above, uniformly in time, by contraction to zero. Repeat the optimal input periodically. Its periodic state is uniformly bounded by the input bound and heat comparison. The two costs on the interval differ by a bounded amount by contraction in \eqref{eq:jaux}. Apply \eqref{eq:periodest} to the periodic pair, then use the time \(L^2\) bound on the state difference. For exits apply this to longer and longer suffixes starting near the past well.
+
+Any terminal limit on \((-\infty,0]\) has optimal free suffixes for \(j_0\). Indeed compare with every fixed bounded input on a finite suffix and pass to the limit by \eqref{eq:jaux} and continuity of the state. Approximation gives the comparison for all \(L^2\) inputs. The two wells remain separated at fixed \(\eps\), and \eqref{eq:exitd} and the common time modulus imply convergence to one of them in the past. By compactness this holds also in spatial sup norm. The adjoint converges to its steady value by translating to the past and using uniqueness of the entire bounded response in its equation. Lemma~\ref{lem:tube} applies with the same proof for \(j_0\). Its constants can be uniform as \(\beta\to0\) by \eqref{eq:periodest} and the bounded coefficients. In particular limiting tails are exponential.
+
+We also need the following exclusion of returns, uniform as \(\beta\to0\). There is no sequence of subarcs of such optima or exits with both endpoint states approaching the same well and a point a fixed positive distance in \(H\) from the two wells in between. Use the well of each instance in this assertion. If such subarcs existed, replace the input on them by that of the well and replay the suffix. The replacement costs \(o(1)\) on the subarc and changes the suffix cost by \(o(1)\), by contraction and the bounds in \eqref{eq:jaux}. Suffix optimality bounds the original subarc cost above by \(o(1)\). Its length has a positive lower bound by continuity uniformly on the windows considered. At a varying initial point near a well this follows also by direct comparison with the steady evolution using the input bound. Periodic repetition of the subarc input has an initial mismatch \(o(1)\), since the contraction factor is bounded away from one. Thus its cost per full period is at most \(o(1)\), contradicting \eqref{eq:periodest} and the uniform time modulus at the excursion. This proof uses comparisons in which the endpoint of the subarc is free to move.
+
+\subsection{A sign comparison for the auxiliary cost}
+
+Let \(g_t^0\) denote the free value for \(j_0\) and use the two wells at \(\beta=0\). For each well \(e\), \(g_t^0(e)\) decreases weakly in \(t\) by a steady wait and has a finite limit \(w_e^0\). For the lower bound one may clip inputs to a common interval \([-K_\eps,K_\eps]\). By heat comparison and boundedness of \(L_0p^0\), the change of the linear state term is bounded by a fixed multiple of the space-time \(L^1\) norm of the removed input. The saving in the control square dominates this for a sufficiently large cutoff. Periodic replay now gives the lower bound as for \eqref{eq:exitd}. Also \(g_t^0\) has a common \(H\)-Lipschitz constant by contraction. Any path from \(e\) tending to zero with convergent integrated \(j_0\)-cost \(L_-\) satisfies
+\begin{equation}\label{eq:auxprice}
+                             L_-\ge w_e^0-w_0^0 .
+\end{equation}
+Indeed append arbitrarily long nearly optimal suffixes after a fixed prefix, compare suffix values to those from zero, and then let the prefix length tend to infinity.
+
+Take a terminal limit at \(\beta=0\), with input \(u\) and past well \(e\). On \([-l,0]\) replay \(u\) from \(e\), giving state \(y_l\) and cost \(g_l^0(e)+o(1)\) by suffix optimality and contraction. Split the input into \(u_+=\max(u,0)\) from zero and \(-u_-=\min(u,0)\) from \(e\), with states \(P_l\ge0\) and \(-A_l\le0\). Continue the latter with zero input for all positive times. Let \(L_+\) be the first cost to time zero and \(L_-\) the second cost to infinity. Then
+\begin{align}
+ g_l^0(e)+o(1)
+ &\ge L_++L_-+\ip{p^0}{P_l(0)-y_l(0)}\nonumber\\
+ &\ge g_l^0(0)+w_e^0-w_0^0+\ip{p^0}{P_l(0)-y_l(0)} .
+                                                        \label{eq:splitend}
+\end{align}
+Indeed \(-A_l\le y_l\le P_l\) and \(h(P_l)+h(-A_l)\ge h(y_l)\) by evenness and monotonicity on the positive axis. The control squares add. In \eqref{eq:shift} the remaining \(\Psi\) on the future continuation is nonpositive and the initial pairings cancel. The terminal pairing in \eqref{eq:splitend} is exactly what remains. Use \eqref{eq:auxprice} for the second inequality.
+
+The last pairing is nonnegative and tends to zero. But \(P_l-y_l\) has nonnegative initial state, potential between zero and two and source \(Bu_-\). Its contribution to the pairing from any fixed compact interval of negative times is bounded below by the integral there of \(\ip{B^*\ee^{(-t)(\Delta-2)}p^0}{u_-(t)}\). Strict positivity of the Dirichlet kernel implies \(u_-=0\) on the whole past. The bounded past state is therefore nonnegative, so its past well is zero. By \eqref{eq:shifted}, \(R\ge \ee^{(-t)(\Delta-2)}p^0\) on \(t<0\).
+
+The departing coefficient at zero must be nonzero. Choose \(b'\) strictly between \(\lambda_0\) and \(2\lambda_0\) as in Lemma~\ref{lem:tails}. In \eqref{eq:poslin} take \(\Lambda'=\Lambda(\eps,0)\) and \(\eta>0\) with \(\mu_\eta<b'\). Far enough in the past,
+\[
+        \eps h(Y)\le\eta Y,\qquad
+        \eps h'(Y)\le\eta,\qquad h'(Y)\ge(1-\eta)Y .
+\]
+Thus \((Y,R)\) is a nonnegative supersolution of \eqref{eq:poslin} on that past half-line. Its second component dominates a positive heat image at the finite cut. The comparison after \eqref{eq:positivegap} gives a positive lower bound of order \(\ee^{\mu_\eta t}\) as \(t\to-\infty\). This excludes the \(O(\ee^{b't})\) alternative in \eqref{eq:tails}. The coefficient is a positive multiple of \(E_+\) by nonnegativity and \(\ip{\chi_*}{Y_{\lambda_0}}>0\).
+\subsection{Excluding a transition lost in the limit}
+
+Suppose that along \(\beta_j\downarrow0\) exits have past well \(a_j=a_{\eps,\beta_j}\). Their terminal limit has past well zero by \eqref{eq:splitend}. Choose times \(b_j\to-\infty\) sufficiently slowly that \(Y_j(b_j)\to0\). Fix a small \(\delta>0\) with disjoint \(H\)-tubes of that radius around the two wells, small enough for Lemma~\ref{lem:tube} by common compactness. Let \(s_j\) be the first time the distance to \(a_j\) is \(\delta\). Thus \(s_j<b_j\), \(s_j\to-\infty\). We may choose the \(b_j\) so that \([2b_j,b_j]\) stays uniformly near zero by terminal convergence on expanding windows. Thus \(s_j<2b_j\) and \(b_j-s_j\to\infty\).
+
+All points outside the two tubes on \([s_j,0]\) have bounded distance to \(s_j\) or to zero in time. Otherwise there would be a second such point receding from both ends. Choose cuts near wells far before \(s_j\), between the two points and after the second, using \eqref{eq:exitd}. The first well is \(a_j\), so the middle one must be zero by exclusion of returns at \(s_j\). The final one can be neither zero nor \(a_j\), again by exclusion of returns. The central interval is thus in the zero tube by the choice of \(b_j\). Before \(s_j\) the path stays in the \(a_j\) tube.
+
+By Lemma~\ref{lem:tube} the translated paths at \(s_j\) converge on a subsequence to a nonconstant entire connection at \(\beta=0\) from \(a_{\eps,0}\) to zero. On \([s_j,0]\) there is a uniform two-end exponential estimate about zero. In \eqref{eq:middle}, with the actual \(\lambda_{0,j}\) of each instance, the two limiting coefficients are the arriving \(L\) of this connection and the departing \(R^+\) of the terminal limit. Both are nonzero by the whole-line argument before \eqref{eq:ufast} and the comparison following \eqref{eq:splitend}. The uniform version after \eqref{eq:cross} applies. Expanding \eqref{eq:shenergy} at the zero well at the midpoint gives
+\begin{equation}\label{eq:lost}
+     \ee^{\lambda_{0,j}(-s_j)}\mathsf E(Y_j,R_j)
+               \longrightarrow \lambda_0\om(L,R^+)\ne0
+\end{equation}
+by simplicity and \eqref{eq:cross}. The energy of each exit is identically zero by its own past convergence to a well and constancy. This contradiction excludes exits from \(a\) for all sufficiently small positive \(\beta\).
+
+All exits from zero have a uniform exponential estimate on the past half-line as \(\beta\downarrow0\) at fixed \(\eps\). Indeed a fixed-distance excursion receding to the past would have near-zero cuts before and after it, the latter from terminal convergence to a limit with past zero. This contradicts exclusion of returns. A visit near the other well would require such an excursion by continuity. Apply Lemma~\ref{lem:tube} on the resulting common tail. Thus in \eqref{eq:coeff} the cutoff sources admit a common integrable majorant after weighting, by the uniform improvement in Lemma~\ref{lem:tails}. The departing coefficients converge along every terminal extraction to the positive coefficients just proved. In particular all are positive in the orientation \eqref{eq:ev} for sufficiently small \(\beta>0\).
+
+\subsection{Uniqueness and the linearized free end}
+
+Existence of an exit follows from Theorem~\ref{th:profiles} at zero. We now compare any two exits using their input segment \(u_\theta\), \(0\le\theta\le1\), of convex combinations. The negative parts of all exit inputs are \(o(1)\) in space-time sup norm as \(\beta\to0\), uniformly by \eqref{eq:splitend}, compact terminal convergence and the common tail bound. The bounded past state \(Y_\theta\) therefore satisfies \(Y_\theta\ge-o(1)\). For its adjoint \(p_\theta\) with final data zero, the shifted component \(R_\theta=p^0-p_\theta\) is bounded below by \(-o(1)\) using the backward equation of \eqref{eq:shifted} and the uniform state bound. Consequently
+\[
+     f'(Y_\theta)\ge1-o(1),\qquad
+        M_\theta=\beta C^*C-f''(Y_\theta)p_\theta
+                               \ge-\Lambda(\eps,\beta)N-o(1).
+\]
+
+For the input difference \(v\), let \(w\) solve the forward linearization at \(Y_\theta\) from the infinite past with forcing \(Bv\). The second derivative of the integrated cost \eqref{eq:jaux} on this segment is
+\begin{equation}\label{eq:exitstrict}
+          \int_{-\infty}^0(\norm v^2+\ip{M_\theta w}w)\,\de t
+                       \ \ge\ c_\eps\int_{-\infty}^0\norm v^2\,\de t .
+\end{equation}
+For the formula, both inputs decay exponentially in the past, as do the state and its variations by stability and the quadratic second variation source. Taylor estimates in the heat formula give convergence of difference quotients with these exponential majorants. Adjoint testing then has no past boundary term. For the inequality, dominate \(|w|\) by the full-line forward response of \(L_0-o(1)\) to \(B|v|\), extending by zero after time zero. By the calculation of \eqref{eq:loss}, the norm of the full-line response of \(L_0\) followed by \(N^{1/2}\) on time \(L^2\) is \(\sqrt{d_0(0)}\). The small constant shift perturbs this norm by \(o(1)\) by the resolvent identity. At fixed \(\eps\), \(1-\Lambda(\eps,0)d_0(0)>0\) by the strict test at zero for the auxiliary cost. This proves \eqref{eq:exitstrict}, and the bound applies to every \(L^2\) direction. The first derivative at both ends of the input segment is zero by stationarity. Thus the two exits agree.
+
+Finally a bounded past Jacobi field at the exit with final second component zero decays exponentially at \(-\infty\). On the past tail repeat the proof of Lemma~\ref{lem:tube} with the coefficient differences from the well times the field as the small remainders. Boundedness permits sending the left endpoint to \(-\infty\). The input variation \(v=B^*r_1\) is therefore in \(L^2\). The component pairing of the field has derivative \(\norm v^2+\ip{M_Z w}w\) and vanishes at both ends. By \eqref{eq:exitstrict} we have \(v=0\), then \(w=0\) by stability and \(r_1=0\) by the final condition. This proves Proposition~\ref{prop:exit}.
+
+Henceforth take \(0<\eps<\eps_0\) and \(0<\beta<\beta_0(\eps)\) so that Proposition~\ref{prop:exit} holds. We may decrease these bounds further, always keeping this order. Limits as both parameters vanish are taken within the resulting range.
+
+Starting at \(a\), the unique ray is constant by Section~\ref{sec:profiles}, while the only exit comes from zero. Theorem~\ref{th:profiles} therefore supplies a calibrated crossing from \(a\) to zero. We obtain
+\begin{equation}\label{eq:direction}
+          d(a,0)=W(a)-W(0),\qquad d(0,a)>W(0)-W(a),\qquad
+                   W(x)=d(x,0)+W(0)\quad(x\in H).
+\end{equation}
+The strict inequality is acyclicity, and the last equality follows from the triangle inequality and \eqref{eq:expansion}. To distinguish a strict score comparison from a tie we next show that each prescribed initial state has only one minimizing ray.

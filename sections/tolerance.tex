@@ -1,0 +1,245 @@
+\section{The precision needed to select residence times}\label{sec:tolerance}
+
+Proposition~\ref{prop:order} permits arbitrary limiting fractions along an increasing chain at vanishing total error. Theorem~\ref{th:selection} selects specific fractions at zero error. We now determine the cost of prescribing other lengths. In particular, the rate at which the error tends to zero matters even if the limiting profiles are unique.
+
+\subsection{A lower bound without the optimality equations}
+
+Keep the hypotheses of Theorem~\ref{th:selection}. For an itinerary with the specified origins and lengths \eqref{eq:lengths} let
+\begin{equation}\label{eq:sumprice}
+      G_T=\sum_{j=1}^k\ee^{-\alpha_j L_j},\qquad
+      P_T=\sum_{j=1}^k c_j\ee^{-\alpha_j L_j}.
+\end{equation}
+The following bound applies to arbitrary \(L^2\) controls. The coefficient for a single residence can have either sign.
+
+\begin{theorem}\label{th:price}
+Under the hypotheses of Theorem~\ref{th:selection}, on every extraction as in Theorem~\ref{th:profiles} with \(\Delta_T\to0\),
+\begin{equation}\label{eq:arbprice}
+           \liminf_{T\to\infty}\frac{J_T(x,u)-mT-W(x)-P_T}{G_T}\ge0 .
+\end{equation}
+For every fixed itinerary and every choice of diverging lengths summing to \(T\), there are paths with those limiting profiles and lengths for which the quotient tends to zero.
+\end{theorem}
+
+The upper construction is \eqref{eq:upper}. For the lower bound the controls need not have any pointwise regularity. We approximate them by minimizers of a penalized problem. The penalty is added to the scale \(G_T\) in all estimates and recovered with a positive sign at the end.
+
+\begin{lemma}\label{lem:penalty}
+For every extraction in Theorem~\ref{th:price} there exist controls \(\widetilde u\), numbers \(p_T^{\rm pen}\ge0\) tending to zero and adjoints \(\widetilde p\) solving the backward equation with zero terminal data at \(\widetilde y=y(\cdot;x,\widetilde u)\), such that
+\begin{align}
+ J_T(x,\widetilde u)+p_T^{\rm pen}&\le J_T(x,u),&
+                    \norm{\widetilde u-u}_{L^2_tU}&=o(1),\label{eq:penprice}\\
+ b_T&=\widetilde u+B^*\widetilde p,&
+ \varpi^2&=G_T+p_T^{\rm pen},\nonumber\\
+       \snorm{b_T}&\le K\varpi^{3/2},&
+       \norm{b_T}_{L^2_tU}&\le K\varpi^{7/4}.\label{eq:resid}
+\end{align}
+Here \(\snorm{b_T}\) is the space-time sup norm. The modified triple is uniformly bounded in that norm and converges to the same profiles in the same time coordinates, in sup norm on fixed windows and in the interiors of the gaps.
+\end{lemma}
+
+\begin{proof}
+Clip \(u\) pointwise to a fixed interval \([-K_2,K_2]\) to obtain \(\bar u\), and put \(g=u-\bar u\). For \(0<s<1\) compare \(u-sg\) with \(u\). By \eqref{eq:comparison} the time \(L^2(H)\) norm of the state change is at most \(Ks\norm g_{L^2_tU}\). The cross term in the observation cost is bounded above by \(K_3s\norm g_{L^1((0,T)\times\omega)}\) by the estimate for \(b\) in Lemma~\ref{lem:bounds}, using \eqref{eq:local} for the given sequence. Since \(ug=g^2+K_2|g|\), we have
+\[
+ -\Delta_T\le J_T(x,u-sg)-J_T(x,u)
+   \le -s(K_2-K_3)\norm g_{L^1}
+                 +(-s+Ks^2)\norm g_{L^2_tU}^2 .
+\]
+Fix \(K_2>K_3\) and then \(s\) small. Hence \(r_T=\norm g_{L^2_tU}=o(1)\).
+
+Minimize over \(v\) the functional
+\[
+             J_T(x,v)+\big(\norm{v-\bar u}_{L^2_tU}-r_T\big)_+^8 .
+\]
+The added term is convex and weakly lower semicontinuous. The direct method applies as in Section~\ref{sec:value}. At a minimizer \(\widetilde u\) write \(p_T^{\rm pen}\) for its penalty. The original \(u\) has zero penalty, so \(p_T^{\rm pen}\le\Delta_T\) and \(\norm{\widetilde u-u}_{L^2_tU}\le 2r_T+(p_T^{\rm pen})^{1/8}\). The derivative of the penalty there is \(a_T(\widetilde u-\bar u)\) with
+\[
+  0\le a_T\le8(p_T^{\rm pen})^{3/4},\qquad
+      a_T\norm{\widetilde u-\bar u}_{L^2_tU}=8(p_T^{\rm pen})^{7/8}.
+\]
+Take \(a_T=0\) when the penalty vanishes. The two-sign argument of Lemma~\ref{lem:bounds} now bounds \((1+a_T)\widetilde u-a_T\bar u\) in space-time sup norm. This bounds the control and hence the state and adjoint. Differentiation on bounded directions gives \(b_T=a_T(\bar u-\widetilde u)\), proving \eqref{eq:resid}.
+
+Contraction gives uniform \(H\)-closeness of the two states. By heat compactness the modified state and adjoint have sup norm limits on translated windows, using the fixed datum at zero. On a window meeting time zero one first extracts the adjoint and uses \eqref{eq:resid} for the input. The limiting equations and the bounded future or zero terminal condition identify the adjoint of the given profile. At times receding from the profile origins the state limit is a well and the entire adjoint is steady. This proves the stated convergence.
+\end{proof}
+
+One consequence is a global approximation in the original input norm. On each gap \([t_{j-1},t_j]\), use the state and input of the closer profile, translated to its specified origin, with either choice at the midpoint. Denote the resulting functions by \(y^{\rm ref},u^{\rm ref}\). These are reference functions only, with no matching condition at the midpoints. Then
+\begin{equation}\label{eq:profileLtwo}
+ \norm{u-u^{\rm ref}}_{L^2(0,T;U)}+
+             \norm{y-y^{\rm ref}}_{L^2(0,T;H)}\longrightarrow0 .
+\end{equation}
+Indeed it suffices to prove this for the modified path, by \eqref{eq:penprice}, \eqref{eq:comparison} and stable convolution. On each gap remove strips of length \(l\) at the ends. Multiply \(Z=(\widetilde y-a,p_a-\widetilde p)\) by a cutoff \(\chi\) supported on the remainder, equal to one outside the first and last units of the remainder, with derivative bounded independently of \(T,l\). Invert \(\partial_t-\Hy_a\) on the line as in Lemma~\ref{lem:tails}. By \eqref{eq:dev} we obtain
+\[
+ \norm{\chi Z}_{L^2_t\Hi}\le
+ K\big(\norm{\chi'Z}_{L^2_t\Hi}+\norm{b_T}_{L^2_tU}
+         +\sup_{\supp\chi}\snorm Z\,\norm{\chi Z}_{L^2_t\Hi}\big).
+\]
+By Lemma~\ref{lem:penalty} the sup factor and the cutoff derivative term tend to zero as first \(T\) and then \(l\) tend to infinity, using a limsup for the first limit. Absorb the last term. Since \(\widetilde u-u_a=B^*(p_a-\widetilde p)+b_T\), this controls the full middle of the gap in time \(L^2\). On the strips use convergence on fixed windows. The reference deviations on the remaining portions have arbitrarily small time \(L^2\) tails by Corollary~\ref{cor:single}. This proves \eqref{eq:profileLtwo}.
+
+\subsection{The perturbed equations at the cuts}
+
+We prove Theorem~\ref{th:price} by carrying out the separations with \(\varpi\) of Lemma~\ref{lem:penalty}. In a gap of length \(D_1\) use \(Z=(\widetilde y-a,p_a-\widetilde p)\). Its equation is
+\[
+         Z'=\Hy_a Z+\cF(Z)+(Bb_T,0),\qquad
+               \norm{\cF(Z)}\le K\snorm Z\norm Z .
+\]
+Write \(\zeta=\varpi^{3/2}\). In \eqref{eq:change} for the modified trajectory the extra term is \(\int\ip{b_T}\upsilon\,\de t\).
+
+\paragraph{Ordinary residences.}
+With \(p_\gamma(t)=\ee^{-\gamma t}+\ee^{-\gamma(D_1-t)}\) we have
+\begin{equation}\label{eq:perturb}
+ \snorm{Z(t)}\le K(p_\lambda(t)+\zeta),\qquad
+ Z(D_1/2)=\ee^{-\lambda D_1/2}(L+R)+o_{\Hi}(\varpi).
+\end{equation}
+Indeed cut off near the two ends as in Lemma~\ref{lem:tails}. Outside fixed end strips the nonlinear source is bounded by an arbitrarily small multiple of \(\norm Z\) by Lemma~\ref{lem:penalty}. Convolve with \eqref{eq:kernel} and divide by \(p_{3\lambda/4}+\zeta\). Convolution by \(\ee^{-\lambda|t|}\) preserves this envelope up to a fixed factor, so we can absorb the small multiple in the weighted supremum. The sources on the end strips contribute at most \(Kp_\lambda\). Smoothing on adjacent units gives the same intermediate bound in sup norm. The nonlinear source is now bounded by \(K(p_{3\lambda/2}+\zeta^2)\). A second convolution and smoothing give the first assertion in \eqref{eq:perturb}.
+
+For the second, let \(h_j=\ee^{-\lambda D_1/2}\le\varpi\). When \(h_j/\varpi\to0\) use the first bound directly. Otherwise pass to a subsequence with \(h_j/\varpi\) bounded below. The source apart from the cutoff derivative is bounded by \(K(p_{2\lambda}+\zeta)\). At the midpoint the contribution of the constant error bound to the convolution is \(O(\zeta)=o(h_j)\). For the other bound, the integrals on each half beyond distance \(l\) from its own end are \(O(h_j\ee^{-\lambda l})\) by \eqref{eq:kernel}. On the fixed end windows use profile convergence and then let \(l\to\infty\), as in \eqref{eq:coeff}. This proves \eqref{eq:perturb}.
+
+Use the separation of Section~\ref{sec:interaction} with linear vectors \(L,R\). The middle mismatches in \(H\) are \(o(\varpi)\) by \eqref{eq:perturb}, and the state residuals have time \(L^2(H)\) norm \(O((h_j^{1/2}+\zeta)h_j)\) on the half-windows. This uses the same input change relative to \(\widetilde u\), so \(b_T\) cancels in the state difference. The additional cost term in \eqref{eq:change} is \(O(\varpi^{7/4}h_j)\). Hence \eqref{eq:minus} holds with error \(o(\varpi^2)\).
+\paragraph{Fast entry.}
+If the first residence is much longer than the others, the control error can exceed the size of both modes at the cut of Section~\ref{sec:reflection}. With \(d_1=\ee^{-\lambda D_1}\le\varpi\), we therefore move the cut to
+\begin{equation}\label{eq:cutomega}
+ D^\circ=\lambda^{-1}\log(1/\varpi)\le D_1,\qquad
+ s=\theta D^\circ,\qquad h=\varpi\ee^{\lambda s},\qquad
+ k_1=\varpi\ee^{-\lambda s}.
+\end{equation}
+Use \(\theta,b\) from \eqref{eq:smallcut}. All the inequalities there hold with \(D^\circ,\varpi\) in place of \(D_1,d_1\). In particular
+\[
+     hk_1=\varpi^2,\qquad h^2+\zeta=o(k_1),\qquad
+                         \snorm{Z^l(s)}=o(k_1).
+\]
+After extraction put \(\sigma_*=\lim d_1/\varpi\in[0,1]\). We show
+\begin{equation}\label{eq:penreflect}
+ \begin{gathered}
+    \snorm{z_1(t)}\le K(d_1\ee^{\lambda t}+\zeta),\qquad z_1=Z-Z^l,\\
+    Z(s)=hR'+k_1 S_\ell(\sigma_*R)+o_{\Hi}(k_1),\qquad
+                  R'=P_+z_1(s)/h\longrightarrow\sigma_* R .
+ \end{gathered}
+\end{equation}
+We give the changes to the three estimates of Lemma~\ref{lem:finiteJ}. The source in \eqref{eq:diffJ} now includes \((Bb_T,0)\).
+
+First use the maximum of \(\norm{z_1(t)}/p(t)\), with
+\(p(t)=\ee^{-\gamma(D_1-t)}+\zeta\), \(\lambda/2<\gamma<\lambda\).
+Suppose the maximum tends to infinity at times \(t_*\). Then \(D_1-t_*\to\infty\) by boundedness, and the added source divided by \(\norm{z_1(t_*)}\) tends to zero, since \(p\ge\zeta\). In translated time the bound for the normalized solution is \(p(t_*+t)/p(t_*)\le\max(1,\ee^{\gamma t})\). A bounded sequence of maximizing times is excluded by \eqref{eq:jacexp} and uniqueness as before. A whole-line limit with this bound is zero. Indeed cut off at \(\pm l\) and convolve the two cutoff derivatives with \eqref{eq:kernel}. At fixed time the contributions are \(O(\ee^{-\lambda l})\) and \(O(\ee^{-(\lambda-\gamma)l})\). Thus the maximum is bounded. Smoothing as before gives \(\snorm{z_1}\le Kp\).
+
+Next put \(p(t)=d_1\ee^{\lambda t}+\zeta\) and \(M_1=\max\norm{z_1(t)}/p(t)\). The backward projection gives
+\[
+            \norm{P_+z_1(t)}\le K(1+M_1\ee^{-6\lambda t})p(t).
+\]
+In fact the quadratic term is bounded by \(K(\ee^{-2\gamma(D_1-t)}+\zeta^2)\), so its backward convolution and that of the added source cost at most \(Kp(t)\). For \(Vz_1\) use \eqref{eq:rapid} and \(M_1 p\). If \(M_1\) were unbounded, the initial-window limit at bounded maximizing times would have zero growing coefficient. At unbounded maximizing times the translated limit has zero \(P_+\) projection. In the latter case the right cutoff contribution is now \(O(\ee^{-(b-\lambda)l})\) by \eqref{eq:kernel}, since the \(P_+\) term vanishes. Both alternatives again contradict normalization. Smoothing proves the first bound in \eqref{eq:penreflect}.
+
+Finally divide \eqref{eq:backproj}, including the added source, by \(\varpi\). The added integral is \(O(\zeta/\varpi)\). The integrand from \(V\) is bounded by \(K\ee^{-6\lambda t}\). That from the nonlinear remainder is bounded by
+\[
+           K\big((d_1/\varpi)\ee^{\lambda(t-D_1)}
+                              +(\zeta^2/\varpi)\ee^{-\lambda t}\big).
+\]
+For \(t\) fixed or \(t=s\) we therefore have
+\[
+ \frac{d_1}{\varpi}P_+z_1(D_1)-
+        \frac1{\varpi}\int_t^{D_1}\ee^{-\lambda v}P_+F_1(v)\,\de v
+                                  \longrightarrow \sigma_*R .
+\]
+Here \(F_1\) is the quadratic remainder in \eqref{eq:diffJ}. Translate by \(D_1\) and use the right profile as in Step 3 of Lemma~\ref{lem:finiteJ}. The first term of the integrand bound is integrable in this translated variable, and the second tends to zero in \(L^1\). This gives \(R'\to\sigma_*R\) at the cut, and on fixed initial windows \(z_1/\varpi\) tends to the Jacobi field with this growing coefficient. Its initial state component is zero. For the other projections, the source after cutoff has bound
+\[
+         K\big(\varpi\ee^{-5\lambda t}+d_1^2\ee^{2\lambda t}+\zeta\big).
+\]
+The new constant term adds \(O(\zeta/k_1)=o(1)\) to the scaled \(P_-\) integral. The quadratic term adds \(O(\varpi\ee^{3\lambda s})=o(1)\). Consequently the initial-window limit gives \(S_\ell(\sigma_*R)\) in that projection. On the complement the bound is
+\[
+ K\big(\varpi\ee^{-bs}+\ee^{-b(D_1-s)}+h^2+\zeta\big)=o(k_1).
+\]
+This proves \eqref{eq:penreflect}, including the possibility \(\sigma_*=0\).
+
+On \([0,s]\) the state and negative adjoint changes from the entry are \(O(h)\) in sup and time \(L^2\) norms by \eqref{eq:penreflect}, since \(\zeta\sqrt{s}=o(h)\). The same holds for the input change. In evaluating the quadratic cost by the component pairing, the additional terms involving \(b_T\) have integral \(O(h\varpi^{7/4}+\varpi^{7/2})=o(\varpi^2)\) by \eqref{eq:resid}. The cubic error is \(O(h^3)=o(\varpi^2)\). Hence \eqref{eq:firstcost} holds with \(d_1^2\) replaced by \(\varpi^2\), with \(R'\) from \eqref{eq:penreflect} and \(S'=S_\ell(\sigma_*R)\). Append the linear past with this actual \(R'\) on the right side of the cut as in Section~\ref{sec:reflection}. The \(h^2\) terms cancel before passage to the limit. The separated cost minus the modified cost at this cut is
+\[
+       -\tfrac12\varpi^2\om(S_\ell(\sigma_*R),\sigma_*R)
+                   +o(\varpi^2)=-c_1d_1^2+o(\varpi^2).
+\]
+Here we used linearity of the field and \(d_1/\varpi\to\sigma_*\).
+
+At all cuts together the remaining errors in the two \(H\)-based bounds of \eqref{eq:propagate} are \(o(\varpi)\) after the respective local changes, including the \(O(k_1)\) mismatch propagated from the first cut. The sup errors tend to zero. Thus the same quadratic estimates as for \eqref{eq:minus} apply on all remaining pieces, and their summed errors are \(o(\varpi^2)\). The separated paths have total excess at least \(W(x)\). We conclude from \eqref{eq:penprice} that
+\[
+      J_T(x,u)-mT-W(x)-P_T
+         \ge p_T^{\rm pen}+o(G_T+p_T^{\rm pen}).
+\]
+For every \(\eta>0\) small the right side is bounded below by \(-\eta G_T+(1-\eta)p_T^{\rm pen}\) eventually. This proves \eqref{eq:arbprice}, since the argument applies on a further extraction of every subsequence. The eighth power in Lemma~\ref{lem:penalty} ensures \(\snorm{b_T}=o(k_1)\) at the scale \eqref{eq:cutomega}, even when the limiting reflected vector there is zero.
+\subsection{Fractions and bounded displacements}
+
+Suppose all coefficients in Theorem~\ref{th:selection} are positive. Fix an itinerary with \(k\ge2\), and let
+\[
+     L_j^*(T)=\frac{\nu T+\log(\alpha_j c_j/\kappa)}{\alpha_j},
+        \qquad F_T=V_T(x)-mT-W(x).
+\]
+The exponents and \(\kappa,\nu\) refer to this itinerary, which need not win the exact comparison. We consider budgets \(\epsilon_T>0\) tending to zero. A limit is attainable here if there are paths with \(\Delta_T\le\epsilon_T\) realizing these profiles in the sense of Theorem~\ref{th:profiles} and giving that limit. The statements can also be used along any prescribed sequence of horizons.
+
+\begin{cor}\label{cor:budget}
+Under these hypotheses the following assertions hold.
+\begin{enumerate}
+ \item Suppose \(-T^{-1}\log\epsilon_T\to\gamma\in[0,\infty]\). For \(\gamma<\nu\) the attainable limits of \((L_j/T)_j\) are exactly
+ \begin{equation}\label{eq:simplex}
+            \left\{f\in\R^k:\ \sum_j f_j=1,\quad
+                                f_j\ge\gamma/\alpha_j\ \text{for all }j\right\}.
+ \end{equation}
+ For \(\gamma\ge\nu\) the only possible limit is \((\nu/\alpha_j)_j\).
+ \item Suppose \(\ee^{\nu T}(F_T+\epsilon_T)\to B_0<\infty\). The displacements \(l_j=L_j-L_j^*(T)\) are bounded on every such extraction, and their limits satisfy
+ \begin{equation}\label{eq:offsetset}
+               \sum_j l_j=0,\qquad
+           \kappa\sum_j\frac{\ee^{-\alpha_j l_j}-1}{\alpha_j}
+                                     \le B_0-\kappa/\nu .
+ \end{equation}
+ If \(B_0>\kappa/\nu\), every point of this set is attainable.
+\end{enumerate}
+If the itinerary is the only one up to translation, the balanced fraction vector is always attainable. In this case \eqref{eq:offsetset} gives exactly the attainable limits also at \(B_0=\kappa/\nu\).
+\end{cor}
+
+\begin{proof}
+\textbf{(i)} By \eqref{eq:arbprice}, \(P_T\le(1+o(1))(F_T+\epsilon_T)\), since \(P_T\ge cG_T\) on this itinerary. Also \(0<F_T\le K\ee^{-\nu T}\) eventually by \eqref{eq:win} and \eqref{eq:upper}. Taking logarithms in the bound for each positive summand gives
+\(\liminf L_j/T\ge\min(\gamma,\nu)/\alpha_j\). The lower bounds sum to one when \(\gamma\ge\nu\).
+
+For \(\gamma<\nu\) and \(f\) in \eqref{eq:simplex}, at least one inequality is strict. Start with lengths \(f_jT\). For each equality replace that length by
+\((-\log\epsilon_T+\sqrt T)/\alpha_j\), compensating the total \(o(T)\) change in one strict coordinate. All lengths tend to infinity and \(P_T=o(\epsilon_T)\). Use \eqref{eq:upper} and \(F_T>0\) to realize the limits within budget.
+
+\textbf{(ii)} The bound for \(P_T\) gives
+\[
+         \ee^{\nu T}P_T=\kappa\sum_j\alpha_j^{-1}\ee^{-\alpha_j l_j}
+                                   \le B_0+o(1).
+\]
+On the hyperplane \(\sum l_j=0\) this is a coercive strictly convex function with minimum \(\kappa/\nu\) at zero. This proves boundedness and \eqref{eq:offsetset}. Strict inequality in \eqref{eq:offsetset} permits \eqref{eq:upper} with the prescribed constant offsets. If \(B_0>\kappa/\nu\), approximate any boundary point by points on the open segment to zero. A diagonal choice of horizons gives convergence to the boundary point with the budget respected. In the unique case use exact minimizers and \eqref{eq:offset} for the assertions about the balanced allocation, including equality at the minimum.
+\end{proof}
+
+For two residences the displacement vector is \((l,-l)\). Subtract \(mT+W(x)+(\kappa/\nu)\ee^{-\nu T}\), the balanced cost through the first correction for this itinerary. By Theorem~\ref{th:price} the remaining cost on the scale \(\kappa\ee^{-\nu T}\) has lower envelope
+\[
+        \frac{\ee^{-\alpha_1 l}-1}{\alpha_1}
+                       +\frac{\ee^{\alpha_2 l}-1}{\alpha_2}.
+\]
+For equal exponents \(\alpha\) this is \(2(\cosh(\alpha l)-1)/\alpha\), the same functional dependence as in the constrained scalar interface problem of \cite[Theorem 2.2]{BBB}. Theorem~\ref{th:price} compares costs on the scale \(G_T\). For displacements tending to zero it gives no relative estimate on the smaller incremental cost.
+
+\subsection{Accuracy in the full input norm}
+
+The cost of moving a crossing quantifies the precision required to approximate an optimal control over the whole time interval. Here uniqueness of an itinerary includes all its profiles, up to translation at the crossings. A winning itinerary means one attaining the extremal comparison in Theorem~\ref{th:selection}.
+
+\begin{cor}\label{cor:norm}
+Assume the hypotheses of Theorem~\ref{th:selection}, with a unique winning itinerary up to translation and \(k\ge2\) residences in it. Use its \(\kappa,\nu,\alpha_j\), let \(u_T^*\) be any choice of global minimizers, and let \(\epsilon_T\ge0\) tend to zero. Put
+\[
+    D_T=\sup\{\norm{u-u_T^*}_{L^2(0,T;U)}^2:
+                               J_T(x,u)\le V_T(x)+\epsilon_T\}.
+\]
+Then
+\begin{equation}\label{eq:robust}
+                  D_T\to0\quad\Longleftrightarrow\quad
+                              \epsilon_T=o(\ee^{-\nu T}).
+\end{equation}
+If this is the only itinerary and \(\ee^{\nu T}\epsilon_T\to b_0<\infty\), then
+\begin{equation}\label{eq:robustcost}
+ D_T\longrightarrow
+ \max_{l\in K(b_0)}
+    \sum_{i=1}^{k-1}\int_\R
+              \norm{u_i(t-l_1-\cdots-l_i)-u_i(t)}^2\,\de t ,
+\end{equation}
+where \(u_i\) is the input on crossing \(i\), and \(K(b_0)\) is the set in \eqref{eq:offsetset} with \(B_0=b_0+\kappa/\nu\).
+\end{cor}
+
+\begin{proof}
+Two sequences with the same profiles and crossing times differing by bounded amounts \(s_i+o(1)\) have squared input distance tending to
+\[
+                  \sum_{i=1}^{k-1}\int_\R\norm{u_i(t-s_i)-u_i(t)}^2\,\de t .
+\]
+Indeed use \eqref{eq:profileLtwo} for both and take fixed windows about the first set of centers. The integrals off the windows are bounded by the squared tails about the same wells, tending to zero as the windows grow. Each integral is finite and continuous in \(s_i\) by the exponential tails and continuity on compact intervals. For \(s_i\ne0\) the integral is positive, since a periodic crossing input with limits at infinity would be constant, whereas its limiting inputs are distinct.
+
+For sufficiency in \eqref{eq:robust}, every sequence under the indicated budget has an extraction with a limiting itinerary. Since a switching itinerary wins, all coefficients are positive. By \eqref{eq:arbprice} its price \(P_T\) is at most \((\kappa/\nu+o(1))\ee^{-\nu T}\), with the numbers of the winner on the right. The minimization in Theorem~\ref{th:selection} shows that the extracted itinerary must win and its length offsets relative to \(L_j^*(T)\) must tend to zero. Thus its crossing times agree to \(o(1)\) with those of \(u_T^*\) on a common extraction, after aligning the profiles. The distance formula gives the result by contradiction. For necessity, if along a subsequence the rescaled budget is bounded below by \(c>0\), choose a nonzero \(l\) with \(\sum l_j=0\) and left side of the inequality in \eqref{eq:offsetset} strictly below \(c\). The paths of \eqref{eq:upper} with lengths \(L_j^*(T)+l_j\) satisfy the budget there by \eqref{eq:win}. Some partial sum of the \(l_j\) is nonzero, so the limiting distance is positive.
+
+For \eqref{eq:robustcost}, apply Corollary~\ref{cor:budget} to a sequence approaching the supremum and use the distance formula for the common profiles. This gives the upper bound by the maximum over the compact set \(K(b_0)\). Each maximizing vector is attainable by that corollary when \(b_0>0\), giving the reverse bound. For \(b_0=0\) use \eqref{eq:robust}. The conclusion is independent of all choices of the optimizers \(u_T^*\).
+\end{proof}

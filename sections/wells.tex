@@ -1,0 +1,195 @@
+\section{A fixed target with two globally competitive steady states}\label{sec:wells}
+
+We turn to Theorem~\ref{th:application}. Even if two steady inputs have the same minimal cost, comparison with periods of arbitrary length and amplitude remains necessary. In this section we choose the parameter in \eqref{eq:family} and prove a lower bound for all such periods. We will then determine the direction of passage between the wells and verify the tail hypotheses.
+
+\subsection{A scalar coordinate at the loss of positivity}
+
+Write \(L_0=-\Delta+1\), \(h(s)=\sqrt{1+s^2}-1\), \(p^0=(\Lambda/\eps)N\). Since \(B^*N=0\), for \(\beta>0\) the running cost in \eqref{eq:family} satisfies
+\begin{align}
+ \ell(y,u)-\ell(0,0)
+   &=\Psi(y,u)-\ip{p^0}{y'},\label{eq:shift}\\
+ \Psi(y,u)&=\tfrac12\norm u^2+\tfrac\beta2\norm{Cy}^2
+                  -\Lambda\int_\Omega N h(y) .\nonumber
+\end{align}
+Indeed the linear tracking term is \(\ip{p^0}{L_0y}\). We also use the right side of \eqref{eq:shift} with \(\beta=0\) as an auxiliary cost, retaining the terminal contribution. On a period this derivative has integral zero.
+
+\begin{prop}\label{prop:periods}
+There are \(\beta_0,\eps_0>0\) and a smooth positive \(\Lambda(\eps,\beta)\) for \(0\le\beta\le\beta_0\), \(0<\eps\le\eps_0\), such that the steady minimum of \(\Psi\) is zero. Its minimizing pairs are exactly \(S=\{(0,0),(a,u_a)\}\), with \(a<0\) in \(\Omega\), and
+\begin{equation}\label{eq:wellsize}
+    c\eps\le -u_a\le K\eps\ \text{on }\omega,\qquad \snorm a\le K\eps .
+\end{equation}
+As \((\eps,\beta)\to(0,0)\), \(-a/\eps\) converges uniformly to a function positive in the interior. For every \(P>0\) and every periodic response,
+\begin{equation}\label{eq:periodest}
+ \int_0^P\Psi(y,u)\,\de t\ \ge\
+ c\eps^2\int_0^P \dist_{H\times U}\big((y,u),S\big)^2\,\de t
+\end{equation}
+with \(c>0\) independent of the period, \(\eps,\beta\) and the input. Both wells pass the strict frequency test, with adjoint for the cost in \eqref{eq:shift}. For \(\beta>0\), \(m=\ell(0,0)\), \(\rho=m\) and \(\A=\{a,0\}\).
+\end{prop}
+
+We prove this in three stages. First we need a quadratic estimate for a linear periodic response. Then we construct a curve of constrained steady pairs. Finally we control the deviations of any response from this curve at its time-dependent scalar coordinate.
+
+For \(T_\nu=(L_0+\ii\nu)^{-1}B\), let \(P_\beta(\nu)=I+\beta T_\nu^*C^*C T_\nu\). Denote by \(d_\beta(\nu)\) the largest eigenvalue of the positive compact operator
+\[
+      P_\beta(\nu)^{-1/2}T_\nu^*N T_\nu P_\beta(\nu)^{-1/2}.
+\]
+With \(N\) also denoting multiplication, put
+\[
+ \Lambda_c=1/d_\beta(0),\qquad
+ M_*=\beta C^*C-\Lambda_c N,\qquad Q_*(\nu)=I+T_\nu^*M_*T_\nu .
+\]
+These reference quantities depend on \(\beta\). For all small \(\beta\ge0\), the kernel of \(Q_*(0)\) is simple, the orthogonal complement has a uniform positive gap and
+\begin{equation}\label{eq:loss}
+                      Q_*(\nu)\ge c\min(1,\nu^2)I .
+\end{equation}
+
+Indeed at \(\beta=0\) the kernel of \(T_0^*NT_0\) as an integral operator is strictly positive and continuous on \(\overline\omega\times\overline\omega\), since \(\supp N\) is separated from \(\overline\omega\). A real maximizer of the Rayleigh quotient has one sign by comparison with its absolute value. Its absolute value is strictly positive on \(\overline\omega\) by the eigenvalue equation. Thus there cannot be two orthogonal real maximizers. For \(\xi\in\supp N,\eta\in\overline\omega\) the kernel \(G_\nu\) of \(T_\nu\) is the time Fourier transform of the Dirichlet heat kernel \(k(t,\xi,\eta)\) of \(L_0\) on \(t>0\). Suppressing the two spatial arguments gives
+\[
+ G_0^2-|G_\nu|^2=\int_0^\infty\!\!\int_0^\infty
+       k(t)k(v)(1-\cos(\nu(t-v)))\,\de t\,\de v .
+\]
+This is positive for \(\nu\ne0\). It is at least \(c\nu^2\) uniformly near zero by restricting to two separated compact time intervals in \((0,\infty)\). Here we use positivity and continuity inside the domain and the Gaussian upper bound. Thus \(|G_\nu|\le(1-c'\nu^2)G_0\) near zero with a strict uniform loss also on each compact annulus. Apply the kernel comparison to the absolute value of the input in \(\norm{N^{1/2}T_\nu}\). This gives \(d_0(\nu)\le d_0(0)-c\nu^2\) near zero. For large frequencies \(\norm{T_\nu}\le(1+\nu^2)^{-1/2}\).
+
+The simple eigenvalue and its vector depend smoothly on \(\beta,\nu\) near zero. This follows from the norm power series for the inverse square root and the implicit function theorem on the complement of the simple eigenspace, with one component fixed. The eigenvalue is even in \(\nu\) by conjugation, so \(d_0''(0)<0\) persists for small \(\beta\). The compact annulus and high frequency bounds persist as well. Conjugating by \(P_\beta^{1/2}\) proves \eqref{eq:loss} and continuity gives the transverse gap.
+
+Choose a real unit vector \(U_*\) spanning \(\ker Q_*(0)\), continuing the positive orientation at zero. Define
+\begin{equation}\label{eq:center}
+ \begin{gathered}
+ Y_*=T_0 U_*,\qquad p_*=L_0^{-1}M_*Y_*,\qquad U_*=-B^*p_*,
+ \qquad d_*=\int_\Omega N Y_*^2,\qquad \chi=NY_*/d_*,\\
+     c_3=-\tfrac12\ip{p_*}{Y_*^2}>0,\qquad
+     c_4=\tfrac{\Lambda_c}{8}\int_\Omega N Y_*^4>0 .
+ \end{gathered}
+\end{equation}
+For \(\beta=0\) we have \(Y_*>0,\ p_*<0\) in the interior by elliptic positivity. Thus \(d_*>0\), the two strict signs and a positive lower bound on \(U_*\) throughout \(\overline\omega\) persist by continuity in \(H^2\) of \(Y_*,p_*\). We have \(\ip\chi{Y_*}=1\).
+
+For every linear periodic pair \(y'+L_0y=Bu\) put \(\xi(t)=\ip\chi{y(t)}\). Then
+\begin{equation}\label{eq:move}
+ \int_0^P(\norm u^2+\ip{M_* y}y)\,\de t
+   \ge c\int_0^P\big(\norm{u-\xi U_*}^2+\norm{y-\xi Y_*}^2+|\xi'|^2\big)\,\de t .
+\end{equation}
+At one Fourier frequency write the input as \(v=t_0U_*+v^\perp\), \(v^\perp\perp U_*\). For small \(\nu\), the transverse gap, nonnegativity on \(U_*\) and the \(O(|\nu|)\) perturbation of the off-diagonal block give
+\[
+        \ip{Q_*(\nu)v}v\ge c\norm{v^\perp}^2-K\nu^2\norm v^2 .
+\]
+Combine a small multiple with \eqref{eq:loss} to control \(\norm{v^\perp}^2+\nu^2\norm v^2\). This controls the frequency contribution on the right of \eqref{eq:move}, since
+\(|\ip\chi{T_\nu v}-t_0|\le K(\norm{v^\perp}+|\nu|\norm v)\)
+with the scalar functional extended linearly. Away from zero use \eqref{eq:loss} and boundedness of \(T_\nu,\nu T_\nu\). Parseval now gives \eqref{eq:move}.
+\subsection{Tuning the two steady values}
+
+The functional \(\ip\chi y\) in \eqref{eq:move} is a convenient constraint for the steady problem. Near \((\xi,\eps,\Lambda)=(0,0,\Lambda_c)\) there is a smooth curve of constrained critical points \((Y(\xi),U(\xi))\), with additional unknowns \(\pi(\xi),\zeta(\xi)\), satisfying
+\begin{equation}\label{eq:branch}
+ \begin{aligned}
+ L_0Y+\eps h(Y)&=BU,&\qquad \ip\chi Y&=\xi,\\
+ (L_0+\eps h'(Y))\pi&=\beta C^*CY-\Lambda Nh'(Y)-\zeta\chi,&
+ U&=-B^*\pi .
+ \end{aligned}
+\end{equation}
+In fact the steady input-to-state map is smooth into \(\Op\) locally by elliptic inversion and \(H^2\hookrightarrow L^\infty\). At the base parameters the reduced Hessian of \(\Psi\) is \(Q_*(0)\) and the derivative of the constraint is \(b_0(v)=\ip\chi{T_0v}\), with \(b_0(U_*)=1\). The bordered derivative
+\[
+                    (v,l)\longmapsto (Q_*(0)v-l b_0^*, b_0(v))
+\]
+is invertible. Prescribe the constraint using \(U_*\), solve on \(\ker b_0\) by coercivity there, and then determine \(l\) by testing against \(U_*\). Coercivity on \(\ker b_0\) follows from the transverse gap and \(b_0(U_*)=1\). The implicit function theorem gives \eqref{eq:branch} uniformly for small \(\beta\). All unknowns vanish at \(\xi=0\). At \(\Lambda=\Lambda_c\) their derivatives in \(\xi\) there are \(Y_*,U_*,p_*,0\) for all small \(\eps\), since \(h'(0)=0\) and \(\pi(0)=0\).
+
+Write \(\Phi(\xi)=\Psi(Y(\xi),U(\xi))=\xi^2 F(\xi,\eps,\Lambda)\). The factor \(F\) is smooth, since \(\Phi'=\zeta\) by \eqref{eq:branch}. We have \(F(0,\eps,\Lambda_c)=0\) and, at the base point,
+\begin{equation}\label{eq:partials}
+        F_\xi=0,\qquad F_\Lambda=-d_*/2,\qquad
+              F_{\xi\eps}=c_3,\qquad F_{\xi\xi}=2c_4 .
+\end{equation}
+For \(F_\Lambda\) differentiate the quadratic coefficient at zero. The derivative of the tangent vector contributes zero by \(Q_*(0)U_*=0\). For the cubic term at \(\Lambda_c\), the cross term between the linear pair \(\xi(Y_*,U_*)\) and the remainder in the quadratic cost is
+\[
+         \xi\ip{p_*}{L_0Y-BU}=-\eps\xi\ip{p_*}{h(Y)} .
+\]
+Here the cost beyond its quadratic part is \(\Lambda_c\int N(Y^2/2-h(Y))\), starting in degree four. The coefficient of \(\xi^3\) is thus \(\eps c_3\). At \(\eps=0\) the branch is odd in \(\xi\) by uniqueness and the even cost. The quadratic cost of the remainder is \(O(\xi^6)\), and the fourth-order term is \(c_4\xi^4\). This proves \eqref{eq:partials}.
+
+Solve \(F=F_\xi=0\) for \((\Lambda,\xi)\) by \eqref{eq:partials}. With the resulting \(\Lambda=\Lambda(\eps,\beta)\) and coordinate \(\xi_\eps\),
+\begin{equation}\label{eq:tune}
+ \Lambda=\Lambda_c+O(\eps^2),\qquad
+ \xi_\eps=-\frac{c_3}{2c_4}\eps+O(\eps^2),\qquad
+                 \Phi(\xi)\ge c\xi^2(\xi-\xi_\eps)^2
+\end{equation}
+in a fixed neighborhood of zero. The last bound follows from \(F_{\xi\xi}\ge c>0\). Both zero and \(\xi_\eps\) give critical points without constraint, of equal value zero. Put \(a=Y(\xi_\eps)\), \(u_a=U(\xi_\eps)\). Smoothness of the branch, including \(\pi\) in \(H^2\), and positivity on the actuator in \eqref{eq:center} give \eqref{eq:wellsize} and the asserted limit of \(-a/\eps\). Strict negativity in the interior follows by the maximum principle for the steady equation. The full adjoints at the two pairs are \(p^0\) and \(p^0+\pi(\xi_\eps)\), respectively, by \eqref{eq:shift} and \eqref{eq:branch}.
+\subsection{A lower bound for periods of arbitrary amplitude}
+
+We complete the proof of Proposition~\ref{prop:periods} by applying \eqref{eq:move} to a corrected linear pair. One scalar coordinate is important here. A line integral along the constrained curve will vanish over every period.
+
+Choose \(\delta>0\) small enough that \([-2\delta,2\delta]\) lies in the branch interval. For \(Z=(Y,U,\pi)\), \(Z_*=(Y_*,U_*,p_*)\), extend the curve by multiplying \(Z-\xi Z_*\) by a smooth cutoff in \(\xi/\delta\) equal to one for \(|\xi|\le\delta\) and zero for \(|\xi|\ge2\delta\). Use the same letters after extension. We retain \(\ip\chi Y=\xi\), \(U=-B^*\pi\). With \(\sigma=\delta^2+\eps\), uniformly for \(0<\eps\le\delta^2\),
+\begin{equation}\label{eq:branchbound}
+ \norm{Z-\xi Z_*}\le K\sigma|\xi|,\qquad
+ \norm{\partial_\xi Z-Z_*}\le K\sigma,\qquad
+ \norm{L_0Y-BU}\le K\eps|\xi|.
+\end{equation}
+The first two bounds use \(H^2\) on \(Y,\pi\). They follow by smoothness, oddness at the reference parameters, \eqref{eq:tune} and the cutoff derivative bound \(K/\delta\) on its support. For the third use the common cutoff and \(|h(s)|\le |s|\).
+
+For any nonlinear periodic pair set
+\[
+ \xi=\ip\chi y,\qquad w=y-Y(\xi),\qquad v=u-U(\xi),
+\]
+\[
+ D_0=\int_0^P(\norm w^2+\norm v^2+|\xi'|^2)\,\de t,\quad
+ D_1=\int_{|\xi|>\delta}\xi^2\,\de t .
+\]
+The state has \(L^2\) time derivative on the period, by heat regularity applied periodically with forcing \(Bu-\eps h(y)\). In particular \(\xi\) is absolutely continuous. For the deviations consider the form
+\[
+ \mathcal B(w,v,\xi')=\int_0^P
+   \left[\tfrac12(\norm v^2+\ip{M_*w}w)+\xi'\ip{p_*}w\right]\,\de t .
+\]
+When \(y=w+\xi Y_*, u=v+\xi U_*\) form a linear periodic pair with \(\xi=\ip\chi y\), this is half the left side of \eqref{eq:move}. The pure \(\xi\) term vanishes. The cross term integrates to
+\[
+ \int_0^P \xi\ip{p_*}{L_0w-Bv}\,\de t
+          =-\int_0^P \xi\ip{p_*}{w'+\xi'Y_*}\,\de t
+          =\int_0^P\xi'\ip{p_*}w\,\de t .
+\]
+
+For our nonlinear pair \(w'+L_0 w=Bv-\xi'Y_*+E\), where
+\[
+ E= -\eps h(y)-L_0Y+BU-\xi'(\partial_\xi Y-Y_*),\qquad
+       \norm E_{L^2_tH}\le K(\sigma\sqrt{D_0}+\eps\sqrt{D_1}).
+\]
+Indeed inside the cutoff the first three terms reduce to \(-\eps(h(y)-h(Y))\) for \(|\xi|\le\delta\). Elsewhere use \eqref{eq:branchbound}. Let \(r_0'+L_0r_0=E\) periodically. By Fourier series \(\norm{r_0}_{L^2_tH}+\norm{r_0'}_{L^2_tH}\le K\norm E_{L^2_tH}\), uniformly in \(P\). The linear periodic pair \(w+\xi Y_*-r_0,\ v+\xi U_*\) has coordinate \(\xi-\ip\chi{r_0}\). Its deviations and scalar velocity differ from \(w,v,\xi'\) in the product time \(L^2\) norm by at most \(K\norm E_{L^2_tH}\). Apply \eqref{eq:move} to this pair. The cost of replacing the arguments in either quadratic form is at most \(K(\sqrt{D_0}\norm E_{L^2_tH}+\norm E_{L^2_tH}^2)\). Young's inequality and small \(\sigma\) give
+\begin{equation}\label{eq:mixed}
+          \mathcal B(w,v,\xi')\ge c_5 D_0-K\eps^2 D_1,\qquad c_5>0.
+\end{equation}
+
+We now estimate \(\Psi\) pointwise in time. Write \(q_*(w,v)=\tfrac12(\norm v^2+\ip{M_*w}w)\).
+For \(|\xi|\le\delta\) the linear terms at the branch point are
+\begin{align*}
+ \ip\pi{(L_0+\eps h'(Y))w-Bv}
+  &=-\ip\pi{y'}-\eps\ip\pi{h(y)-h(Y)-h'(Y)w},
+\end{align*}
+by \eqref{eq:branch} and \(\ip\chi w=0\). Since \(0<h''\le1\) and \(\Lambda-\Lambda_c=O(\eps^2)\), even for large \(w\) we obtain
+\begin{equation}\label{eq:pin}
+ \Psi(y,u)\ge \Phi(\xi)+q_*(w,v)-\ip{\pi(\xi)}{y'}-K\eps\norm w^2 .
+\end{equation}
+For \(|\xi|>\delta\) the even convex function \(H_0(s)=s^2/2-h(s)\) is increasing on \(s\ge0\) and dominates \(c\min(s^4,s^2)\). As \(|\chi|\le K N\), Jensen's inequality applied to \(|y|\) with probability density \(N/\int N\) gives
+\[
+       \Lambda_c\int_\Omega N H_0(y)\ge c\min(\xi^4,\xi^2)
+                                                \ge c_6\delta^2\xi^2 .
+\]
+In \(\Psi=q_*(y,u)+\Lambda_c\int N H_0(y)+(\Lambda_c-\Lambda)\int N h(y)\) the last term is bounded below by \(-K\eps^2(\norm w^2+\xi^2)\). We have \(|q_*(Y,U)|\le K(\eps+\sigma^2)\xi^2\), since its term on the linear pair is zero, its cross term with the remainder is \(\xi\ip{p_*}{L_0Y-BU}\), and \eqref{eq:branchbound} bounds the rest. The mixed term between the branch and the deviations is
+\[
+             -\ip\pi{y'}+\ip\pi{BU-L_0Y-\eps h(y)}
+                         +\ip{M_*Y-L_0\pi}w .
+\]
+The last two terms have sum bounded in absolute value by \(K\eps\xi^2+K\sigma|\xi|\norm w\). Thus for every fixed \(\eta>0\) on \(|\xi|>\delta\),
+\begin{equation}\label{eq:pout}
+ \begin{split}
+ \Psi(y,u)\ge {}&q_*(w,v)-\ip{\pi(\xi)}{y'}-(\eta+K\eps^2)\norm w^2\\
+                &+\big[c_6\delta^2-K_\eta(\eps+\sigma^2)\big]\xi^2 .
+ \end{split}
+\end{equation}
+
+Throughout the period we use one and the same \(\pi(\xi)\). The integral of
+\(\ip{\pi(\xi)}{\partial_\xi Y(\xi)}\xi'\) is zero by a scalar primitive. Integration by parts in the remaining term gives
+\[
+     -\int_0^P\ip{\pi(\xi)}{y'}\,\de t
+       =\int_0^P \xi'\ip{\partial_\xi\pi(\xi)}w\,\de t
+       =\int_0^P \xi'\ip{p_*}w\,\de t+O(\sigma D_0).
+\]
+Combining \eqref{eq:mixed}--\eqref{eq:pout}, take \(\eta\) small relative to \(c_5\), then \(\delta\) small with \(K_\eta\delta^4\ll c_6\delta^2\), then \(\eps\) small. We obtain
+\begin{equation}\label{eq:global}
+ \int_0^P\Psi(y,u)\,\de t\ge c D_0+c\delta^2D_1+
+                                    \int_{|\xi|\le\delta}\Phi(\xi)\,\de t .
+\end{equation}
+For steady inputs this proves the asserted global minimum and excludes any further well by \eqref{eq:tune}. On the inner interval \(\Phi(\xi)\ge c\eps^2\dist(\xi,\{0,\xi_\eps\})^2\), since the larger distance is at least \(|\xi_\eps|/2\). On the outer portion use \(D_1\). The Lipschitz bound \eqref{eq:branchbound} gives \eqref{eq:periodest}.
+
+Small harmonic perturbations of either well in bounded directions stay near that pair. Applying \eqref{eq:periodest} to them as in Lemma~\ref{lem:harmonic} gives \(Q_e(\nu)\ge c\eps^2 I\) at \(e=a,0\) from the input term alone. This includes \(\beta=0\), using the linear observation term \(\ip{p^0}{L_0 y}\) in the auxiliary running cost and the full adjoints specified after \eqref{eq:tune}. For \(\beta>0\) we have \(\rho=m\). By the common time modulus for periods of small total excess in Section~\ref{sec:transitions}, \eqref{eq:periodest} implies that every critical phase lies in \(\{a,0\}\). Constant periods give the reverse inclusion. This proves Proposition~\ref{prop:periods}.

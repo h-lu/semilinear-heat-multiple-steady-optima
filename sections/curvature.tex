@@ -1,0 +1,251 @@
+\section{Uniqueness and the spectrum of the second variation}\label{sec:curvature}
+
+Corollary~\ref{cor:norm} describes displacements of order one in time. It leaves a question about variations much smaller than one time unit. For example, two different exact minimizers might converge to the same profiles with the same offsets. We now give conditions excluding this possibility. The same argument computes the spectrum near zero of the second variation on the full time-dependent input space.
+
+\subsection{The quadratic expansion in the input norm}
+
+For a triple \((y,u,p)\) write \(Z=(y,-p)\) in this section, using deviations from the well when specified. A Jacobi field \(J=(w,r_1)\) solves \(J'=\Hy_Z J\) with \(\Hy_Z\) given by \eqref{eq:jac} using \(y,p\). We say that an itinerary is \emph{nondegenerate} if the following conditions hold in \(\Hi\).
+\begin{itemize}
+ \item On the entry the only bounded field with \(w(0)=0\) is zero. On the exit the only bounded field with \(r_1(0)=0\) is zero.
+ \item On each crossing \(Z_i\), \(1\le i<k\), the bounded fields on \(\R\) are exactly the multiples of \(\dot Z_i\).
+\end{itemize}
+Thus the time origins of the crossings are allowed to vary independently in this condition.
+
+For an exact minimizer define \(\cT_T v=w\) by \(w'+A_Z w=Bv\), \(w(0)=0\), where \(A_Z=-\Delta+f'(y)\). Put
+\begin{equation}\label{eq:hess}
+           \cQ_T=I+\cT_T^* M_Z\cT_T,\qquad M_Z=\beta C^*C-f''(y)p
+              \quad\text{on the state component}.
+\end{equation}
+The operator is bounded and self-adjoint by stability, and \(\cQ_T-I\) is compact at each finite \(T\) by the compactness argument for \eqref{eq:Fred}. For comparison, Casas, Kunisch and Tr\"oltzsch \cite[author version, Theorem 4.2]{CKT} obtain local quadratic growth in the \(L^2\) distance for an infinite-horizon problem, under a positivity hypothesis and in a neighborhood imposing additional time integrability. Here we prove a uniform expansion on the whole \(L^2\) input ball of radius one. Smallness in this norm alone need not provide a space-time sup bound for the state change.
+
+\begin{lemma}\label{lem:taylor}
+On each bounded initial \(L^\infty\)-ball, for every \(T>0\), every global minimizer \(u\) and every \(v\in L^2(0,T;U)\) with \(d=\norm v_{L^2_tU}\le1\),
+\begin{equation}\label{eq:uniformtaylor}
+ \left| J_T(x,u+v)-V_T(x)-\tfrac12
+              \ip{\cQ_T v}v_{L^2_tU}\right|\le K d^3 ,
+\end{equation}
+with \(K\) independent of \(x,T,u,v\) on the indicated sets. In particular \(\cQ_T\ge0\).
+\end{lemma}
+
+\begin{proof}
+First take bounded \(v\). Write \(z_1=y(\cdot;x,u+v)-y\), \(w=\cT_T v\), and use space-time norms in this proof. Both \(|z_1|\) and \(|w|\) are bounded by the zero-initial heat response \(g\) to \(B|v|\), by \eqref{eq:comparison}. Testing its equation by \(g\) and \(g_t\) gives
+\[
+ \sup_{t\le T}\norm{\nabla g(t)}^2+\int_0^T\norm{\nabla g(t)}^2\,\de t
+               \le K d^2,\qquad
+                \norm g_{L^j}\le K d\quad(2\le j\le6).
+\]
+For the second bound use \(\V\hookrightarrow L^6(\Omega)\) and interpolation. By domination the space-time \(L^j\) bounds also hold for the linearized heat response to any \(L^2\) source with its corresponding norm.
+
+Put \(E_1=\{|z_1|>1\}\) on the cylinder. By monotonicity,
+\begin{equation}\label{eq:highabs}
+ \int_{E_1} |f(y+z_1)-f(y)|\le\int_{E_1} |Bv|\le d |E_1|^{1/2}\le K d^4 .
+\end{equation}
+Indeed test the difference equation by \(\operatorname{sign}(z_1)\min\{1,j(|z_1|-1)_+\}\) and let \(j\to\infty\). The test function is nondecreasing in \(z_1\), so the spatial gradient term is nonnegative. Its primitive vanishing at zero is nonnegative, so the time term is nonnegative as well. At this stage both states are bounded for each \(v\), and \(z_1\) has zero initial data, so the tests follow also by the strong heat estimates.
+
+Let \(r=f(y+z_1)-f(y)-f'(y)z_1\). Since \(\int_{E_1}(|z_1|+|z_1|^2)\le 2\norm{z_1}_{L^6}^6\), \eqref{eq:highabs} and Taylor expansion on the complement give
+\[
+  \norm{r\ind_{E_1}}_{L^1}\le Kd^4,\quad
+  \norm{r\ind_{E_1^c}}_{L^2}\le Kd^2,\quad
+  \norm{r-\tfrac12 f''(y)z_1^2}_{L^1}\le Kd^3 .
+\]
+The constants use only the common sup bound for the reference state enlarged by one. Split \(z_1-w\) into the linearized responses to the two parts of \(-r\). The response from \(E_1^c\) has \(L^2\) and \(L^6\) norms at most \(Kd^2\). The response from \(E_1\) has \(L^1\) norm at most \(Kd^4\), since the \(L^1\)-operator norm of the Dirichlet heat semigroup is integrable by duality and \eqref{eq:smooth}. Its \(L^6\) norm is at most \(Kd\) by subtraction. Interpolation gives an \(L^2\) bound \(Kd^{11/5}\) on this part. Thus \(\norm{z_1-w}_{L^2}\le Kd^2\).
+
+Pairing the exact difference equation with \(p\) as in \eqref{eq:change} gives
+\[
+       J_T(x,u+v)-V_T(x)
+          =\tfrac12 d^2+\tfrac\beta2\norm{Cz_1}_{L^2}^2
+                                     -\int_0^T\ip p r\,\de t .
+\]
+The uniform adjoint bound and the estimates on \(r,z_1-w\) give \eqref{eq:uniformtaylor}. Approximation by bounded inputs at each fixed horizon and \eqref{eq:comparison} extend the estimate to the stated class. Nonnegativity follows by scaling a direction to zero.
+\end{proof}
+
+By the second variation on \(L^2(0,T;U)\) we mean the polarization of the quadratic term in \eqref{eq:uniformtaylor}, with the factor \(1/2\) removed. Indeed, writing \(\Phi(v)=J_T(x,u+v)\), we have for arbitrary \(v,w\) in that space
+\[
+ \lim_{\tau\to0}
+ \frac{\Phi(\tau(v+w))-\Phi(\tau v)-\Phi(\tau w)+\Phi(0)}{\tau^2}
+      =\ip{\cQ_T v}w_{L^2_tU}.
+\]
+The three remainders divided by \(\tau^2\) are \(O(|\tau|)\) for fixed directions. The spectral argument uses this expansion at the minimizer and requires no continuous second Fr\'echet derivative on an \(L^2\) neighborhood.
+
+\subsection{The matrix for the crossing times}
+
+The following result uses uniqueness of a whole itinerary, including the profiles, only for the last assertion. We use the same convention on translations and winning profiles as in Corollary~\ref{cor:norm}.
+
+\begin{theorem}\label{th:curvature}
+Under the hypotheses of Theorem~\ref{th:selection}, consider any extraction of exact minimizers as in Theorem~\ref{th:profiles} with nondegenerate limiting itinerary. Let \(k\) be its number of residences.
+If \(k=1\), \(\cQ_T\) has a uniform positive lower bound along the extraction for large \(T\).
+If \(k\ge2\), put \(d_0=d_k=0\) for \(d\in\R^{k-1}\), and define
+\begin{equation}\label{eq:matrix}
+ \begin{gathered}
+ d^\top \mathsf L d=\sum_{j=1}^k\alpha_j(d_j-d_{j-1})^2,\qquad
+ \mathsf M=\operatorname{diag}(m_i^c)_{i=1}^{k-1},\qquad
+ m_i^c=\int_\R\norm{\dot u_i}^2\,\de t,\\
+ 0<\eta_1<\cdots<\eta_{k-1}\quad
+      \text{the eigenvalues of }\mathsf M^{-1/2}\mathsf L\mathsf M^{-1/2}.
+ \end{gathered}
+\end{equation}
+Here \(u_i\) is the input on crossing \(i\). Exactly \(k-1\) eigenvalues of \(\cQ_T\) tend to zero, counted with multiplicity. They satisfy, in increasing order,
+\begin{equation}\label{eq:eig}
+           \delta_i(T)=(\eta_i+o(1))\kappa\ee^{-\nu T},
+                          \qquad 1\le i<k ,
+\end{equation}
+where \(\kappa,\nu\) are from \eqref{eq:weights}. The rest of the spectrum stays bounded away from zero.
+
+Two distinct global minimizers at each of a sequence of common horizons tending to infinity cannot have the same nondegenerate limiting itinerary. In particular, if there is just one winning itinerary and it is nondegenerate, then for this fixed \(x\) the global minimizer is unique for all sufficiently large horizons and its second variation is coercive.
+\end{theorem}
+
+The matrix \(\mathsf L\) is the Hessian of the left side of \eqref{eq:offsetset} at zero when \(l_j=d_j-d_{j-1}\), divided by \(\kappa\). Equivalently it is the Hessian of \(P_T\) in \eqref{eq:sumprice} in the crossing times at their constrained minimum, divided by \(\kappa\ee^{-\nu T}\). The theorem requires an analysis of the actual variations. The little-oh in \eqref{eq:upper} gives no derivative estimate. We will obtain the matrix by comparing the variation of a conserved quantity on the two sides of each crossing.
+
+\subsection{Energy and its variation}
+
+For the state and negative adjoint \((y,r_0)\), the conserved energy is
+\begin{equation}\label{eq:energy}
+ \mathsf E(y,r_0)=m+\tfrac12\norm{B^*r_0}^2-\tfrac\beta2\norm{Cy-z}^2
+                 -\ip{r_0}{-\Delta y+f(y)} .
+\end{equation}
+We use the gradient pairing for the Laplacian. For a reaction of unrestricted growth we take derivatives of the energy on pairs in \(\V\cap L^\infty(\Omega)\) with the sum norm. The resulting first and second variations at a bounded pair extend continuously in the gradient norm by the Poincar\'e inequality. On the Hamiltonian equations, \(D\mathsf E(Z)[J]=-\om(Z',J)\). In particular the first derivative vanishes at a well and the energy is zero there. Its Hessian \(\mathsf B_a\) at the well is symmetric, with
+\begin{equation}\label{eq:cross}
+  \mathsf B_a(X,Y)=-\om(\Hy_a X,Y),\quad
+  \mathsf B_a(L,L)=\mathsf B_a(R,R)=0,\quad
+  \mathsf B_a(L,R)=\lambda\om(L,R)
+\end{equation}
+for the vectors of \eqref{eq:tails}. The first formula uses \(X\) in the operator domain. In particular \(\mathsf B_a\) acts on pairs of vectors in \((\V)^2\).
+
+Here are the regularity details used with this identity. On compact interior time intervals the two heat equations give \(H^1_t H\cap L^2_t(\Op)\) in each component by cutoff and the diagonal spectral estimate. For the mixed Laplacian term differentiate after projecting both entries onto finitely many Dirichlet modes. Pass in \(L^1\) for the derivatives by these bounds. All other terms obey the chain rule by the uniform spatial bounds. Thus \(\mathsf E\) is constant. For a bounded Jacobi field the same argument gives constancy of \(D\mathsf E(Z)[J]\), since \(\om(\Hy_Z X,Y)+\om(X,\Hy_ZY)=0\). The identities hold at every interior time by continuity in \(\V\) of both entries.
+
+On any unit window interior to a slightly larger one, the time derivatives in \(L^2_tH\) of the two components in deviations are bounded by \(K\) times the supremum of the \(\Hi\)-norm of the deviations on the larger window. This is the same cutoff estimate with bounded coefficients. Differentiating in distributions gives the Jacobi equations for the time derivatives. Propagation from points of small norm on adjacent units then gives pointwise bounds in \(\Hi\) for those derivatives. In particular \(\dot Z_i\) is bounded and decays exponentially on both tails, so \(m_i^c<\infty\). It is positive since the two steady inputs are distinct. The leading coefficients of \(\dot Z_i\) on its departing and arriving ends are respectively \(\lambda R\) and \(-\lambda L\) at the corresponding wells. Indeed the translated deviations divided by their leading exponentials converge on compact windows by \eqref{eq:tails}. The rescaled derivatives are compact there by the linear heat equations, so their limits are the derivatives of the limiting modes. Positivity of \(\mathsf L,\mathsf M\) now follows from \eqref{eq:matrix}. The symmetric tridiagonal matrix has simple eigenvalues, since the subdiagonal entries are nonzero and an eigenvector is determined by its first component.
+
+In what follows the limits at the cuts in \eqref{eq:middle} and \eqref{eq:twosizes} hold also in the product gradient norm, with the same orders for the errors. For \eqref{eq:middle}, on a unit window about the cut continue the two projected modes by their linear equations. The complementary and omitted integrals in Lemma~\ref{lem:tails} have the same bounds throughout that window, and the nonlinear source is \(O_{\Hi}(\ee^{-\lambda D_1})\). For \eqref{eq:twosizes} the bounds in Step 3 of Lemma~\ref{lem:finiteJ} hold on a fixed window about \(s\), with the projected modes continued from \(s\) and the nonlinear source \(O_{\Hi}(h^2)=o_{\Hi}(k_1)\). Subtract these modes and apply the heat formulas from the two sides with the integrable gradient bound \(K t^{-1/2}\) on a unit interval. This proves the assertion. These arguments also apply to \eqref{eq:middle} when the equation varies with parameters converging to a limit with a strict test and separated simple leading pair, provided the initial exponential bounds and local profile convergence are uniform. Indeed one can fix the faster contour lines, the resolvent bounds and the inequalities used in improving the exponents in a neighborhood of that limit.
+\subsection{Localization at the crossings}
+
+We treat a small eigenvector and a possible discrepancy between two minimizers together. Write \(Z^1\) for the first minimizer in the coordinates of \eqref{eq:energy}. In the eigenvector case set \(Z^2=Z^1\), let \(v\) be an eigenvector of \(\cQ_T\) of eigenvalue \(\delta\to0\), and let \(w=\cT_T v\). Set \(r_1\) equal to the negative linearized adjoint, so \(r_1'=A_Z r_1+M_Z w\), \(r_1(T)=0\). Then \(B^*r_1=(1-\delta)v\).
+
+In the discrepancy case let \(Z^2\) be a distinct minimizer with the same limiting profiles. Take \(\delta=0\), \(J=(w,r_1)\) proportional to \(Z^1-Z^2\), and \(v=B^*r_1\). Use the time origins of \(Z^1\) for both paths. Indeed we can first translate the limiting crossing profiles to agree. At common horizons \eqref{eq:offset} then gives a difference \(o(1)\) in each crossing time. For \(k=1\) we simply use the two ends. The bounds \eqref{eq:sharp} are preserved in these coordinates.
+
+In both cases normalize \(\max_t\norm{J(t)}=1\), scaling \(v\) accordingly. Write \(Z^\vartheta=(1-\vartheta)Z^2+\vartheta Z^1\) and use
+\[
+ \overline{\Hy}=\int_0^1\Hy_{Z^\vartheta}\,\de\vartheta,\qquad
+ F(t)=\int_0^1D\mathsf E(Z^\vartheta(t))[J(t)]\,\de\vartheta .
+\]
+The first integral averages the bounded part of the operators on a common domain. We have
+\begin{equation}\label{eq:unify}
+ \begin{gathered}
+ J'=\overline{\Hy}J+(\delta Bv,0),\quad B^*r_1=(1-\delta)v,
+       \qquad w(0)=0,\quad r_1(T)=0 ,\\
+                  F'(t)=-\delta\ip{\dot u^1(t)}{v(t)} .
+ \end{gathered}
+\end{equation}
+For the discrepancy these statements are the fundamental theorem of calculus and constancy of the two energies. For an eigenvector the homogeneous terms cancel as in \eqref{eq:energy} and the additional term is \(-\om((Z^1)',(\delta Bv,0))\). No intermediate point \(Z^\vartheta\) needs to solve the nonlinear equations.
+
+By compactness of the two heat equations on translated windows, \(J\) has limits in \(C(\Hi)\) solving the corresponding Jacobi equations. At actual endpoints one uses the given zero component. The other component is smoothed from the interior. The coefficient convergence follows from the common profiles and \eqref{eq:sharp}. Nondegeneracy gives zero at both end profiles and
+\begin{equation}\label{eq:phasediff}
+          J(t_i+\cdot)\longrightarrow d_i\dot Z_i,\qquad 1\le i<k,
+\end{equation}
+on crossing windows, after extraction. Limits at times receding from all these windows are bounded entire solutions at wells, hence zero by \eqref{eq:line}. A time of maximum norm must therefore remain close to a crossing with \(d_i\ne0\). This already proves the assertions for \(k=1\).
+
+In any residence with local time \(0\le t\le D_1\) write \(p_\gamma(t)=\ee^{-\gamma t}+\ee^{-\gamma(D_1-t)}\). Then
+\begin{equation}\label{eq:halfexp}
+       \norm{\overline{\Hy}-\Hy_a}\le Kp_\lambda,\qquad
+                              \norm J\le Kp_{\lambda/2}.
+\end{equation}
+The first bound follows from \eqref{eq:sharp}. Cut off \(J\) on the end units as in Lemma~\ref{lem:tails}. The terms from the first bound and the cutoff derivative are bounded by \(Kp_\lambda\) since \(\norm J\le1\). Convolution with \eqref{eq:kernel} bounds their contribution by \(Kp_{\lambda/2}\). For the term in \(\delta\), convolution of \(\ee^{-\lambda|t|}\) with the restricted \(p_{\lambda/2}\) costs a bounded factor in that envelope. Divide by \(p_{\lambda/2}\), take the supremum and absorb the term with \(K\delta\), using boundedness on the end units. This proves \eqref{eq:halfexp}.
+
+Consequently, in the eigenvector case, using the crossing inputs on the whole line, we have
+\begin{equation}\label{eq:l2modes}
+ \left\|v-\sum_{i=1}^{k-1}d_i\dot u_i(\cdot-t_i)\right\|_{L^2(0,T;U)}
+                      \longrightarrow0 .
+\end{equation}
+Use \eqref{eq:phasediff} on fixed windows, zero limits at the endpoints, and the integrable squared envelopes elsewhere. In particular the limiting squared norm is \(d^\top\mathsf M d>0\). Thus at most \(k-1\) orthogonal eigenvectors can have eigenvalues tending to zero. Conversely, test \eqref{eq:hess} with fixed compact truncations of the \(\dot u_i\), centered at \(t_i\). For each truncation the linear response converges on compact windows, is zero before its support and has uniformly decaying tail thereafter. This gives zero limiting cross terms between different truncations. For one crossing the limiting form as the truncation grows is
+\[
+             \int_\R\big(\norm{\dot u_i}^2+\ip{M_{Z_i}\dot y_i}{\dot y_i}\big)\,\de t=0 .
+\]
+Indeed \(\dot y_i\) is the bounded past response and the integral is the change of the component pairing of \(\dot Z_i\). Passage from a truncation to the full input uses boundedness of the response map in time \(L^2\). The min--max principle, nonnegativity and compactness of \(\cQ_T-I\) now give exactly \(k-1\) eigenvalues tending to zero with a positive gap on the rest.
+
+Let \(\tau_j\) be a cut in residence \(j\), receding from both its ends. Integration of \eqref{eq:unify} gives
+\begin{equation}\label{eq:jumpH}
+     F(\tau_i)-F(\tau_{i+1})=\delta\big(d_i m_i^c+o(1)\big),\qquad 1\le i<k .
+\end{equation}
+On fixed crossing windows \(\dot u^1\) converges weakly in time \(L^2\) by the interior derivative estimate and convergence of \(u^1\), and \(v\) converges strongly. Away from the crossing, sum the unit derivative bounds from \eqref{eq:sharp} against \eqref{eq:halfexp}. These tails are uniformly small. This proves \eqref{eq:jumpH} also when the cuts are moved within their respective gaps.
+\subsection{The variation of the energy at each cut}
+
+Let \(A_T=\kappa\ee^{-\nu T}\). Along this extraction, \eqref{eq:offset} gives
+\begin{equation}\label{eq:marginal}
+                  \alpha_j c_j\ee^{-\alpha_j L_j}=(1+o(1))A_T .
+\end{equation}
+Take the midpoint of each residence for the moment. On a residence of length \(D_1\) the base deviations there are \(O(\ee^{-\lambda D_1/2})\) and the field is \(O(\ee^{-\lambda D_1/4})\), also in product gradient norm by smoothing on adjacent units. Since \(D\mathsf E\) vanishes at a well, \(|F|\le K\ee^{-3\lambda D_1/4}\le K A_T^{3/8}\) at every midpoint. Using a nonzero \(d_i\) in \eqref{eq:jumpH} gives
+\begin{equation}\label{eq:prede}
+                   \delta=O(A_T^{3/8}),\qquad \delta T=o(1).
+\end{equation}
+For ordinary residences we retain the midpoint, and for a fast first entry use \eqref{eq:smallcut}. We claim that at these cuts
+\begin{equation}\label{eq:phaseprice}
+                F(\tau_j)/A_T\longrightarrow \alpha_j(d_j-d_{j-1}) .
+\end{equation}
+
+\textbf{Ordinary exponent.}
+In \eqref{eq:halfexp} the product of the coefficient perturbation and \(J\) is now bounded by \(Kp_{3\lambda/2}\). Convolution gives \(K p_\lambda\). At this sharper exponent the term in \(\delta\) costs \(K\delta(1+D_1)\) times the weighted supremum, which is absorbable by \eqref{eq:prede}. Thus \(J=O_{\Hi}(p_\lambda)\). Its cutoff source, apart from the eigenvalue term, is bounded by \(K p_{2\lambda}\). The latter term contributes \(o(1)\) after scaling at the midpoint by \(\ee^{\lambda D_1/2}\), again by \eqref{eq:prede}. Project as in \eqref{eq:middle}. The limiting sources are those of the translated fields \eqref{eq:phasediff}, with zero fields at actual endpoints. By the tail coefficients of their derivatives,
+\[
+ \begin{aligned}
+ \ee^{\lambda D_1/2}(Z^\vartheta(\tau_j)-(a,-p_a))&\longrightarrow L+R,\\
+ \ee^{\lambda D_1/2}J(\tau_j)&\longrightarrow
+                         -\lambda d_{j-1}L+\lambda d_j R .
+ \end{aligned}
+\]
+The limits hold in product gradient norm by the unit-window argument following \eqref{eq:cross} and are uniform in \(\vartheta\). Taylor expansion of the first derivative costs at most \(K\snorm{Z^\vartheta-(a,-p_a)}\norm{Z^\vartheta-(a,-p_a)}\norm J\) beyond its Hessian term. By \eqref{eq:cross} the leading energy variation is
+\[
+        \ee^{-\lambda D_1}\lambda^2\om(L,R)(d_j-d_{j-1}).
+\]
+This gives \eqref{eq:phaseprice} by \eqref{eq:marginal}.
+
+\textbf{Fast first entry.}
+Use \(D_1=L_1\), \(\rho_1=\ee^{-\lambda D_1}\) in place of the symbol \(d_1\) in \eqref{eq:smallcut}, reserving \(d_1\) here for the first translation coefficient. Thus \(h=\rho_1\ee^{\lambda s}\), \(k_1=\rho_1\ee^{-\lambda s}\). By \eqref{eq:marginal} and \eqref{eq:prede},
+\begin{equation}\label{eq:deltafast}
+             \delta h/k_1=O(A_T^{3/8-\theta})=o(1).
+\end{equation}
+In \eqref{eq:unify} write
+\[
+ J'=\Hy_a J+V(t)J+U(t)J+(\delta Bv,0),\quad
+ \norm V\le K\ee^{-6\lambda t},\qquad \norm U\le K\rho_1\ee^{\lambda t},
+\]
+where \(V=\Hy_\ell-\Hy_a\). The bound on the remaining operator follows from \eqref{eq:fastbound} for both base trajectories relative to their common entry. We show
+\begin{equation}\label{eq:fastvar}
+             \norm{J(t)}\le K\rho_1\ee^{\lambda t}\qquad (0\le t\le D_1).
+\end{equation}
+Let \(B_1=\max\ee^{-\lambda t}\norm{J(t)}/\rho_1\). If \(B_1\to\infty\), the projected backward identity as in \eqref{eq:backproj} gives
+\[
+ \norm{\ee^{-\lambda t}P_+J(t)/(B_1\rho_1)}
+           \le K/B_1+K\ee^{-6\lambda t}+K\delta D_1 .
+\]
+For \(UJ\) use \(\int_0^{D_1}\norm J\,\de t\le K\) by \eqref{eq:halfexp}. For \(VJ\) and the eigenvalue term use the maximum bound itself. At bounded maximizing times the normalized limit is a field along the entry with zero initial state variation and zero growing coefficient, hence zero by \eqref{eq:jacexp}. At diverging maximizing times the distance from the right end still diverges. Translating and normalizing to norm one gives an entire field with vanishing \(P_+\) projection, excluded by \eqref{eq:line} as in Step 2 of Lemma~\ref{lem:finiteJ}. This proves \eqref{eq:fastvar}.
+
+On initial windows \(J/\rho_1\) now converges to \(\lambda d_1\) times the field in \eqref{eq:reflect}. To verify the growing coefficient, integrate the \(P_+\) equation backwards, dividing by \(\rho_1\). The \(V\) term has the integrable left bound \(K\ee^{-6\lambda t}\). The \(U\) term has bound \(K\ee^{\lambda(t-D_1)}\) in the weighted integral by \eqref{eq:fastvar}. In the right coordinate its source before weighting converges to \((\Hy_{Z_1}-\Hy_a)d_1\dot Z_1\), since \(V\) tends to zero there. The endpoint minus the projected right integral thus gives the departing coefficient \(\lambda d_1R\) of \(d_1\dot Z_1\). The eigenvalue integral is \(O(\delta D_1)=o(1)\). This identifies the field uniquely by Lemma~\ref{lem:reflection}, and gives \(P_+J(s)/h\to\lambda d_1R\) by the same argument.
+
+For the decaying and complementary projections the cutoff source is bounded by
+\[
+        K\big(\rho_1\ee^{-5\lambda t}+\rho_1^2\ee^{2\lambda t}
+                                      +\delta\rho_1\ee^{\lambda t}\big).
+\]
+The first two terms are precisely the bounds used for \eqref{eq:twosizes}. For the last, the weighted \(P_-\) integral divided by the scale \(k_1\) at \(s\) is \(O(\delta\ee^{2\lambda s})=o(1)\) by \eqref{eq:deltafast}. Convolution with the faster kernel there gives \(O(\delta h)=o(k_1)\). Thus in product gradient norm, with \(S'=S_\ell(R)\),
+\[
+ \begin{aligned}
+   Z^\vartheta(s)-(a,-p_a)&=h R_T^\vartheta+k_1 S'+o(k_1),&
+                                      R_T^\vartheta&\longrightarrow R,\\
+   J(s)&=h\widetilde R_T+k_1\lambda d_1 S'+o(k_1),&
+                                      \widetilde R_T&\longrightarrow \lambda d_1R ,
+ \end{aligned}
+\]
+where both growing vectors lie in \(\ran P_+\). We used again the estimates on adjacent units for the gradient upgrade. The Hessian vanishes on two growing vectors. Each mixed term therefore contributes \(\rho_1^2\lambda^2d_1\om(S',R)\) to leading order, and the Taylor error is \(O(h^3)=o(\rho_1^2)\). By \eqref{eq:alpha} and \eqref{eq:marginal}, \(A_T\sim\rho_1^2\lambda\om(S',R)\). This proves \eqref{eq:phaseprice} with \(\alpha_1=2\lambda\). The reflected part of the variation supplies one of the two equal mixed terms.
+
+\subsection{Counting the eigenvalues and excluding a discrepancy}
+
+Inserting \eqref{eq:phaseprice} in \eqref{eq:jumpH} at a nonzero component first shows that \(\delta/A_T\) is bounded. Along a subsequence where this ratio tends to \(\eta\), all the equations together give
+\[
+                      \mathsf Ld=\eta\mathsf M d,\qquad d\ne0 .
+\]
+Hence \(\eta>0\), excluding a discrepancy and any zero eigenvalue on such a sequence. For the \(k-1\) small eigenvalues take orthogonal eigenvectors and extract simultaneously. Their limiting vectors \(d\) are nonzero and mutually orthogonal in the \(\mathsf M\) inner product by \eqref{eq:l2modes}. They exhaust \eqref{eq:matrix}, and the ordered limits are therefore independent of extraction. This proves \eqref{eq:eig}. If there is a unique nondegenerate winner, any sequence with two distinct optimizers would admit a simultaneous extraction with the same winning profiles, already excluded. The spectrum statements applied to arbitrary extractions give individual coercivity for all sufficiently large horizons. This proves Theorem~\ref{th:curvature}.
+
+There is a consequence for actual perturbations, uniform along each extraction of the theorem. If \(v\) is orthogonal to the \(k-1\) small eigendirections, then
+\[
+ J_T(x,u+v)-V_T(x)\ge c\norm v_{L^2_tU}^2
+              \qquad\text{for }\norm v_{L^2_tU}\le c'
+\]
+with \(c,c'>0\) independent of the large horizon, by Lemma~\ref{lem:taylor}. For \(k=1\) there is no orthogonality condition. If in this last case there is only one itinerary, the bound applies to every control of sufficiently small total error for all sufficiently large \(T\). Otherwise a sequence with vanishing error would stay outside that input ball, contradicting \eqref{eq:profileLtwo} applied to the exact and approximate paths with the same entry and exit profiles.

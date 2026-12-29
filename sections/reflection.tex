@@ -1,0 +1,147 @@
+\section{The cost of a fast entry}\label{sec:reflection}
+
+Suppose \(L=0\) at the first residence. At the accuracy of \eqref{eq:plus} the interaction then disappears. To find the smaller term we impose the fixed initial state in the equation linearized along the entry. We first solve this equation, then identify its two leading modes on the actual finite interval and compare costs at a cut before the midpoint.
+
+\subsection{An equation with prescribed growing component}
+
+For a fast entry write \(V(t)=\Hy_\ell(t)-\Hy\), a bounded multiplication operator on \(\Hi=H\times H\). Under Assumption~\ref{ass:tails},
+\begin{equation}\label{eq:rapid}
+                     \snorm{Z^l(t)}+\norm{V(t)}\le K\ee^{-6\lambda t}.
+\end{equation}
+For a constant entry both terms vanish. Otherwise use \eqref{eq:kernel} with \(b=6\lambda\). Since \(L=0\), the \(P_-\) integral from the past can be replaced by the negative integral from the future, by \eqref{eq:coeff}. For a known decay exponent \(\gamma>\lambda\), the latter integral is \(O(\ee^{-2\gamma t})\). The remaining convolution gives every exponent below \(\min(2\gamma,6\lambda)\), including \(6\lambda\) when \(2\gamma>6\lambda\). Iteration from \eqref{eq:tails} and smoothing prove \eqref{eq:rapid}. The argument works up to any fixed larger exponent separated from further spectrum by the same strip condition.
+
+\begin{lemma}\label{lem:reflection}
+Under Assumption~\ref{ass:tails}, for each \(R\in\ran P_+\) there is a unique field satisfying \eqref{eq:reflect}. It depends linearly on \(R\), and \(\snorm{J(t)}\le K\ee^{\lambda t}\norm R\). For a constant entry and \(R\ne0\),
+\(\om(S_\ell(R),R)>0\).
+\end{lemma}
+
+\begin{proof}
+First consider the asymptotics of any Jacobi field with \(\norm{J(t)}=O(\ee^{\lambda t})\), without the initial condition. With a time cutoff \(\chi\) rising from zero to one inside \((0,1)\), the source in the constant equation for \(\chi J\) is
+\(G=\chi'J+\chi VJ=O_{\Hi}(\ee^{-5\lambda t})\) for \(t\ge0\). It vanishes before zero. Inverting on \(\Rea s=b\) with \(b\) as in Lemma~\ref{lem:tails} and shifting to \(-b\) gives
+\begin{equation}\label{eq:jacexp}
+ J(t)=\ee^{\lambda t}R'+\ee^{-\lambda t}S'+O_{\Hi}(\ee^{-bt}),
+ \quad R'=\int_0^\infty\ee^{-\lambda t}P_+G(t)\,\de t,\quad
+ S'=\int_0^\infty\ee^{\lambda t}P_-G(t)\,\de t .
+\end{equation}
+Indeed \(\ee^{-bt}\chi J\in L^2\), so the original inversion follows from Plancherel. On the new line the product of the resolvent and the transform of \(G\) is integrable by Cauchy--Schwarz. The horizontal integrals vanish by the large-frequency resolvent bound and weighted \(L^1\) of \(G\). For zero initial state variation, \(R'=0\) therefore implies \(J=0\) by the hypothesis on bounded fields, or by Lemma~\ref{lem:halfline} in the constant case.
+
+We construct \(J=\ee^{\lambda t}R+Z_0\) with \(Z_0=(w,r_1)\in L^2(0,\infty;\Hi)\). The equation for \(Z_0\) is
+\[
+ w'=-A_\ell w+Bv+g_1,\qquad r_1'=A_\ell r_1+M_\ell w+g_2,\qquad
+ v=B^*r_1,\quad w(0)=-R_y ,
+\]
+where \(g=V(t)\ee^{\lambda t}R\) and \(R=(R_y,R_r)\).
+Let \(\cT_\ell v\) be the forward response to \(Bv\) from zero with operator \(A_\ell(t)\). Write \(w=w_f+\cT_\ell v\), with \(w_f\) the solution for \(v=0\). Both heat inverses with zero data at their respective ends act boundedly on time \(L^2(H)\) by comparison. The backward formula from infinity gives
+\begin{equation}\label{eq:Fred}
+        (I+\cT_\ell^* M_\ell\cT_\ell)v=-\cT_\ell^*(M_\ell w_f+g_2).
+\end{equation}
+With \(A,M\) constant at the well the operator on the left is coercive by extension by zero to negative times, Plancherel and \eqref{eq:test}. The difference is compact. Indeed \(\cT_\ell\) is locally compact into time \(L^2(H)\) on each finite interval by the energy estimate and compact spatial embedding. Multiplication by \(A-A_\ell\) or \(M_\ell-M\) after \(\cT_\ell\) is thus compact on the half-line by \eqref{eq:rapid}. The difference of the two forward input operators is the constant heat inverse applied to \((A-A_\ell)\cT_\ell\).
+
+An element of the kernel in \eqref{eq:Fred} gives a homogeneous field with zero initial state. It is bounded in \(\Hi\) by the stable formulas applied to \(L^2\) sources, so it is zero. The Fredholm alternative gives \(v\) and hence the desired \(Z_0\). This correction is bounded in \(\Hi\), so \eqref{eq:jacexp} gives \(R'=R\) and \eqref{eq:reflect}. The uniqueness just proved gives linearity. Smoothing on unit intervals, with \(J_y(0)=0\) at the first end, gives the sup bound.
+
+For a constant entry, \(Z_0\) solves the homogeneous equation. By \eqref{eq:sym} and \eqref{eq:reflect},
+\[
+ \om(S_\ell(R),R)=\om(Z_0(0),R)=\ip{r_1(0)}{R_y}+\ip{R_r}{R_y}.
+\]
+On \(t<0\) use the pair \(-\ee^{\lambda t}R\) and on \(t>0\) use \(Z_0\), with inputs obtained by applying \(B^*\) to the second components. The state is continuous at zero. Integrating the derivative of the state--second-component pairing on each half shows that the last sum equals \(\cQ\) of this input in \eqref{eq:nonneg}. It is strictly positive for \(R\ne0\). Indeed \(B^*R_r=0\) would give \((A+\lambda)R_y=0\), then \(AR_r=\lambda R_r\) and \(R_r=0\) by Lemma~\ref{lem:unique}.
+\end{proof}
+\subsection{Two different orders of magnitude at a cut}
+
+Write \(D_1\) for the first length and put \(d_1=\ee^{-\lambda D_1}\). For a nonconstant fast entry choose \(b=7\lambda/4\), \(\theta=1/4\). For a constant entry choose any \(b\) as in Lemma~\ref{lem:tails} and then choose \(\theta>0\) small. In both cases
+\begin{equation}\label{eq:smallcut}
+ \begin{gathered}
+ s=\theta D_1,\quad h=d_1\ee^{\lambda s},\quad k_1=d_1\ee^{-\lambda s},
+ \quad hk_1=d_1^2,\qquad
+ 3\theta<1,\quad b(1-\theta)>\lambda(1+\theta),\\
+      h^2=o(k_1),\qquad h^3=o(d_1^2),\qquad
+      \snorm{Z^l(s)}+\ee^{-b(D_1-s)}=o(k_1).
+ \end{gathered}
+\end{equation}
+In particular \eqref{eq:tails} gives \(Z^r(s-D_1)=hR+o(k_1)\). To prove the lower bound \eqref{eq:lower} in Proposition~\ref{prop:join}, we need both orders \(h,k_1\) on the actual trajectory. In Lemma~\ref{lem:finiteJ} we take the extraction in Theorem~\ref{th:profiles} from a sequence of exact global minimizers.
+
+\begin{lemma}\label{lem:finiteJ}
+On an extracted sequence with this fast entry let \(z_1=Z-Z^l\) on the first residence. Then
+\begin{align}
+ \snorm{z_1(t)}&\le Kd_1\ee^{\lambda t},\qquad 0\le t\le D_1,
+                                                      \label{eq:fastbound}\\
+ Z(s)&=hR_{D_1}+k_1 S_\ell(R)+o_{\Hi}(k_1),\quad
+                 R_{D_1}\in\ran P_+,\qquad R_{D_1}\longrightarrow R .
+                                                      \label{eq:twosizes}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We obtain \eqref{eq:fastbound} by two maximizations, and then compute the projections at \(s\). The equation for \(z_1\) has zero initial state component and
+\begin{equation}\label{eq:diffJ}
+ z_1'=\Hy z_1+Vz_1+F_1,\qquad
+            \norm{F_1(t)}\le K\snorm{z_1(t)}\norm{z_1(t)}
+\end{equation}
+by Taylor expansion along the entry. The difference tends to zero in sup norm on compact initial windows and at times receding from both ends, by the profile convergence and \eqref{eq:sharp}.
+
+\textbf{Step 1. A bound below the first exponent.}
+For \(\lambda/2<\gamma<\lambda\) consider
+\(B_\gamma=\max_{0\le t\le D_1}\ee^{\gamma(D_1-t)}\norm{z_1(t)}\).
+If \(B_\gamma\to\infty\) on a subsequence, its maximizing times \(t_*\) satisfy \(D_1-t_*\to\infty\). At bounded maximizing times divide by \(\norm{z_1(t_*)}\) and pass to a limit on initial windows. At diverging maximizing times use the same normalization and translate by \(t_*\). These are the compactness arguments of \eqref{eq:scaling}, using the zero initial state component in the first case and \eqref{eq:rapid} in the second. The relative remainder in \eqref{eq:diffJ} vanishes on the windows in question. The first limit is a nonzero field of growth at most \(K\ee^{\gamma t}\), impossible by \eqref{eq:jacexp} and uniqueness. The second is a nonzero whole-line solution at the well bounded by \(\ee^{\gamma t}\), contrary to \eqref{eq:line}. Thus \(B_\gamma\) is bounded. Unit-window smoothing, using the original bound on the final unit, gives the sup estimate at exponent \(\gamma\). In particular \(\norm{F_1(t)}\le K\ee^{-2\gamma(D_1-t)}\).
+
+\textbf{Step 2. The endpoint exponent.}
+If \(B_\lambda\to\infty\), put \(m_1=B_\lambda d_1\). Projecting \eqref{eq:diffJ} backwards gives
+\begin{align}
+ \ee^{-\lambda t}P_+ z_1(t)
+ &=d_1P_+ z_1(D_1)-\int_t^{D_1}\ee^{-\lambda v}P_+(V z_1+F_1)(v)\,\de v ,
+                                                      \label{eq:backproj}\\
+ \norm{\ee^{-\lambda t}P_+z_1(t)/m_1}
+ &\le K/B_\lambda+K\ee^{-6\lambda t}.\nonumber
+\end{align}
+Indeed \(2\gamma>\lambda\) bounds the \(F_1\) integral by \(K d_1\), and \(\norm{z_1(v)}\le m_1\ee^{\lambda v}\) suffices in the \(V\) integral. For bounded maximizing times use \(z_1/m_1\). The limit has zero growing coefficient by \eqref{eq:backproj} and hence vanishes. For diverging maximizing times translate and divide by \(\norm{z_1(t_*)}\). The limit has zero \(P_+\) projection. Apply \eqref{eq:line} with \(\sigma=\lambda\) on the invariant complement of \(P_+\), where the pole has been removed. In either case this contradicts normalization. Smoothing as in Step 1 proves \eqref{eq:fastbound}.
+
+\textbf{Step 3. The growing and decaying coefficients.}
+Any initial-window limit of \(z_1/d_1\) solves the Jacobi equation and has growth at most \(K\ee^{\lambda t}\). In \eqref{eq:backproj} divided by \(d_1\), the term with \(V\) is dominated by \(K\ee^{-6\lambda v}\). In the coordinate \(\tau=v-D_1\) the integrand with \(F_1\) is bounded by \(K\ee^{\lambda\tau}\) and tends to \(\ee^{-\lambda\tau}P_+\cF(Z^r(\tau))\). Consequently for a limit \(J_*\),
+\[
+ \ee^{-\lambda t}P_+J_*(t)
+ =P_+Z^r(0)-\int_{-\infty}^0\ee^{-\lambda\tau}P_+\cF(Z^r(\tau))\,\de\tau
+           -\int_t^\infty\ee^{-\lambda v}P_+V(v)J_*(v)\,\de v .
+\]
+The first two terms together are \(R\), by projection of the right profile equation and \eqref{eq:tails}. Thus \(J_*=J\) of \eqref{eq:reflect} by Lemma~\ref{lem:reflection}. Taking \(t=s\) directly in \eqref{eq:backproj} gives \(R_{D_1}:=P_+ z_1(s)/h\to R\).
+
+Cut off \(z_1\) at both ends as in Lemma~\ref{lem:tails}. Its whole-line source \(G_1=\chi'z_1+\chi(Vz_1+F_1)\) is bounded on \([0,D_1]\) by
+\[
+           K\big(d_1\ee^{-5\lambda t}+d_1^2\ee^{2\lambda t}\big).
+\]
+By projection,
+\[
+ P_-z_1(s)/k_1=\int_0^s \ee^{\lambda t}P_- G_1(t)/d_1\,\de t
+                       \longrightarrow S_\ell(R).
+\]
+In fact the second bound contributes at most \(Kd_1\ee^{3\lambda s}=o(1)\). The remaining integral converges by the initial-window limit and \eqref{eq:jacexp}. On the complement of both modes, \eqref{eq:kernel} bounds the convolution at \(s\) by
+\[
+ K\big(d_1\ee^{-bs}+\ee^{-b(D_1-s)}+d_1^2\ee^{2\lambda s}\big)=o(k_1).
+\]
+Together with \eqref{eq:smallcut} this proves \eqref{eq:twosizes}. Replacing \(R_{D_1}\) by its limit in the vector expansion would require a rate that is not available here.
+\end{proof}
+\subsection{Comparison at the earlier cut}
+
+We finish the proof of Proposition~\ref{prop:join}. Write \(S'=S_\ell(R)\). In the join, on \([0,s]\) use the input \(U_\ell+d_1B^*J_r\). The state change from \(Y\) is \(d_1 J_y\) up to \(O(h^2)\) in space-time sup, \(L^\infty_t H\) and \(L^2_tH\). Indeed \(d_1J\) is bounded by \(K d_1\ee^{\lambda t}\) in sup norm, so the quadratic residual has these bounds by \eqref{eq:propagate}. In the separation we compare the actual initial segment to the entry, using the change \(z_1\) of Lemma~\ref{lem:finiteJ}.
+
+In both comparisons we compute the cost of this initial segment minus the entire entry excess, adding the boundary correction \(\ip{p_a}{y(s)-a}\) for the segment. The remaining entry tail in \(\cL_a\) has cost \(o(d_1^2)\) by \eqref{eq:rapid} and \eqref{eq:smallcut}, and the deviation of its adjoint at the cut is \(o_H(k_1)\). Thus \eqref{eq:change} leaves the integral of \(q_{Y,P}\) up to \(o(d_1^2)\). For the join we may use \(d_1 J\) in this integral at cost \(O(h^3)\). For the separation we use \(z_1\). The derivative of the pairing of the two components equals twice this quadratic integrand, exactly for \(d_1J\), and up to \(K(d_1\ee^{\lambda t})^3\) for \(z_1\) by \eqref{eq:diffJ}. The initial pairing is zero. By \eqref{eq:reflect} and \eqref{eq:twosizes}, the corrected excess difference is therefore
+\begin{equation}\label{eq:firstcost}
+ \frac{h^2}{2}\ip{R'_r}{R'_y}
+ +\frac{d_1^2}{2}\left(\ip{R'_r}{S'_y}+\ip{S'_r}{R'_y}\right)
+ +o(d_1^2),
+\end{equation}
+with \(R'=R\) in the join and \(R'=R_{D_1}\) in the separation. In particular the \(h^2\) term must cancel at its actual coefficient.
+
+For the join, keep the right input from \(s\) onwards. The discarded past of the right profile has \(\cL_a\)-cost
+\(\tfrac12 h^2\ip{R_r}{R_y}+o(d_1^2)\).
+Indeed one integrates the pairing derivative as above, with cubic error of integral \(O(h^3)\) and terminal vector \(hR+o(k_1)\). The new initial state of the right piece differs from its reference by \(k_1S'_y+o_H(k_1)\). By \eqref{eq:change} the contribution at that boundary is \(-d_1^2\ip{R_r}{S'_y}+o(d_1^2)\), with quadratic error \(O(k_1^2)\) by \eqref{eq:propagate}. Combining with \eqref{eq:firstcost}, the change from the two full profiles is
+\begin{equation}\label{eq:refcost}
+                   \tfrac12 d_1^2\om(S',R)+o(d_1^2).
+\end{equation}
+
+For the separation take the full entry as the first independent path. On the following piece prescribe the past input
+\[
+                  u_a+h\ee^{\lambda(t-s)}B^*R'_r,\qquad t\le s,
+                       \qquad R'=R_{D_1}.
+\]
+The bounded state differs from \(a+h\ee^{\lambda(t-s)}R'_y\) by \(O(h^2)\) in the three norms used above. This follows again from the quadratic residual. Hence this past costs \(\tfrac12 h^2\ip{R'_r}{R'_y}+o(d_1^2)\) in \(\cL_a\). From \(s\) onward keep the original input up to any later modifications. By \eqref{eq:twosizes} the mismatch at \(s\) relative to the original state is \(-k_1 S'_y+o_H(k_1)\), so the boundary change is now \(+d_1^2\ip{R_r}{S'_y}+o(d_1^2)\). Subtracting \eqref{eq:firstcost} gives the negative of \eqref{eq:refcost} for the change from the actual solution to the separated pieces.
+
+Later modifications of the input do not affect the state at \(s\). In both comparisons the additional error propagated after this cut is \(O(k_1)=o(d_1)\) in the two \(H\)-based norms, and \(o(1)\) in sup norm. Thus, with \(h_*\) as in Section~\ref{sec:interaction} or zero if there is no later cut, the extra quadratic and later boundary errors are \(o(d_1^2+h_*^2)\) by Cauchy--Schwarz. The same is true of the integrated cubic remainders. The telescoping bounds in Section~\ref{sec:interaction} now prove \eqref{eq:upper} and \eqref{eq:lower} in full. Joining only the first two profiles when there is a crossing gives \(\om(S',R)\ge0\). The nonvanishing hypothesis and \eqref{eq:sym}, or Lemma~\ref{lem:reflection} at a constant start, give strict positivity. This completes the proof of Proposition~\ref{prop:join}.

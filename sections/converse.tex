@@ -1,0 +1,87 @@
+\section{A converse for exact optimizers on bounded initial balls}\label{sec:converse}
+
+We prove Theorem~\ref{th:uniform} and determine which of its tests characterize quadratic dissipation towards the steady set. The qualitative comparison uses complete calibrated trajectories. For the frequency test we will need an additional uniqueness statement for the linearized equations even when the quadratic form has no strict gap.
+
+\subsection{Excluding transit between different steady optima}
+
+Uniform interior convergence of the state distance to \(S_y\) on every bounded \(L^\infty\)-ball is equivalent to \(\K\subset S_y\), by Theorem~\ref{th:interior} and compactness. This implies \(\rho=m\) by Theorem~\ref{th:value}. All wells are then critical by constant periods, and \(\A=S_y\) since \(\A\subset\K\). If there were a tight transition between two different wells, approximately minimizing segments from the first to the second would have defect tending to zero. They cross a fixed positive distance from the finite set by continuity. The states at such cuts are precompact in \(H\) by \eqref{eq:local} and the fixed start. Any limit belongs to \(\K\) by \eqref{eq:lsc} and \eqref{eq:K}, a contradiction.
+
+Conversely, under tests (i) and (ii) the witnesses in \eqref{eq:K} must be the same well. Closing through \(v\) after a steady wait gives \(v\in\A\), so \(\K=S_y\). The complete paths there are constant. Theorem~\ref{th:interior} gives uniform interior convergence of the triples in sup norm. For sufficiently small disjoint tubes there is a common \(L\) on the initial ball such that \([L,T-L]\) lies in one tube for each optimizer with \(T>2L\). If test (iii) holds, Lemma~\ref{lem:tube} gives \eqref{eq:one} by absorbing the two fixed strips and short horizons into the constant.
+
+\subsection{Uniqueness on the half-line at a nonnegative quadratic form}
+
+For this argument use the ordinary adjoint deviation \(q\). We allow a time-dependent multiplier, since the same lemma will apply to an approach to a steady optimum.
+
+\begin{lemma}\label{lem:halfline}
+Let \(A=-\Delta+q_0\) with \(0\le q_0\in L^\infty(\Omega)\) and zero Dirichlet boundary condition. Let \(M(t)\) be a uniformly bounded measurable family of self-adjoint operators on \(H\) for \(t\in\R\). Put \(X_V(t)=\int_{-\infty}^t\ee^{-(t-s)A}BV(s)\,\de s\) and assume
+\begin{equation}\label{eq:nonneg}
+ \cQ(V)=\int_\R(\norm V^2+\ip{M(t)X_V}{X_V})\,\de t
+             \ge0\qquad \big(V\in L^2(\R;U)\big).
+\end{equation}
+Two bounded \(H\times H\) solutions on \([0,\infty)\) of
+\begin{equation}\label{eq:linear}
+ w'=-Aw+Bv,\qquad -q'+Aq=M(t)w,\qquad v=-B^*q
+\end{equation}
+with the same initial state coincide.
+\end{lemma}
+
+\begin{proof}
+Subtract the two solutions, so \(w(0)=0\). Take \(\chi=1\) up to time \(L\), zero after \(2L\), smooth with \(|\chi'|\le K/L\), \(L\ge1\). Set \(V_L=\chi v\) on the half-line and zero before. On positive times \(X_{V_L}=\chi w+\eta\) where
+\[
+ \eta'+A\eta=-\chi'w,\qquad \eta(0)=0,\qquad
+                   \norm\eta_{L^2_tH}\le K L^{-1/2}.
+\]
+The last estimate follows by stable convolution. We have
+\begin{align*}
+ (\ip wq)'&=-\norm v^2-\ip{M(t)w}w,\\
+ \int_0^\infty\chi\ip{M(t)w}\eta\,\de t
+     &=\int_0^\infty\big(\chi'\ip q\eta-\chi\chi'\ip qw\big)\,\de t .
+\end{align*}
+In \(\cQ(V_L)\) the contributions with \(\chi\chi'\ip qw\) therefore cancel, and the remaining terms are \(O(1/L)\) by Cauchy--Schwarz. The identities hold by parabolic energy testing, taking limits from positive times at the initial endpoint.
+
+The bilinear form associated with \(\cQ\) satisfies Cauchy--Schwarz even if it has a kernel. Pair \(V_L\) with a fixed \(V\) supported in \([-1,0]\). The pairing tends to zero. Since \(X_V(t)=\ee^{-tA}X_V(0)\) for \(t\ge0\), it also tends to
+\[
+ \int_0^\infty\ip{M(t)w(t)}{\ee^{-tA}X_V(0)}\,\de t
+                 =\ip{q(0)}{X_V(0)}.
+\]
+The equality follows by the backward formula and boundedness of \(q\). Varying \(V\) gives \(B^*\ee^{-sA}q(0)=0\) for \(0<s<1\). Lemma~\ref{lem:unique} gives \(q(0)=0\) and then uniqueness for the pair.
+\end{proof}
+
+At a well with \(\rho=m\), \eqref{eq:nonneg} follows from Lemma~\ref{lem:harmonic} by Plancherel. The absence of a uniform lower bound on \(\cQ\) causes no difficulty in Lemma~\ref{lem:halfline}.
+
+\subsection{Passing a uniform estimate to the linear problem}
+
+Assume now only the bound in Theorem~\ref{th:uniform} for \(\dist_H(y(t),S_y)\). We already have tests (i) and (ii). Fix \(a\in S_y\) and \(h\in L^\infty(\Omega)\). Starting at \(a+\eta h\), \(\eta>0\) small, take an initial-window limit of exact optimizers on diverging horizons. The resulting ray satisfies
+\(\dist_H(y_\eta(t),S_y)\le K\ee^{-\mu t}\).
+Every such choice converges to the constant triple at \(a\) on fixed windows as \(\eta\downarrow0\). Indeed compactness, calibration and uniqueness from a steady past identify all limits, using \eqref{eq:comparison} also at time zero. Thus the well is \(a\) for all sufficiently late times with a common starting time, since the disjoint small tubes cannot be exchanged. Enlarging \(K\) on the fixed initial window gives
+\(\norm{y_\eta(t)-a}\le K\ee^{-\mu t}\) for every \(t\ge0\).
+
+Put \(Z_\eta=(y_\eta-a,p_a-p_\eta)\). The backward equation with operator \(A_a\) has a source bounded in \(H\) by \(K\norm{y_\eta-a}\), using boundedness of the full adjoint. The same exponential bound follows for the adjoint. Unit-window smoothing by \eqref{eq:smooth}, together with convergence on fixed windows, gives
+\begin{equation}\label{eq:linearize}
+ \norm{Z_\eta(t)}\le K\ee^{-\mu t},\qquad
+ Z_\eta'=\Hy_a Z_\eta+F_\eta,\qquad
+ \norm{F_\eta(t)}\le o(1)\norm{Z_\eta(t)}
+\end{equation}
+uniformly in \(t\), by \eqref{eq:dev}. To linearize the exponential bound we must recover a factor \(\eta\), absent from the hypothesis.
+
+The complexification of \(\Hy_a\) is a self-adjoint diagonal operator with compact resolvent plus a bounded perturbation. For large \(|\Ima s|\) the resolvent \((s-\Hy_a)^{-1}\) exists and is \(O(1/|\Ima s|)\) by the Neumann series about the diagonal. It is compact, so the spectrum consists of isolated eigenvalues of finite algebraic multiplicity, finitely many in each vertical strip of finite width. On any vertical line \(\Rea s=\sigma\) disjoint from the spectrum the resolvent is uniformly bounded. In particular
+\begin{equation}\label{eq:line}
+ Z'=\Hy_a Z\ \text{on }\R,\quad
+ \sup_{t\in\R}\ee^{-\sigma t}\norm{Z(t)}<\infty
+                           \quad\Longrightarrow\quad Z=0 .
+\end{equation}
+Indeed cut off \(\ee^{-\sigma t}Z\) smoothly on \([-2L,2L]\), keeping it unchanged on \([-L,L]\), with derivative of the cutoff bounded by \(K/L\). Plancherel for \(\partial_t-\Hy_a+\sigma I\) bounds the \(L^2\) norm by \(K L^{-1/2}\) from the cutoff derivative. The two heat equations give the required local strong regularity. Send \(L\) to infinity.
+Choose \(0<\alpha<\mu\) with \(\sigma=-\alpha\) as in \eqref{eq:line}. We claim
+\begin{equation}\label{eq:scaling}
+             D_\eta=\max_{t\ge0}\ee^{\alpha t}\norm{Z_\eta(t)}=O_h(\eta).
+\end{equation}
+If \(D_\eta/\eta\to\infty\) along a sequence, take maximizing times \(s_\eta\). For bounded times, divide by \(D_\eta\) and extract on fixed windows. A limit has zero initial state, norm one in the weighted norm at a limiting maximum, and solves the homogeneous linearized system. This contradicts Lemma~\ref{lem:halfline} with the second component negated. For \(s_\eta\to\infty\) translate by \(s_\eta\) and divide by \(\norm{Z_\eta(s_\eta)}\). The limit is entire, has norm one at zero and is bounded by \(\ee^{-\alpha t}\), contrary to \eqref{eq:line}.
+
+For both extractions the normalized sources in the two heat equations with the diagonal terms on the left are locally bounded in \(H\) by \eqref{eq:linearize}. The heat formulas on slightly smaller windows give compactness in \(C(H)\), by splitting at small positive lags as in Section~\ref{sec:profiles}. In the first case use convergence of the normalized initial states at the initial endpoint. The relative remainder in \eqref{eq:linearize} tends to zero locally after normalization. This proves \eqref{eq:scaling}. Dividing now by \(\eta\) and extracting gives an exponentially decaying linearized solution with initial state \(h\), for every bounded \(h\).
+
+If the strict frequency test failed, compactness and the high-frequency bound in Section~\ref{sec:frequency} would give a real \(\nu\) and \(v_0\ne0\) with \(Q_a(\nu)v_0=0\). Then
+\[
+ w_0=(A_a+\ii\nu)^{-1}Bv_0,\qquad
+ q_0=(A_a-\ii\nu)^{-1}M_a w_0,\qquad v_0=-B^*q_0 .
+\]
+The real part of \(\ee^{\ii\nu t}(w_0,q_0)\) solves \eqref{eq:linear}. Choose the phase to make its initial state nonzero, possible by injectivity of \(B\). The state is bounded in space by elliptic regularity. This nondecaying bounded solution and the decaying solution with the same initial state contradict Lemma~\ref{lem:halfline}, also for \(\nu=0\). This completes the proof of Theorem~\ref{th:uniform}.

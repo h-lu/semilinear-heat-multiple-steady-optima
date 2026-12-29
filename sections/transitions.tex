@@ -1,0 +1,124 @@
+\section{Returns and the cost of a visit}\label{sec:transitions}
+
+The free end fixes the additive constant of \(W\). We now express this function in terms of \eqref{eq:costs} and identify the states at which an unbounded amount of time can be spent. Define on any admissible segment
+\begin{equation}\label{eq:defect}
+ L_{s,t}=\int_s^t(\ell(y,u)-\rho)\,\de v,\qquad
+ \mathcal R_{s,t}=L_{s,t}+W(y(t))-W(y(s)).
+\end{equation}
+We refer to elements of \(\A\) as critical states. A sequence of critical loops at \(a\in\A\) means periodic pairs with periods at least one, starting states converging to \(a\) and total excesses converging to zero. The defect \(\mathcal R\) is additive and nonnegative by \eqref{eq:dpp}. For bounded initial norm and bounded total error \(\Delta_T\), all defects are bounded, by \eqref{eq:local} and Lemma~\ref{lem:time}. In addition,
+\begin{equation}\label{eq:prefix}
+ \mathcal R_{0,t}\le \Delta_T+g_T(x)-W(x)+W(y(t))-g_{T-t}(y(t))
+                  \le \Delta_T+o(1)\quad\text{as }T-t\to\infty .
+\end{equation}
+The first inequality uses the minimum possible suffix cost. The second is uniform by Proposition~\ref{prop:value}. With \(T-t\) bounded the last error in \eqref{eq:prefix} need not be small.
+
+\subsection{Joining and closing}
+
+The costs \(d\) in \eqref{eq:costs} may be negative. It will also be useful to work with the nonnegative quantity
+\[
+                         D_W(v,w)=d(v,w)+W(w)-W(v).
+\]
+Nonnegativity follows from \eqref{eq:defect} by taking the limit in the endpoint.
+
+\begin{lemma}\label{lem:close}
+The function \(d\) is jointly lower semicontinuous, satisfies the triangle inequality and has \(d(v,v)=0\). For segments of arbitrary duration from \(v_j\to v\) to \(w_j\to w\),
+\begin{equation}\label{eq:lsc}
+                         \liminf_j L_{0,t_j}\ge d(v,w).
+\end{equation}
+If \(t_j\ge1\), \(w=v\) and \(L_{0,t_j}\to0\), then \(v\in\A\). The set \(\A\) is compact. For \(a\in\A\), \(d(x,a)<\infty\) at every \(x\in H\), and \(e(a)=W(a)\).
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:lsc} it suffices to consider bounded-above excess along a subsequence. By Lemma~\ref{lem:time} the errors are bounded and \eqref{eq:local} applies. Replaying from \(v\) costs \(o(1)\) in total by \eqref{eq:replay}, and the endpoint still tends to \(w\). Approximate hits and a diagonal choice give lower semicontinuity. The same argument allows us to join a fixed number of bounded-excess segments with bounded initial norms and successive mismatches \(o(1)\). All state and cost errors are \(o(1)\), independently of their lengths. This proves the triangle inequality. Time zero and nonnegativity of \(D_W\) give \(d(v,v)=0\).
+
+For a return, repeat the input. The periodic starting point differs from \(v_j\) by at most \(\norm{w_j-v_j}/(1-\ee^{-\lambda_D t_j})\), so its excess tends to zero by \eqref{eq:replay}. The whole repeated segment is shadowed with a uniform \(o(1)\) error in state. Thus limits at any other phases of these segments are critical as well.
+
+For periodic pairs with period at least one and excess at most one, the mean control energy is bounded. By \eqref{eq:en1} some phase has bounded norm. Starting there and using \eqref{eq:local} bounds all phases and local input energies. Applying positive-time compactness on two copies gives a common compact range after closure and a common time modulus. This proves compactness of \(\A\) by a diagonal choice. Any sequence defining \(a\) can be taken with periods tending to infinity by repeating sufficiently slowly that the repeated total excess still tends to zero. Replaying those loops from \(x\) gives bounded excess and endpoints tending to \(a\). Starting at \(a\) itself costs \(o(1)\) above \(\rho\) times the duration. Append an optimal suffix of any fixed length \(s\). Continuity of \(V_s\) and Proposition~\ref{prop:value} give \(W(a)\le g_s(a)\), while \(\inf_s g_s(a)\le W(a)\).
+\end{proof}
+
+\subsection{Time in a neighborhood and time in transit}
+
+Fix \(x\in H\) and let \(T_j\to\infty\) with \(\limsup_j\Delta_{T_j}\le\delta<\infty\). We first prove that for every open neighborhood \(O\) of \(I_\delta(x)\),
+\begin{equation}\label{eq:badtime}
+             |\{t\in[0,T_j]:y_j(t)\notin O\}|=O(1).
+\end{equation}
+If these measures diverge on a subsequence, discard end strips of slowly diverging length. A maximal family of one-separated times in the remaining bad set covers it by intervals of length two, so the number of times tends to infinity. The vectors
+\((y_j(t),\mathcal R_{0,t})\) at these times lie in a common compact set. Two of them, at \(p_j<q_j\), must be at distance tending to zero by finite covering. Extract a common limit \(a\notin O\) of their states. Additivity gives \(\mathcal R_{p_j,q_j}\to0\), hence \(L_{p_j,q_j}\to0\). By Lemma~\ref{lem:close}, \(a\in\A\), and \eqref{eq:lsc} and \eqref{eq:prefix} give \(D_W(x,a)\le\delta\), a contradiction.
+
+Taking exact minimizers with \(\delta=0\) rules out \(I(x)=\varnothing\) by using the empty open set. The representation in \eqref{eq:expansion} follows from \(e=W\) on \(\A\) and \(D_W\ge0\). The sets \(I_\delta(x)\) are compact by lower semicontinuity. To see necessity of the inclusion in Theorem~\ref{th:value}, take \(a\in I_\delta(x)\setminus K\). Follow a segment approaching \(a\) at excess \(d(x,a)+o(1)\). Then repeat \(j\) times a period starting within \(1/j\) of \(a\), with period at least one and total excess at most \(j^{-2}\). Use one continuous replay for all repetitions. Its mismatch costs \(o(1)\) by \eqref{eq:replay}, and a positive amount of time in every copy stays away from \(K\) by the common modulus. Append an exit approaching \(e(a)\) in excess. The exit can have bounded error by Lemma~\ref{lem:time}. Lemma~\ref{lem:close} and \eqref{eq:expansion} give \(\limsup\Delta_{T_j}\le\delta\) for the joined paths.
+
+The test for a single interior visit retains two more transitions. Define
+\begin{equation}\label{eq:Zset}
+ \begin{split}
+ \mathcal Z_\delta(x)=\{v\in H:\ &\exists a,b\in\A,\quad
+       D_W(x,a)+D_W(a,v)+D_W(v,b)\le\delta\}.
+ \end{split}
+\end{equation}
+
+\begin{prop}\label{prop:Z}
+The set \(\mathcal Z_\delta(x)\) consists exactly of the limits of interior states on sequences from \(x\) with \(\limsup\Delta_{T_j}\le\delta\).
+\end{prop}
+
+\begin{proof}
+Given an interior visit converging to \(v\), choose cuts before and after it with both cut states at distance tending to zero from \(I_\delta(x)\), using \eqref{eq:badtime} for slowly shrinking tubes. The cuts can be interior. Extract limits \(a,b\) and apply \eqref{eq:lsc} to the three segments up to \(b\), using \eqref{eq:prefix}. Conversely approximate each of the three transitions in \eqref{eq:Zset}, insert diverging critical loops at \(a,b\), and append a free exit at \(b\). Lemma~\ref{lem:close} gives the required cost and visit. In particular the construction only needs a fixed number of junctions.
+\end{proof}
+\subsection{When time dependence improves the mean}
+
+We finish Theorem~\ref{th:value} by considering a possible continuum of steady optima. In this case it would be insufficient to exclude staying near any one of them.
+
+The map \(a\mapsto u_a\) on \(S_y\) is continuous in the indicated \(L^2\) spaces. Indeed the static compactness argument identifies any weak limit of the inputs along converging states, and equality of the steady costs gives convergence of norms. The states are then continuous in \(H^2\) by the elliptic equation and their uniform \(L^\infty\) bound. In particular \(\E\) is bounded on \(S_y\).
+
+On any arc lying entirely in \(S_y\), \(\dot y=B(u-u_y)\), where \(u_y\) denotes the steady input at the current state. Since \(B\) is an isometry, expansion of the input square yields
+\begin{equation}\label{eq:staticarc}
+ L_{s,t}=(m-\rho)(t-s)+\E(y(t))-\E(y(s))+
+                              \tfrac12\int_s^t\norm{\dot y}^2\,\de v .
+\end{equation}
+The cross term is \(\ip{-\Delta y+f(y)}{\dot y}\). The chain rule follows by spectral approximation for the gradient energy and boundedness of the states for the potential.
+
+For bounded initial norm and bounded error, \(|L_{s,t}|\le M\) on every subinterval by \eqref{eq:defect} and \eqref{eq:local}. If \(\rho<m\), take a fixed length \(l\) with \((m-\rho)l>M+\osc_{S_y}\E\). Every length-\(l\) window after time one must spend at least a fixed positive time outside some fixed tube of \(S_y\). Otherwise there would be windows with time outside the \(1/j\)-tube less than \(1/j\). Extract a uniformly convergent state sequence and a weak input limit on that window. The limiting arc lies entirely in \(S_y\), with excess at most \(M\) by lower semicontinuity, contradicting \eqref{eq:staticarc}. Packing disjoint windows proves the last assertion of Theorem~\ref{th:value}.
+
+\subsection{The order for a finite active set}
+
+A transition with \(D_W(a,b)=0\) will be called tight. On \(\A\) this is equality in \eqref{eq:arrow}. We write \(a\prec b\) for a tight transition between distinct members of \(I(x)\).
+
+\begin{prop}\label{prop:order}
+If \(I(x)\) is finite, then \(\rho=m\), \(I(x)\subset S_y\), and \(\prec\) is a strict partial order. A list of distinct members of \(I(x)\) can be visited in that order, with errors in state tending to zero and visit times receding from one another and both ends on paths with \(\Delta_T\to0\), if and only if it is a chain in increasing order. More precisely, fix a nonempty increasing chain \(a_1,\ldots,a_k\) and numbers \(\theta_j\ge0\) with \(\sum_j\theta_j=1\). For every sufficiently large real \(T\) one can choose a path from \(x\) with \(\Delta_T\to0\) and successive intervals \(I_{j,T}\subset[0,T]\) with disjoint interiors such that
+\[
+ \begin{gathered}
+ |I_{j,T}|\to\infty,\qquad |I_{j,T}|/T\to\theta_j,\qquad
+ u=u_{a_j}\quad\text{a.e.\ on }I_{j,T},\\
+ \max_{1\le j\le k}\ \sup_{t\in I_{j,T}}\norm{y(t)-a_j}\to0 .
+ \end{gathered}
+\]
+\end{prop}
+
+\begin{proof}
+For \(a\in I(x)\) take critical loops based near \(a\). Every limit of any choice of phases belongs to \(\A\) by rotation and is active by \eqref{eq:lsc}, since each partial defect is at most the whole excess. By compactness all phases approach the finite set \(I(x)\), hence by connectedness they approach \(a\) uniformly. On the first unit of time the excess tends to zero by \eqref{eq:defect}. The limit state is constant and a weak input limit gives a steady cost at most \(\rho\). Thus \(a\in S_y\) and \(\rho=m\).
+
+Transitivity for different endpoints follows from the triangle inequality. A directed cycle could be approximated by a fixed number of transitions, with a unit steady wait at the start. Their excess sums to \(o(1)\) and the endpoint mismatch tends to zero. Closing by Lemma~\ref{lem:close} would produce critical loops visiting two distinct members, contrary to the connectedness argument.
+
+Necessity of the chain follows by cutting at the visits and using \eqref{eq:prefix} and \eqref{eq:lsc}. Conversely, for each integer \(q\ge1\) choose nominal segments approximating \(d(x,a_1)\), each \(d(a_j,a_{j+1})\) and \(e(a_k)\), with excesses within \(1/q\) of these numbers. For each arrival cost in \eqref{eq:costs}, take a tolerance below \(1/q\) for which the infimum is within \(1/(2q)\) of its limit, then approximate that infimum within \(1/(2q)\). The exit has a free endpoint. The sum of the limiting excesses is
+\[
+ d(x,a_1)+\sum_{j<k}d(a_j,a_{j+1})+e(a_k)
+          =d(x,a_1)+e(a_1)=W(x)
+\]
+by tightness and activity. Let \(b_q\) be the sum of the segment durations. Choose strictly increasing thresholds \(T_q\ge q(1+b_q)\). For \(T_q\le T<T_{q+1}\) we have \(b_q/T\le1/q\). After each approximate arrival use \(u_{a_j}\) on an interval \(I_{j,T}\) of length
+\[
+              \sqrt T+\theta_j(T-b_q-k\sqrt T).
+\]
+For large \(T\) these lengths are at least \(\sqrt T\) and sum to \(T-b_q\). Even a zero limiting fraction gives a diverging sublinear interval.
+
+We replay all inputs from the actual successive states. If such an interval starts at time \(s\) with \(y(s)=a_j+h\), then \eqref{eq:comparison} gives
+\[
+ \norm{y(s+t)-a_j}\le\ee^{-\lambda_D t}\norm h,\qquad 0\le t\le |I_{j,T}|.
+\]
+The input cost agrees with the steady one. Since \(m=\rho\), expansion of the observation square and integration give
+\[
+ \left|\int_{I_{j,T}}(\ell(y,u)-\rho)\,\de t\right|
+ \le \frac{\beta}{\lambda_D}\norm{Ca_j-z}\norm h
+           +\frac{\beta}{4\lambda_D}\norm h^2 .
+\]
+The nominal segments have bounded initial norms and bounded excess. By Lemma~\ref{lem:close} and \eqref{eq:replay}, each replay from a mismatch \(o(1)\) changes its cost and terminal state by \(o(1)\), uniformly in its duration. Induction over the fixed number of segments thus gives \(h=o(1)\) at each arrival and total excess \(W(x)+o(1)\). By \eqref{eq:expansion}, \(\Delta_T\to0\). The midpoints of the intervals give the required visits.
+\end{proof}
+
+One useful consequence is that if \(I(x)\) is finite and has no tight transition between distinct members, then \(\mathcal Z_0(x)=I(x)\). Indeed both witnesses in \eqref{eq:Zset} are active and must agree. Closing the tight round trip through \(v\) after a unit steady wait then gives \(v\in\A\), hence \(v\in I(x)\). This argument also applies when \(I(x)\) is a singleton.

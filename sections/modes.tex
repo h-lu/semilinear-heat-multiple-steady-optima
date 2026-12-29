@@ -1,0 +1,119 @@
+\section{Slow modes and entire trajectories in the two-well problem}\label{sec:modes}
+
+For the rest of the construction we use the tuning in Proposition~\ref{prop:periods}. To compare the two time scales while the wells coalesce, we remove the large common part of the adjoints. Write \(Y=y\), \(R=p^0-p\), using \(R\) for the shifted variable in these sections. The equations for \(Z=(Y,R)\) are
+\begin{equation}\label{eq:shifted}
+ \begin{aligned}
+  Y'+L_0Y+\eps h(Y)&=BB^*R,\\
+  -R'+(L_0+\eps h'(Y))R&=\Lambda N h'(Y)-\beta C^*CY,\qquad u=B^*R .
+ \end{aligned}
+\end{equation}
+The free terminal condition is \(R(T)=p^0\). Differences from a steady triple still have precisely the sign convention of \eqref{eq:sym}. The auxiliary running cost, including at \(\beta=0\), is
+\begin{equation}\label{eq:jaux}
+             j_\beta(y,u)=\tfrac12\norm u^2+\tfrac\beta2\norm{Cy}^2
+                                   +\ip{L_0p^0}y .
+\end{equation}
+For \(\beta>0\) this equals \(\ell-m\). In shifted coordinates \eqref{eq:energy} reads
+\begin{equation}\label{eq:shenergy}
+ \mathsf E(Y,R)=\tfrac12\norm{B^*R}^2-\tfrac\beta2\norm{CY}^2
+                 +\Lambda\int N h(Y)-\ip R{L_0Y+\eps h(Y)} .
+\end{equation}
+Both \eqref{eq:shifted} and \eqref{eq:shenergy} without the terminal condition extend smoothly to \(\eps=\beta=0\), with \(\Lambda=\Lambda_c(0)\). We will first distinguish the slow linear modes and then show that nonconstant entire connections must use them.
+
+\subsection{The pair of small real eigenvalues}
+
+For either well \(e\) write \(A=A_e,\ M=M_e\), using the adjoints after \eqref{eq:tune}. At \(\eps=0\) take \(A=L_0,\ M=M_*\) at the corresponding \(\beta\). Near \(s=0\) put
+\[
+        Q(s)=I+B^*(A-s)^{-1}M(A+s)^{-1}B.
+\]
+At \(\eps=0\) this agrees with \(Q_*(\nu)\) on \(s=\ii\nu\). By the transverse gap solve uniquely for \(v_s\in U_*+U_*^\perp\) such that \(Q(s)v_s=q(s)U_*\), with complex linear extension. This solution is analytic in \(s\). Since \(Q(s)^\top=Q(-s)\), the bilinear identity \(q(s)=\ip{v_{-s}}{Q(s)v_s}\) gives evenness. At the reference \(\eps=0\) we have
+\begin{equation}\label{eq:double}
+                     q(s)=-\kappa_*s^2+O(s^4),\qquad \kappa_*>0
+\end{equation}
+by \eqref{eq:loss} on the imaginary axis, since \(v_{-\ii\nu}=\overline{v_{\ii\nu}}\). The constants are uniform for small \(\beta\).
+
+At either actual well \(A,M\) differ from these reference operators by \(O(\eps)\) in bounded perturbation norm. The strict test gives \(q(0)>0\). The implicit function theorem in \(s^2\) gives exactly two simple real roots \(\pm\lambda_e\) near zero. Elimination of the diagonal blocks of \(s-\Hy_e\) gives \(Q(s)\) on the input, with eigenvectors at these roots
+\begin{equation}\label{eq:ev}
+   E_s=(Y_s,R_s),\quad Y_s=(A+s)^{-1}Bv_s,\quad
+    R_s=-(A-s)^{-1}M Y_s,\qquad B^*R_s=v_s .
+\end{equation}
+Inverting on the complement and then in the scalar component gives a resolvent pole of order one and rank-one residue at each root. No other roots or spectral points occur in a strip \(|\Rea s|\le2b\) for some fixed \(b>0\). Indeed \eqref{eq:loss} gives invertibility on compact parts of the imaginary axis away from zero at the reference. Use continuity there, with the uniform large-imaginary-part bound of \eqref{eq:line}. We may require \(\lambda_e<b/12\). The resolvent on \(\Rea s=\pm b,\pm b/2\) is uniformly bounded by \(K/(1+|\Ima s|)\). At fixed positive \(\eps\), the two projections and rates are continuous up to \(\beta=0\).
+
+For clarity, the normalization of \(q\) gives
+\begin{equation}\label{eq:rates}
+       \lambda_e=\frac{c_3}{\sqrt{2c_4\kappa_*}}\eps+O(\eps^2),
+                                                  \qquad e=a,0 .
+\end{equation}
+Indeed at \(\xi=0,\xi_\eps\), Taylor expansion about the double root of \(F\) in \eqref{eq:tune} gives \(\Phi''(\xi)=2c_4\xi_\eps^2+O(\eps^3)\). Put \(v=\partial_\xi U(\xi)\), \(b_e(k)=\ip\chi{A^{-1}Bk}\). Then \(b_e(v)=1\) and \(Q(0)v=\Phi''(\xi)b_e^*\) by differentiating the constrained stationarity at zero multiplier. The restriction to \(\ker b_e\) has a common gap by continuity. In the decomposition \(k=b_e(k)v+k_0\), \(k_0\in\ker b_e\), the quadratic form has no cross term. Applying the inverse form to \(U_*\) yields
+\[
+       1/q(0)=\ip{U_*}{Q(0)^{-1}U_*}
+               =\frac{\ip{U_*}v^2}{\Phi''(\xi)}+O(1) .
+\]
+Since \(v=U_*+O(\eps)\), the expansion in \(s^2\) from \eqref{eq:double} with quadratic coefficient \(-\kappa_*+O(\eps)\) proves \eqref{eq:rates}.
+
+Below \(\chi_*,Y_*,p_*,U_*,\kappa_*\) denote the reference quantities at \(\beta=0\), and \(\Lambda_*=\Lambda_c(0)\). The two vectors \(E_\pm=E_{\pm\lambda_e}\) converge in \(H^2\) to \(E_0=(Y_*,-p_*)\) as both parameters vanish. In particular \(\ip{\chi_*}{Y_{\pm\lambda_e}}>0\). The sign of the pairing is
+\begin{equation}\label{eq:sig}
+                         \om(E_-,E_+)<0 .
+\end{equation}
+To check it, extend the first two formulas in \eqref{eq:ev} off the roots. Then
+\((\Hy_e-s)E_s=(-q(s)B U_*,0)\) with the reference vector at the corresponding \(\beta\). At the double limit write \(\Hy_*\) for the limiting operator. Differentiating at \(s=0\) gives \(\Hy_*E'_0=E_0\). Pairing the second derivative identity with \(E_0\) by \eqref{eq:sym} gives \(\om(E_0,E'_0)=-\kappa_*\), since \(B^*(-p_*)=U_*\). Thus \(\om(E_-,E_+)/(2\lambda_e)\to-\kappa_*\), proving \eqref{eq:sig}.
+\subsection{Smallness of the shifted pair and a bound on fast tails}
+
+Fix an initial sup bound \(K_1\). In this construction a solution bounded in \(\Hi\) on the whole line is also bounded in spatial sup norm, by the heat formulas on adjacent units and \eqref{eq:smooth}. Here \(|h(Y)|\le |Y|\) and \(|h'|\le1\). For rays with this initial bound, \eqref{eq:shifted} gives, by the two heat formulas and \(|h'|\le1\),
+\[
+       \snorm R\le K(1+\beta\snorm Y),\qquad
+       \snorm Y\le K(K_1+\snorm R).
+\]
+These are space-time norms. The same estimates hold for bounded entire solutions, without the initial term. Absorbing for small \(\beta\) gives bounds independent of both parameters. On a finite optimum add \(K/\eps\) to the first bound, from the terminal condition. This gives a common bound at fixed \(\eps>0\), including on exits by starting arbitrarily far in their past.
+
+For smoothing use the Hilbert space
+\[
+ X=\Dom(L_0^\gamma)\times\Dom(L_0^\gamma),\qquad
+                    \max\{1/2,n/4\}<\gamma<1 .
+\]
+It embeds compactly into the product of \(C_0(\overline\Omega)\) spaces and into the product of \(\V\) spaces. For the sup bound integrate the heat estimate \eqref{eq:smooth} against \(t^{\gamma-1}/\Gamma(\gamma)\) for the inverse power. Compactness follows by factoring through a slightly smaller power. On smaller windows, pointwise bounds on the pair and sources in \(\Hi\) give compactness in \(C(X)\) by the heat formula with \(K t^{-\gamma}\) smoothing on unit intervals, first using a slightly larger power and then the time modulus. With a fixed smooth datum of the appropriate component this works up to an endpoint for that component.
+
+At the double limit the only bounded entire solution of \eqref{eq:shifted} is zero. Let \(Y_m=\sup_t|Y(t,\cdot)|\), \(u_m=\sup_t|B^*R(t,\cdot)|\). By positivity and monotonicity of the odd function \(h'\),
+\[
+     Y_m\le L_0^{-1}Bu_m,\qquad
+     u_m\le B^* L_0^{-1}\Lambda_*N h'(Y_m)
+                 \le B^* L_0^{-1}\Lambda_*N L_0^{-1}Bu_m .
+\]
+For \(u_m\ne0\) the last inequality is strict throughout the actuator because \(L_0^{-1}Bu_m>0\) inside and \(h'(s)<s\) for \(s>0\). Pairing with \(U_*>0\) contradicts its eigenvalue one. Thus \(u_m=0\) and both equations give zero. By translation and compactness, for every small radius all bounded entire solutions are within that radius of zero in \(X\) when the parameters are sufficiently small. Every ray under consideration also lies there after some common time \(S_0\ge2\). Otherwise take parameters tending to zero and violating times tending to infinity on rays, or translate a violating entire solution. Both give a nonzero bounded entire limit.
+
+These bounds allow us to exclude missing slow modes on whole connections and to control fast entries uniformly. In deviations \(Z_e\) from either shifted steady pair we have
+\[
+      Z_e'=\Hy_e Z_e+\cF_e(Z_e),\qquad
+         \norm{\cF_e(Z_e)}\le K\snorm{Z_e}\norm{Z_e}
+\]
+with uniform constant on bounded ranges by \eqref{eq:shifted}. On a tail tending exponentially to a well with zero slow coefficient, \eqref{eq:rapid} and its proof apply up to exponent \(3b/2\) for each instance, since the wider strip is free of further spectrum. For a nonconstant bounded entire solution converging exponentially at \(+\infty\) this is impossible. Indeed \(\ee^{bt}Z_e\in L^2(\R;\Hi)\) in that case. Plancherel on \(\Rea s=-b\) gives
+\[
+      \norm{\ee^{bt}Z_e}_{L^2}\le K\snorm{Z_e}\norm{\ee^{bt}Z_e}_{L^2}
+\]
+with uniformly small \(\snorm{Z_e}\), since the wells also coalesce at zero in the shifted coordinates. Thus \(Z_e=0\). At \(-\infty\) use \(\Rea s=b\). In particular all tails of nonconstant connections between the wells have nonzero slow coefficients. Convergence to a well for a bounded entire pair already implies exponential convergence by Lemma~\ref{lem:tube}.
+
+For a fast entry multiply by a time cutoff rising inside \([S_0,S_0+1]\) and use the same estimate on \(\Rea s=-b\). Only the term from the cutoff derivative remains after absorption, uniformly bounded since \(S_0\) is fixed. Hence
+\begin{equation}\label{eq:ufast}
+         \snorm{Z_e(t)}+\norm{\Hy_\ell(t)-\Hy_e}\le K\ee^{-bt},\qquad t\ge0 .
+\end{equation}
+To obtain the pointwise estimate, first propagate from points of small \(\Hi\)-norm on adjacent units using the time \(L^2\) bound and the two equations. Then smooth using these pointwise bounds on the sources. This order uses only integrability of \(t^{-n/4}\) near zero.
+
+\subsection{A comparison for positive tails}
+
+We give a variation of the frequency argument that detects the leading term of an ordered trajectory, even in the limit where the strict frequency gap closes. We will use it in the past of a free exit and in the future of a linearized problem.
+
+Let \(A_\eta=L_0+\eta I\), \(P_\eta=(1-\eta)\Lambda' N\), for \(\eta>0\) small and \(\Lambda'\) either \(\Lambda_*\) or \(\Lambda(\eps,0)\) at fixed small \(\eps>0\). For sufficiently small \(\eta>0\) the equations
+\begin{equation}\label{eq:poslin}
+             w'+A_\eta w=BB^*r_1,\qquad -r_1'+A_\eta r_1=P_\eta w
+\end{equation}
+have solutions \(\ee^{\pm\mu_\eta t}E^\eta_\pm\) with \(\mu_\eta>0\) and both components strictly positive in the interior. For \(\Lambda'=\Lambda_*\) we have \(\mu_\eta\to0\), and for \(\Lambda'=\Lambda(\eps,0)\) we have \(\mu_\eta\to\lambda_0\) at that instance. Indeed \(\Lambda'\le\Lambda_*\) by strictness at zero for the auxiliary cost when \(\eps>0\). If \(\cT_\eta\) is the full-line forward response with \(A_\eta\), then
+\begin{equation}\label{eq:positivegap}
+          \norm{\cT_\eta^*P_\eta\cT_\eta}_{L^2\to L^2}
+              \le(1-\eta)\Lambda'd_0(0)<1
+\end{equation}
+by heat domination and the frequency bound in Section~\ref{sec:wells}. Apply the scalar reduction \eqref{eq:double}--\eqref{eq:ev} with \(M=-P_\eta\), using \(q(0)>0\) by \eqref{eq:positivegap}. The input vectors converge to \(U_*\) as \((\eta,\eps)\to(0,0)\) uniformly on \(\overline\omega\) by \eqref{eq:ev} and elliptic regularity. Both resolvents in \eqref{eq:ev} are positive for real roots smaller in modulus than the first eigenvalue of \(A_\eta\). This proves the assertions.
+
+Suppose a bounded nonnegative pair on a half-line satisfies both equations in \eqref{eq:poslin} with \(\ge\) in place of equality. On a past half-line assume its final second component dominates a positive multiple of the corresponding component of \(E^\eta_+\). On a future half-line assume its initial state dominates a positive multiple of the state component of \(E^\eta_-\). Then the pair dominates the indicated multiple of the mode decaying at the infinite end, measured from the finite endpoint. Indeed take the positive part of the input of the mode minus the given input and extend it by zero off the half-line, calling the result \(V\). It belongs to \(L^2\), since the mode decays and the given input is nonnegative. The two heat comparisons in succession give
+\[
+                       0\le V\le\cT_\eta^* P_\eta\cT_\eta V .
+\]
+Use boundedness at the infinite end to drop the initial or final homogeneous term there. By \eqref{eq:positivegap}, \(V=0\). The two comparisons then give the result for the pair. In our applications the finite-end domination follows from a positive-time Dirichlet heat image of a nonzero nonnegative function. On a ball such an image dominates a positive multiple of the first eigenfunction by the strong maximum principle and boundary point lemma. The eigenvectors just used vanish at the boundary and are \(C^1\) by elliptic regularity with bounded forcing.

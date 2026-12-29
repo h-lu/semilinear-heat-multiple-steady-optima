@@ -1,0 +1,176 @@
+\section{Selection by the costs of adjacent profiles}\label{sec:selection}
+
+With several active wells, the linear term \(mT\) and the constant term \(W(x)\) are common to every itinerary. To compare exact minimizers we compute how the cost changes when two infinite tails are replaced by a long finite residence. The result below permits more than one entry, crossing or exit. It also allows a nonconstant entry that approaches a well faster than its slowest linear mode.
+
+\subsection{Linear modes and the two ends of a residence}
+
+Fix bounded \(x\) with finite \(I(x)\), and assume the strict frequency test at every active well. In Sections~\ref{sec:selection}--\ref{sec:reflection} assume also that the eigenvalues of \(\Hy_a\) nearest the imaginary axis are exactly an algebraically simple real pair \(\pm\lambda_a\), \(\lambda_a>0\), at each such well. Except in the comparison of several wells, we suppress the subscript \(a\). A profile near the well will be written in deviations
+\[
+ Z=(w,r_1)=(y-a,p_a-p),\qquad v=u-u_a=B^*r_1 .
+\]
+We use the skew form
+\begin{equation}\label{eq:sym}
+ \om(Z_1,Z_2)=\ip{r_1}{w_2}-\ip{r_2}{w_1},
+                     \qquad Z_i=(w_i,r_i).
+\end{equation}
+It is constant on pairs of solutions of \(Z'=\Hy Z\). Indeed
+\(\om(\Hy X,Y)+\om(X,\Hy Y)=0\) on the operator domain. Write \(P_\pm\) for the spectral projections of \(\Hy\) at \(\pm\lambda\). The restriction of \(\om\) between the two eigenspaces is nondegenerate. To see this, extend bilinearly and move the resolvent across \(\om\), replacing \((s-\Hy)^{-1}\) by \((s+\Hy)^{-1}\). Integration around a small circle gives \(\om(P_- X,Y)=\om(X,P_+Y)\). Now use nondegeneracy on the full space.
+
+We specify the tail coefficients and their relation to the middle of a finite residence. They are vectors, so no normalization of eigenfunctions is needed. Distances from the two profile origins are measured in the original time.
+
+\begin{lemma}\label{lem:tails}
+Choose \(b\) with \(\lambda<b<2\lambda\) so that the closed strip \(|\Rea s|\le b\) contains no further spectrum. A tail tending to the well has one of the expansions, in spatial sup norm,
+\begin{equation}\label{eq:tails}
+ Z^l(t)=\ee^{-\lambda t}L+O(\ee^{-bt}),\qquad
+ Z^r(-t)=\ee^{-\lambda t}R+O(\ee^{-bt})\qquad(t\to\infty),
+\end{equation}
+where \(L\in\ran P_-\) for the left profile and \(R\in\ran P_+\) for the right profile. The letters \(L,R\) here denote vectors at this well, distinct from lengths \(L_j\) and the spatial radius.
+
+Consider a gap of duration \(D_1\to\infty\) on an extracted sequence of exact minimizers in Theorem~\ref{th:profiles}, translated to \([0,D_1]\). Then
+\begin{align}
+ \snorm{Z(t)}&\le K(\ee^{-\lambda t}+\ee^{-\lambda(D_1-t)}),\label{eq:sharp}\\
+ Z(D_1/2)&=\ee^{-\lambda D_1/2}(L_{D_1}+R_{D_1})
+                        +O_{\Hi}(\ee^{-bD_1/2}),\label{eq:middle}
+\end{align}
+where \(L_{D_1}\in\ran P_-\), \(R_{D_1}\in\ran P_+\) converge to the two adjacent coefficients in \eqref{eq:tails}. No rate of convergence of those coefficients is required.
+\end{lemma}
+
+\begin{proof}
+We detail the inverse on the whole time axis, since \(\Hy\) contains heat equations in opposite directions. On the imaginary axis, solving the two diagonal equations reduces invertibility to that of
+\[
+             I+B^*(A-s)^{-1}M(A+s)^{-1}B,\qquad s=\ii\nu ,
+\]
+which is \(Q(\nu)\). Thus \(\partial_t-\Hy\) has a bounded inverse on \(L^2(\R;\Hi)\) by Fourier transform. The resolvent estimates used in \eqref{eq:line} also give bounded multipliers for the time derivative and for \(\Hy\) applied to the inverse. Its operator convolution kernel satisfies, for \(t>0\),
+\begin{equation}\label{eq:kernel}
+ \cG(t)=\ee^{-\lambda t}P_-+O(\ee^{-bt}),\qquad
+ \cG(-t)=-\ee^{-\lambda t}P_++O(\ee^{-bt}).
+\end{equation}
+In fact subtract the resolvent of \(\operatorname{diag}(-A-c_0,A+c_0)\) for \(c_0>b\). The difference is \(O((1+|\Ima s|)^{-2})\) on the lines of real part \(0,\pm b\) by the resolvent identity. Shift the inverse transform to \(-b\) for \(t>0\) and to \(b\) for \(t<0\). The two simple residues have opposite contour signs. The subtracted heat kernels already have the requisite faster decay. This proves \eqref{eq:kernel}, also for a larger \(b\) if the strip remains clear.
+
+By \eqref{eq:dev} write \(Z'=\Hy Z+\cF(Z)\), with
+\(\norm{\cF(Z)}\le K\snorm Z\norm Z\).
+Multiply by a smooth time cutoff \(\chi\) which vanishes near each finite end and is one at distances at least one from the ends. Use fixed translated cutoffs and extend by zero. The source for the inverse is
+\[
+                       G=\chi\cF(Z)+\chi' Z .
+\]
+By Corollary~\ref{cor:single} there is an initial exponential bound of the form \eqref{eq:sharp} with some rate \(\mu>0\), using one term for a half-line. Convolution with \eqref{eq:kernel} improves the rate to any positive number below \(\min(2\mu,\lambda)\) and to \(\lambda\) itself if \(2\mu>\lambda\). This follows by integrating the squared envelopes and the sources on the fixed end strips. First estimate in \(\Hi\), then use the heat formulas on adjacent units as in Lemma~\ref{lem:tube} for sup norms. Finitely many iterations give \eqref{eq:sharp}.
+
+For the two half-lines the coefficients are
+\begin{equation}\label{eq:coeff}
+ L=\int_0^\infty\ee^{\lambda t} P_-G^l(t)\,\de t,\qquad
+ R=-\int_{-\infty}^0\ee^{-\lambda t}P_+G^r(t)\,\de t .
+\end{equation}
+Indeed after the leading terms are removed, the convolution with the faster kernel is \(O(\ee^{-bt})\) by \(b<2\lambda\), and the omitted leading integral over the remaining tail is \(O(\ee^{-2\lambda t})\). Heat smoothing on the difference gives \eqref{eq:tails} in sup norm. At a finite midpoint the two coefficients are given by the same integrals restricted to the adjacent half intervals, with the actual source \(G\) in the coordinates of the respective ends. On each half the bound for the source is \(K\ee^{-2\lambda t}\) in the distance \(t\) from its own end. Thus the same remainder estimate proves \eqref{eq:middle}, and dominated convergence on the two halves gives convergence of the coefficients.
+\end{proof}
+\subsection{A reflected coefficient at the initial end}
+
+The ordinary leading interaction is \(\om(L,R)\). It vanishes if the left profile reaches the well without its slow component. When that profile is the entry, a boundary condition on the linearized state gives another coefficient.
+
+For an entry with triple \((Y,U_\ell,P)\) tending to \(a\), define
+\begin{equation}\label{eq:jac}
+ A_\ell(t)=-\Delta+f'(Y(t)),\qquad M_\ell(t)=\beta C^*C-f''(Y(t))P(t),\qquad
+ \Hy_\ell(t)=\begin{pmatrix}-A_\ell(t)&\Dact\\ M_\ell(t)&A_\ell(t)\end{pmatrix}.
+\end{equation}
+We call a solution of \(J'=\Hy_\ell(t)J\) a Jacobi field along the entry. The first component \(J_y\) is the state variation, and \(J_r\) is the variation of the negative adjoint. The equations are read in the two heat directions on compact subintervals, with continuous values in \(\Hi\).
+
+For the cost comparison we use Assumption~\ref{ass:tails} together with one extra condition in case \textup{(ii)}, stated after \eqref{eq:alpha}. We first need the hypotheses that determine the reflected coefficient.
+
+\begin{assumption}\label{ass:tails}
+In addition to the finite active set, strict tests and simple leading pairs, impose the following requirements on the profiles that occur in itineraries.
+\begin{enumerate}
+ \item At every residence the right coefficient \(R\) is nonzero. The left coefficient \(L\) is nonzero except possibly at the first residence.
+ \item If \(L=0\) at the first residence and the entry is nonconstant, the strip \(|\Rea s|\le6\lambda\) contains no further spectrum. The only bounded Jacobi field with \(J_y(0)=0\) is zero.
+\end{enumerate}
+\end{assumption}
+
+We call an entry with \(L=0\) a fast entry, including the constant entry. For each such entry we will prove in Lemma~\ref{lem:reflection} that there is a unique Jacobi field with
+\begin{equation}\label{eq:reflect}
+ J_y(0)=0,\qquad
+ J(t)=\ee^{\lambda t} R+\ee^{-\lambda t}S_\ell(R)+o_{\Hi}(\ee^{-\lambda t}),
+                          \quad S_\ell(R)\in\ran P_- .
+\end{equation}
+In particular the growing coefficient here is prescribed to be the one from the right profile. The reflected coefficient \(S_\ell(R)\) can depend on the whole entry.
+
+For an itinerary, let \(L^{(j)},R^{(j)}\) be its two tail vectors at residence \(j\). Define the exponent and coefficient at that residence by
+\begin{equation}\label{eq:alpha}
+ (\alpha_j,c_j)=
+ \begin{cases}
+ (2\lambda_{a_1},\tfrac12\om(S_\ell(R^{(1)}),R^{(1)})),
+                           &j=1,\ L^{(1)}=0,\\
+ (\lambda_{a_j},\om(L^{(j)},R^{(j)})),&\text{otherwise}.
+ \end{cases}
+\end{equation}
+In Assumption~\ref{ass:tails}\textup{(ii)} the separation factor \(6\) suffices for the construction of \eqref{eq:reflect}. For the cost comparison we require, in addition, that
+\[
+ S_\ell(R^{(1)})\ne0\qquad\text{for every nonconstant fast entry and its adjacent right profile.}
+\]
+This tests the coefficient at the actual departing mode. For a constant entry Lemma~\ref{lem:reflection} gives \(c_1>0\) without any further hypothesis.
+
+\subsection{Comparison of itineraries}
+
+The following two inequalities are the reason that the coefficient for an exact optimizer can be computed from limiting profiles. They allow different residence lengths to diverge at unrelated rates.
+
+\begin{prop}\label{prop:join}
+Under the hypotheses just stated, for each fixed itinerary and arbitrary lengths in \eqref{eq:lengths}, there are admissible paths with these limiting profiles such that
+\begin{equation}\label{eq:upper}
+ J_T-mT-W(x)=\sum_{j=1}^k c_j\ee^{-\alpha_j L_j}
+                       +o\left(\sum_{j=1}^k\ee^{-\alpha_j L_j}\right).
+\end{equation}
+On every extracted sequence of exact minimizers in Theorem~\ref{th:profiles}, with its actual lengths and limiting profiles,
+\begin{equation}\label{eq:lower}
+ V_T(x)-mT-W(x)\ge\sum_{j=1}^k c_j\ee^{-\alpha_j L_j}
+                       +o\left(\sum_{j=1}^k\ee^{-\alpha_j L_j}\right).
+\end{equation}
+If \(k\ge2\), all \(c_j\) are strictly positive.
+\end{prop}
+
+The proof occupies Sections~\ref{sec:interaction} and \ref{sec:reflection}. We first give the selection argument, which only needs the two comparisons for fixed profiles or along extracted sequences.
+
+\begin{theorem}\label{th:selection}
+Fix \(x\in L^\infty(\Omega)\). Suppose \(I(x)\) is finite, the strict frequency tests hold there, the leading pairs are simple and real, and Assumption~\ref{ass:tails} and the extra nonvanishing condition after \eqref{eq:alpha} hold. Use all itineraries of Definition~\ref{def:profiles}, with the numbers \eqref{eq:alpha}.
+\begin{enumerate}
+ \item If any coefficient is negative, consider the single-residence itineraries with \(c_1<0\). Among them take the smallest \(\alpha_*=\alpha_1\), then the least \(c_*=c_1\) at that exponent. The least coefficient is attained, and
+ \[
+              V_T(x)-mT-W(x)=(c_*+o(1))\ee^{-\alpha_*T}.
+ \]
+ Every limiting itinerary of exact minimizers is a single residence with these two numbers.
+ \item Otherwise, for each itinerary set
+ \begin{equation}\label{eq:weights}
+ \nu=\left(\sum_j\frac1{\alpha_j}\right)^{-1},\qquad
+ \kappa=\prod_j(\alpha_j c_j)^{\nu/\alpha_j},\qquad A_*^{\rm it}=\kappa/\nu .
+ \end{equation}
+ Take the largest \(\nu=\nu_*\) and then the smallest \(A_*^{\rm it}=A_*\) at that exponent. This positive minimum is attained and
+ \begin{align}
+ V_T(x)-mT-W(x)&=(A_*+o(1))\ee^{-\nu_* T},\label{eq:win}\\
+ L_j&=\frac{\nu_*}{\alpha_j}T+
+         \frac{1}{\alpha_j}\log\frac{\alpha_j c_j}{\kappa}+o(1).
+                                                         \label{eq:offset}
+ \end{align}
+ Every limiting itinerary of exact optimizers has the winning numbers. Formula \eqref{eq:offset} uses its profiles and time origins, along the extracted sequence.
+\end{enumerate}
+If the winning ordered list of wells is unique, let \(\pi_j=\nu_*/\alpha_j\) in case \textup{(ii)} and \(\pi_1=1\) in case \textup{(i)}. For every bounded continuous \(g:H\times U\to\R\), along the full family of global minimizers,
+\begin{equation}\label{eq:occupation}
+              \frac1T\int_0^T g(y(t),u(t))\,\de t
+                      \longrightarrow\sum_{j=1}^k\pi_j g(a_j,u_{a_j}).
+\end{equation}
+At a tie of the winning numbers the rule gives necessary conditions for exact selection.
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} By Proposition~\ref{prop:join} the negative coefficient must occur in a single residence. Its upper bound is negative for all large \(T\), excluding any all-positive extracted itinerary by \eqref{eq:lower}. On an extracted negative singleton the choice \(L_1=T\) and both bounds give the same asymptotic equivalent. Comparing with every fixed negative singleton proves minimality of the exponent and then of its coefficient. This proves attainment without assuming compactness of the individual profile families. Every sequence has such an extraction, proving the full value assertion.
+
+\textbf{(ii)} For a fixed itinerary with positive coefficients the strictly convex sum in \eqref{eq:upper}, subject to \(\sum L_j=T\), has its minimum at
+\[
+ L_j^*=\frac{\nu T+\log(\alpha_j c_j/\kappa)}{\alpha_j}.
+\]
+These numbers sum to \(T\) and give the common marginal derivative \(-\kappa\ee^{-\nu T}\). All lengths diverge and the minimum is \((\kappa/\nu)\ee^{-\nu T}\). Only finitely many exponent lists occur, since no well repeats and the first exponent has at most two choices at each well. Apply \eqref{eq:upper} at this minimum to every fixed competitor. On any extracted sequence, \eqref{eq:lower} is bounded below by \((\kappa/\nu-o(1))\ee^{-\nu T}\), because the finitely many coefficients of this extraction are strictly positive. The comparison proves the claimed optimization and attainment. This also proves \eqref{eq:win} along the full horizon.
+
+The ratio of the sum at the actual lengths to its minimum must tend to one. With \(h_j=L_j-L_j^*\) this ratio is
+\[
+                    \sum_j\frac{\nu}{\alpha_j}\ee^{-\alpha_j h_j},
+                          \qquad \sum_j h_j=0 .
+\]
+It tends to infinity at infinity on the indicated hyperplane and has a unique minimum of one at zero. Hence all \(h_j\to0\). Shifting the origin of one crossing by \(s\) increases one length and reduces the next by \(s\). The corresponding coefficients acquire factors \(\ee^{\alpha_j s}\) and \(\ee^{-\alpha_{j+1}s}\), respectively, by \eqref{eq:tails} and linearity of \eqref{eq:reflect}. Thus \(\kappa\) is unchanged. 
+
+If only one list wins, its fractions are fixed, since in case \textup{(ii)} the number \(\nu_*\) and the exponents from the second residence onward determine the first exponent as well. On any extraction in Theorem~\ref{th:profiles}, discard sublinear but diverging strips at the ends of each gap. On the remainder the state and input converge uniformly to the corresponding steady pair. This gives \eqref{eq:occupation} on the extraction, hence for the full family.
+\end{proof}

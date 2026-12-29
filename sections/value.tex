@@ -1,0 +1,177 @@
+\section{The periodic mean and convergence of the value}\label{sec:value}
+
+We first prove the expansion in \eqref{eq:expansion} with an as yet unidentified \(W\). The key estimate concerns intervals of fixed length in the middle of an arbitrarily long trajectory. A bound on the total cost divided by the horizon would give no such control.
+
+\subsection{Contraction and compactness}
+
+Let \(S_D(t)=\exp(t\Delta)\) with zero Dirichlet boundary condition on \(\Omega\). For two sets of data, the differences of the corresponding solutions satisfy
+\begin{equation}\label{eq:comparison}
+ |y_1(t)-y_2(t)|\le S_D(t-s)|y_1(s)-y_2(s)|
+       +\int_s^t S_D(t-v)|B(u_1-u_2)(v)|\,\de v .
+\end{equation}
+Indeed the right side bounds both signs by the positive-part energy inequality and monotonicity of \(f\). In \(H\) the same estimate holds with the semigroup replaced by \(\ee^{-\lambda_D t}\) at the respective lags. We also use
+\begin{equation}\label{eq:smooth}
+ \norm{S_D(t)}_{2\to\infty}\le K(1+t^{-n/4})\ee^{-\lambda_D t/2}.
+\end{equation}
+This follows by domination by the free Gaussian and \(H\)-decay, each on half the interval. Both bounds hold with an additional nonnegative bounded potential, by comparison. In particular the kernel bound in \eqref{eq:smooth} is integrable in time.
+
+For bounded inputs and data the heat majorant in \eqref{eq:comparison} against zero allows truncation of \(f\) outside a bounded range. The integral equation for the resulting Lipschitz reaction gives a unique solution by iteration. Approximation and \eqref{eq:comparison} then define \(y\in C([0,T];H)\) for every \(x\in H\), \(u\in L^2(0,T;U)\). The map over a period \(P\) is a contraction of factor \(\ee^{-\lambda_D P}\), giving the periodic response.
+
+For clarity, put \(F(s)=\int_0^s f(v)\,\de v\) and
+\(\E(y)=\norm{\nabla y}^2/2+\int_\Omega F(y)\).
+We have \(0\le F(s)\le sf(s)\). Testing by \(y\) and \(y_t\) gives
+\begin{align}
+ \tfrac12(\norm y^2)' +\norm{\nabla y}^2+\ip{f(y)}y&=\ip{Bu}y,\label{eq:en1}\\
+ \tfrac12\norm{y_t}^2+\E(y)'&\le\tfrac12\norm u^2,\label{eq:en2}\\
+ \norm{y(t)}^2&\le \ee^{-\lambda_D(t-s)}\norm{y(s)}^2+
+ \lambda_D^{-1}\int_s^t\ee^{-\lambda_D(t-v)}\norm{u(v)}^2\,\de v .\label{eq:statebound}
+\end{align}
+To justify these estimates, first take smooth bounded data with zero initial trace on the boundary. With bounded reaction the linear equation gives \(y_t,\Delta y\in L^2(0,T;H)\) by expansion in Dirichlet eigenfunctions, so the chain rule applies. For approximation of rough data use \eqref{eq:en1} to bound the integral of \(\E\) near zero. Beginning \eqref{eq:en2} at a time of controlled energy gives an \(L^\infty(\V)\) bound and an \(L^2(H)\) bound for \(y_t\) away from zero. Moreover
+\[
+ \norm{\Delta y}^2+\norm{f(y)}^2\le\norm{-\Delta y+f(y)}^2
+                                 =\norm{Bu-y_t}^2
+\]
+by integration by parts. Weak compactness and almost everywhere convergence identify the reaction and the equation on every interval away from zero. Contraction from positive times and continuity at zero give uniqueness. The same tests apply on positive-time intervals. For the potential chain rule take primitives of \(f\) clipped at heights \(\pm j\). Their derivatives along the solution converge in time \(L^1\) after spatial integration by \(f(y),y_t\in L^2\), and the primitives increase to \(F\). Starting at one time of finite energy justifies passage to the limit. In \eqref{eq:en1} we can let the initial time decrease to zero by continuity in \(H\), integrability of the right side and nonnegativity of the two dissipation terms. This reasoning requires no polynomial bound on \(f\).
+
+On a fixed interval and for fixed \(x\), weakly converging inputs give strongly converging states in \(C([0,T];H)\). Indeed the preceding bounds give compact spatial range and a common \(1/2\)-Hölder modulus away from zero. At zero compare to the uncontrolled path in \eqref{eq:comparison}, with error at most \(\sqrt t\,\norm u_{L^2(0,T;U)}\). Any limit solves the equation with the weak limit input. The direct method now proves existence of finite-horizon minimizers. For a steady input one first solves the elliptic equation with \(f\) clipped at heights \(\pm j\), by minimizing the corresponding convex energy minus \(\ip{Bu}y\). The elliptic version of the same integration by parts gives uniform \(H^2\) and reaction bounds for bounded input sets. Passing to the limit gives a unique steady state and weak-to-strong compactness into \(H\). Thus the steady minimum exists and \(S_y\) is compact. The equation and injectivity of \(B\) determine the steady input from the state.
+
+\subsection{Bounds independent of the horizon}
+
+Pighin \cite[preprint v3, Lemma 1.1, (14)]{PighinH} proves a horizon-independent bound for both components of every exact optimum. For \(\snorm x,\snorm z\le R_0\), including large targets, it reads
+\[
+ \norm{u}_{L^\infty((0,T)\times\omega)}
+ +\norm{y}_{L^\infty((0,T)\times\Omega)}
+ \le K_{R_0}(\snorm x+\snorm z).
+\]
+The proof in \cite[preprint v3, Appendix C]{PighinH} uses controllability. For existence and boundedness results for finite-horizon semilinear tracking, including boundedness of local minimizers, see also Casas and Wachsmuth \cite[Theorems 2.5 and 2.8]{CW}.
+
+Here we fix \(z\) and allow initial data in bounded balls of \(H\). By deleting the input on an interval and averaging over its endpoints, we bound the local input energy for arbitrary inputs in terms of the total error. This controls nearly closed arcs even when the input has narrow peaks. For exact minimizers a comparison in both signs then gives a uniform input bound and a state bound after smoothing.
+
+\begin{lemma}\label{lem:bounds}
+Let \(\Delta_T=J_T(x,u)-V_T(x)\). With a constant independent of \(x,u,T\),
+\begin{equation}\label{eq:local}
+ \sup_{0\le t\le T}\norm{y(t)}^2+
+ \sup_{\substack{I\subset[0,T]\ {\rm interval}\\ |I|\le1}}\int_I\norm u^2\,\de t
+ \le K(1+\norm x^2+\Delta_T).
+\end{equation}
+All exact minimizing inputs are bounded in space and time uniformly on bounded initial \(H\)-balls. Their states are bounded in spatial sup norm after one unit of time, and from the start for a bounded initial \(L^\infty\)-ball.
+\end{lemma}
+
+\begin{proof}
+Write \(g(v)=\norm{u(v)}^2\) and \(k(t)=\int_0^T\ee^{-\lambda_D|v-t|}g(v)\,\de v\). Remove the input on \([a,b]\) and use the original input thereafter. The new cost on this interval is at most \(K(b-a+\norm{y(a)}^2)\), while the old cost is at least \(\tfrac12\int_a^b g\). At \(b\) the state changes by at most \(\norm{y(a)}+\norm{y(b)}\). If \(b<T\), contraction and expansion of the observation square bound the increase of cost on the remaining interval by
+\[
+ K\left(1+\norm{y(a)}^2+\norm{y(b)}^2+
+              \int_b^T\ee^{-\lambda_D(t-b)}\norm{y(t)}^2\,\de t\right).
+\]
+If \(b=T\) this increase is zero. Use \eqref{eq:statebound} and change the order of integration. The kernel for input time \(v\) in the last integral is bounded by \(K\ee^{-\lambda_D|b-v|}\), since the \(t\)-integral begins at \(\max(b,v)\). Comparing with the infimum gives
+\begin{equation}\label{eq:delete}
+ \int_a^b g\le K\big(1+\norm x^2+\Delta_T+b-a+
+                         \ind_{a>0}k(a)+\ind_{b<T}k(b)\big).
+\end{equation}
+In particular there is no charge at a temporal boundary.
+
+For \(L\ge1\) denote by \(G_L\) the largest integral of \(g\) over an interval of length at most \(L\). Given such an interval \([c,d]\), average \eqref{eq:delete} independently over \(a\in[c-L,c]\) and \(b\in[d,d+L]\). If one of these intervals extends beyond the horizon, use that temporal boundary instead. On any length-\(L\) interval the integral of \(k\) is at most \(2G_L/\lambda_D\), by extending \(g\) by zero and integrating translates. Hence
+\[
+ G_L\le K(1+\norm x^2+\Delta_T+3L)+K'G_L/L .
+\]
+Fix \(L>2K'+1\) and apply \eqref{eq:statebound} again.
+
+For an exact minimizer compare the costs at \(u\pm h v\) with \(h>0\), \(v\in L^2(0,T;U)\). Equation \eqref{eq:comparison} bounds the absolute state change by \(h\) times the heat response to \(B|v|\). The squared change has time integral \(O(h^2)\) for fixed \(v\). The two signs and duality for the observation term give, as \(h\downarrow0\),
+\[
+ \left|\int_0^T\ip uv\,\de t\right|\le
+ \int_0^T \ip{b(t)}{|v(t)|}\,\de t,\qquad
+ b(t)=\beta B^*\int_t^T S_D(s-t) C^*|Cy(s)-z|\,\de s .
+\]
+Thus \(|u|\le b\) almost everywhere. Apply \eqref{eq:local} and \eqref{eq:smooth} to \(b\), then \eqref{eq:comparison} against zero to the state.
+\end{proof}
+Two consequences will be used repeatedly. For bounded initial norm and bounded error, the states at all times \(t\ge\sigma>0\) belong to a common compact subset of \(H\) and have a common local \(1/2\)-Hölder modulus. Apply \eqref{eq:en1}--\eqref{eq:en2} on sliding windows. Also, if a state stays bounded in \(H\) and the same input is used starting at \(x'\) instead of \(x\), then
+\begin{equation}\label{eq:replay}
+ |J_t(x',u)-J_t(x,u)|\le K\big(1+\sup_{v\le t}\norm{y(v;x,u)}
+                                     +\norm{x'-x}\big)\norm{x'-x}.
+\end{equation}
+This follows from the difference of the observation squares and exponential contraction. In particular \(V_T\) is Lipschitz on bounded balls with a constant independent of \(T\).
+
+\subsection{The slope and bounded changes of time}
+
+Set \(g_T=V_T-\rho T\), with \(g_0=0\). First we prove a uniform estimate for its size and then a modulus with respect to the horizon.
+
+\begin{lemma}\label{lem:time}
+For \(x\in H\) and \(T\ge0\) we have \(|g_T(x)|\le K(1+\norm x^2)\). For each \(R_0,b_0<\infty\),
+\begin{equation}\label{eq:timeshift}
+ \sup_{\norm x\le R_0,\ |b|\le b_0}|g_{T+b}(x)-g_T(x)|\longrightarrow0
+                       \qquad(T\to\infty).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take any periodic pair with mean \(c\le m+1\). Denote its state by \(Y\). Start at a uniformly distributed phase \(\tau\) and replay the input for time \(T\) from \(x\). The periodic cost has expectation \(cT\). The change on replay is bounded above by
+\[
+ K\left(d_\tau^2+d_\tau\int_0^T\ee^{-\lambda_D t}
+                      (\norm{Y(\tau+t)}+\norm z)\,\de t\right),
+             \qquad d_\tau=\norm{x-Y(\tau)}.
+\]
+By \eqref{eq:en1} over a period the phase mean of \(\norm Y^2\) is uniformly bounded. Cauchy--Schwarz in phase and integration in the lag bound the expected change by \(K(1+\norm x^2)\), independently of the period. Take the infimum over \(c\).
+
+Conversely, for \(T\ge1\) repeat an optimal input with period \(T\). Its periodic initial state \(a\) satisfies
+\(\norm a\le\norm{y(T;x,u)}+\ee^{-\lambda_D T}(\norm a+\norm x)\).
+By Lemma~\ref{lem:bounds} it has norm at most \(K(1+\norm x)\). The periodic cost is at least \(\rho T\) and differs from the minimizing cost by at most \(K(1+\norm x^2)\) by \eqref{eq:replay}. Nonnegativity suffices for \(T<1\).
+
+Now fix the initial ball and an exact optimum for \(T\ge5\). Leave \([0,1]\) unchanged and multiply the remaining duration by \(\sigma=1+\theta\in[1/2,3/2]\), using the original control at the corresponding old times. In the old time variable the new state satisfies
+\[
+ Y_t+\sigma(-\Delta Y+f(Y))=\sigma Bu,\qquad Y(1)=y(1).
+\]
+Both states are uniformly bounded in sup norm on this interval by Lemma~\ref{lem:bounds} and comparison. Put \(w=Y-y\), \(A(t)=-\Delta+f'(y(t))\). The equation
+\[
+ w_t+\sigma(-\Delta w+f(Y)-f(y))=\theta y_t
+\]
+gives \(\int_1^T\norm{\nabla w}^2\le K\theta^2 T\) by energy testing, since \(\int_1^T\norm{y_t}_{H^{-1}}^2\le KT\) by \eqref{eq:en1}, the equation and the uniform bounds. Solve
+\[
+ -p_t+A(t)p=\beta C^*(Cy-z),\qquad p(T)=0
+\]
+with zero Dirichlet trace. By \eqref{eq:smooth}, \(\sup_t\snorm{p(t)}\le K\). The backward energy estimate gives \(\int_1^T\norm{\nabla p}^2\le KT\).
+Testing
+\[
+ w_t+A(t)w=\theta y_t-\theta A(t)w
+              -\sigma\big(f(Y)-f(y)-f'(y)w\big)
+\]
+against \(p\) now gives
+\[
+ \int_1^T\beta\ip{Cy-z}{Cw}\,\de t
+       =\theta\int_1^T\ip{y_t}p\,\de t+O(\theta^2 T).
+\]
+The potential is bounded on this interval. The \(A(t)w\) term uses the two gradient estimates and the remainder is bounded pointwise by \(K|w|^2\).
+
+Including the Jacobian of the time change, for \(b=\theta(T-1)\) we obtain
+\begin{equation}\label{eq:stretch}
+ g_{T+b}(x)-g_T(x)\le b\,q+K b^2/(T-1),\qquad
+ q=\frac{1}{T-1}\int_1^T(\ell(y,u)-\rho+\ip{y_t}p)\,\de t .
+\end{equation}
+The same \(q\) works for both signs of \(b\). Taking \(b=\pm\sqrt{T-1}\) and using the lower bound on the left gives \(|q|\le K/\sqrt{T-1}\). Apply \eqref{eq:stretch} with bounded \(b\) and again at \(T+b\) with increment \(-b\). This proves \eqref{eq:timeshift}.
+\end{proof}
+
+\subsection{Convergence at a positive-time cut}
+
+The closed balls of \(H\) need not be compact. What we need is compactness of the states of minimizers at the time at which we compare their remaining costs.
+
+\begin{prop}\label{prop:value}
+There exists \(W:H\to\R\), Lipschitz on bounded balls, such that \(g_T\to W\) uniformly on those balls. For \(s>0\),
+\begin{equation}\label{eq:dpp}
+ W(x)=\min_{u\in L^2(0,s;U)}
+          \{J_s(x,u)-\rho s+W(y(s;x,u))\}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+By separability, Lemma~\ref{lem:time} and the uniform Lipschitz estimates, some \(g_{T_j}\) with \(T_j\to\infty\) converge to \(W\) uniformly on compact sets. Fix a bounded initial ball. All states at cuts \(s\ge1\) along optimal paths from this ball lie in a common compact set \(K_0'\) by \eqref{eq:local} and positive-time compactness. Comparing the suffixes in both directions by dynamic programming gives
+\[
+ |g_{s+t}(x)-g_{s+v}(x)|\le\sup_{K_0'}|g_t-g_v|
+                     \qquad(s\ge1,\ t,v\ge0).
+\]
+Set \(t=T_j\), \(v=T_k\) and send \(k\) to infinity for each fixed \(s\). By \eqref{eq:timeshift},
+\[
+ |g_{s+T_j}(x)-W(x)|\le\sup_{K_0'}|g_{T_j}-W|.
+\]
+The right side is independent of \(s\) and tends to zero. This gives convergence for the full continuous horizon on the initial ball.
+
+For a fixed input on \([0,s]\), dynamic programming and convergence give the inequality \(W(x)\le J_s-\rho s+W(y(s))\). Extract a weakly converging sequence of minimizing prefixes for horizons \(s+T_j\), using \eqref{eq:local}. Strong state convergence, convergence on the ball of cut states and lower semicontinuity give equality at the limiting prefix.
+\end{proof}

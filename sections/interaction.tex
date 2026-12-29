@@ -1,0 +1,118 @@
+\section{Joining and separating two tails}\label{sec:interaction}
+
+We prove Proposition~\ref{prop:join} at the residences with the ordinary exponent \(\lambda\). In the upper comparison one input is assembled from the two limiting profiles. In the lower comparison we construct two independent paths from a single exact minimizer. We specify the controls in both constructions and estimate the actual solutions of the state equation.
+
+\subsection{Boundary terms and propagated errors}
+
+For a fixed well \(a\) define the quadratic cost and the running cost with a total derivative added by
+\begin{align}
+ q_a(w,v)&=\tfrac12(\norm v^2+\ip{M_a w}w),\nonumber\\
+ \cL_a(y,u)&=\ell(y,u)-m+\ip{p_a}{\dot y}
+        =q_a(y-a,u-u_a)+O(\snorm{y-a}\norm{y-a}^2).
+                                                        \label{eq:rot}
+\end{align}
+Use the state equation tested against \(p_a\) to evaluate the derivative. The steady adjoint and \(u_a=-B^*p_a\) cancel all linear terms. For a feasible change \((\xi,\upsilon)\) from a reference triple solving \eqref{eq:heat}, \eqref{eq:adj}, on any segment \([l,r']\) we have
+\begin{equation}\label{eq:change}
+ \int_l^{r'}\!\big(\ell(y+\xi,u+\upsilon)-\ell(y,u)\big)\,\de t
+    =-[\ip p\xi]_l^{r'}+\int_l^{r'}q_{y,p}(\xi,\upsilon)\,\de t+\mathcal E_3,
+\end{equation}
+where
+\[
+ q_{y,p}(\xi,\upsilon)
+    =\tfrac12\big(\norm\upsilon^2+\ip{(\beta C^*C-f''(y)p)\xi}\xi\big),
+     \qquad
+ |\mathcal E_3|\le K\int_l^{r'}\snorm\xi\norm\xi^2\,\de t .
+\]
+Indeed pairing the state difference equation with \(p\) leaves the exact reaction term \(-\ip p{f(y+\xi)-f(y)-f'(y)\xi}\). Taylor's formula gives \eqref{eq:change}. One can integrate first away from an initial endpoint of low regularity and pass to it by continuity in \(H\). The estimate holds uniformly on bounded ranges.
+
+At an interior cut near \(a\) we account for the boundary term of \eqref{eq:rot} on each adjacent piece. Thus the variation at that cut involves \(r_1=p_a-p\), with a plus sign at a right endpoint and a minus sign at a left endpoint. For example, when two reference states \(y_l,y_r\) at a cut are changed to a common state \(y_*\), the terms with \(p_a\) in \eqref{eq:change} sum to
+\[
+              -\ip{p_a}{y_*-y_l}+\ip{p_a}{y_*-y_r}
+                              =\ip{p_a}{y_l-y_r}.
+\]
+This is exactly the sum of the steady boundary terms in the two tails removed from those references. For a separation the same identity has the reverse sign, with the tails appended. We may therefore use \(\cL_a\) on tails and use the deviation \(r_1\) at the corresponding cut. Different wells at the two ends of one piece cause no conflict, since \eqref{eq:change} uses the actual adjoint along that piece. There is no variation term at the initial datum or at the free end where \(p(T)=0\).
+
+We will repeatedly use the following estimate. If a proposed state has residual \(g\) in the state equation for the prescribed input, and mismatches \(e_i\) at finitely many cuts (including any initial mismatch), then the actual continuous solution differs from it by at most
+\begin{equation}\label{eq:propagate}
+          K\left(\norm g_{L^2_tH}+\sum_i\norm{e_i}\right)
+                \quad\text{in } L^\infty_t H\text{ and }L^2_t H.
+\end{equation}
+For the space-time sup norm one may use \(K(\snorm g+\sum_i\snorm{e_i})\). These assertions follow from \eqref{eq:comparison} with extra forcing and stable convolution. The sup-to-sup heat bound is integrable by contraction at small times and \eqref{eq:smooth} at large times. The estimates also apply to extensions from the infinite past with limiting state \(a\), by starting at \(a\) successively earlier. Bounded inputs give bounded states and contraction gives the unique bounded past response. For a tail with exponentially decaying input deviation the corresponding state approaches the well at its infinite end.
+
+\subsection{The controlled segments at one ordinary residence}
+
+Use local times \(0\le t\le D_1\), with \(s=D_1/2\) and \(h=\ee^{-\lambda s}\). The left and right profiles have deviations \(Z^l(t)\) and \(Z^r(t-D_1)\) from the same well. Superscripts on input deviations have the same meaning. The corrections in the finite interval are supported on \([s/2,3s/2]\). Figure~\ref{fig:cut} shows the two comparisons. The short vertical marks indicate the boundaries of the corrections and the cut at \(s\). The top row changes the reference input at \(s\), with the same sum on the two central pieces.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+   time/.style={-Latex,thin},leftp/.style={inkblue,line width=1.35pt},
+   rightp/.style={ochre,line width=1.35pt,densely dashed}]
+ \foreach \p/\lab in {0/0,2.6/{D_1/4},5.2/{s=D_1/2},7.8/{3D_1/4},10.4/{D_1}}{
+  \draw[black!35,thin] (\p,-0.25)--(\p,3.4);
+  \node[above] at (\p,3.43){\(\lab\)};
+ }
+ \node[anchor=east] at (-0.18,2.84){Join};
+ \draw[leftp] (0,2.84)--(5.2,2.84);
+ \draw[rightp] (5.2,2.84)--(10.4,2.84);
+ \foreach \p in {2.6,5.2,7.8} \draw (\p,2.73)--(\p,2.95);
+ \node at (1.3,3.17){\(v^l\)};
+ \node at (9.1,3.17){\(v^r\)};
+ \node[fill=white,inner sep=1pt] at (5.2,3.17){\(v^l+v^r\)};
+ \node[anchor=east] at (-0.18,1.53){Separate};
+ \draw[thin] (0,1.53)--(5.2,1.53);
+ \draw[leftp,-Latex] (5.2,1.53)--(10.91,1.53);
+ \draw (2.6,1.42)--(2.6,1.64);
+ \draw (5.2,1.42)--(5.2,1.64);
+ \node at (1.3,1.89){\(v\)};
+ \node at (3.9,1.89){\(v-v_r\)};
+ \node[fill=white,inner sep=1pt] at (7.8,1.89){\(v_l\) to \(+\infty\)};
+ \draw[time] (5.2,0.32)--(10.91,0.32);
+ \draw[rightp] (-0.5,0.32)--(5.2,0.32);
+ \draw (5.2,0.21)--(5.2,0.43);
+ \draw (7.8,0.21)--(7.8,0.43);
+ \node[fill=white,inner sep=1pt] at (2.6,0.67){\(v_r\) from \(-\infty\)};
+ \node at (6.5,0.67){\(v-v_l\)};
+ \node at (9.1,0.67){\(v\)};
+\end{tikzpicture}
+\caption{Input deviations for a single join and the two independent paths after separation.}\label{fig:cut}
+\end{figure}
+
+For the upper bound take the left input up to \(s\) and the right one thereafter. Add \(v^r\) on \([s/2,s]\), and \(v^l\) on \([s,3s/2]\). Thus the input in the central window is \(u_a+v^l+v^r\). Propose the same addition of state deviations. The two sums at \(s\) agree. The added tail on each half has spatial sup norm and time \(L^2(H)\) norm \(O(h)\). The jump at its outer edge is \(O(h^{3/2})\). On both halves the reference deviation is \(O(h^{1/2})\) in sup norm, so the Taylor estimate for the state residual is \(O(h^{3/2})\) in both norms by boundedness of \(f''\). By \eqref{eq:propagate} the actual state change on each piece is the proposed correction up to \(O(h^{3/2})\) in \(L^\infty_t H\) and \(L^2_tH\). The sup norm of the change is \(O(h)\).
+In the quadratic integral of \eqref{eq:change} we may replace the actual change by the added tail and \(q_{y,p}\) by \(q_a\), with error \(O(h^{5/2})\) by Cauchy--Schwarz and the sup bounds. The cubic remainder is \(O(h^3)\). By \eqref{eq:rot} the two resulting quadratic integrals agree with the costs in \(\cL_a\) of the two missing tails up to \(o(h^2)\). Indeed the parts beyond the window edges contribute \(O(h^3)\). The remaining terms at \(s\) are
+\begin{equation}\label{eq:plus}
+ \ip{r^l(s)}{w^r(-s)}-\ip{r^r(-s)}{w^l(s)}+o(h^2)
+                   =h^2\om(L,R)+o(h^2)
+\end{equation}
+by \eqref{eq:tails}. Here the superscripts on \(r^l,r^r\) indicate the two negative adjoint deviations.
+
+For the lower bound let \(Z\) be the exact trajectory in deviations on this residence. Use the \emph{linear} tails
+\[
+  Z_l(t)=\ee^{-\lambda t}L_{D_1},\quad t\ge0,\qquad
+  Z_r(t)=\ee^{\lambda(t-D_1)}R_{D_1},\quad t\le D_1 ,
+\]
+with the actual coefficients in \eqref{eq:middle}. Their input deviations are \(v_l=B^*r_l\), \(v_r=B^*r_r\), where \(Z_i=(w_i,r_i)\) for \(i=l,r\). Make two separate competitors.
+\begin{itemize}
+ \item On the preceding piece use the actual input up to \(s\), subtracting \(v_r\) on \([s/2,s]\). Continue from \(s\) to infinity with input \(u_a+v_l\).
+ \item On the following piece start in the infinite past with input \(u_a+v_r\) up to \(s\). Then use the actual input, subtracting \(v_l\) on \([s,3s/2]\).
+\end{itemize}
+Use \(-w_r\), \(-w_l\) for the proposed changes on the two original half-windows and use \(w_l,w_r\) as deviations on the two new tails. The residuals on the half-windows are bounded by \(K(\snorm Z+\snorm{Z_i})\snorm{Z_i}\) in sup norm, and by \(K(\snorm Z+\snorm{Z_i})\norm{Z_i}\) in \(H\), for the subtracted \(Z_i\). By \eqref{eq:sharp} their norms are \(O(h^{3/2})\) in space-time sup and time \(L^2(H)\). On an appended linear tail the residual has both norms \(O(h^2)\). The mismatches at \(s\) are \(O(\ee^{-bs})=o(h)\) in \(H\) by \eqref{eq:middle}, and \(O(h)\) in sup norm by \eqref{eq:sharp}. The spectral vectors are bounded in space by elliptic regularity. Thus \eqref{eq:propagate} gives errors \(o(h)\) in both \(H\)-based norms and \(O(h)\) in space-time sup norm. Quadratic integrals again have errors \(o(h^2)\), and this estimate includes the cost on the entire appended tails.
+
+Write \(I_l=\int_s^\infty q_a(w_l,v_l)\,\de t\), \(I_r=\int_{-\infty}^s q_a(w_r,v_r)\,\de t\). For linear solutions the derivative of \(\ip{r_i}{w_i}\) is \(2q_a(w_i,v_i)\). Suppressing time \(s\) in the endpoint pairings,
+\[
+                2I_l=-\ip{r_l}{w_l},\qquad 2I_r=\ip{r_r}{w_r}.
+\]
+In \eqref{eq:change}, the preceding piece gives \(-\ip{r_1}{w_r}+I_r\) on the original interval and \(I_l\) on the appended tail, up to \(o(h^2)\). The following piece gives \(\ip{r_1}{w_l}+I_l\) and \(I_r\), respectively. The change of the sum of their costs, separated minus original, is therefore
+\begin{align}
+ \ip{r_1}{w_l-w_r}+2I_l+2I_r+o(h^2)
+   &=-\om(Z_l(s),Z_r(s))+o(h^2)\nonumber\\
+   &=-h^2\om(L,R)+o(h^2).\label{eq:minus}
+\end{align}
+The first equality uses \(r_1=r_l+r_r+o_H(h)\) from \eqref{eq:middle}. In particular the opposite signs in \eqref{eq:plus} and \eqref{eq:minus} follow from two costs for each linear tail on separation, one on an original portion and one on an extension.
+
+\subsection{Several cuts and the sign of the interaction}
+
+Perform the modifications at all ordinary residences, on disjoint windows. Put \(h_j=\ee^{-\lambda_{a_j}L_j/2}\) there and let \(h_*=\max_j h_j\) over these residences. With a bounded number of cuts, the sum of residual and mismatch errors in \eqref{eq:propagate} is \(o(h_*)\) in the \(H\)-based estimates and the sup error is \(O(h_*)\). Each quadratic replacement consequently costs \(o(h_*^2)\). In the boundary terms only the adjoint deviations, of size \(O(h_j)\), multiply the remaining errors. All these terms are \(o(\sum h_j^2)\) in total, without a factor of \(T\). This argument uses the time \(L^2\) estimate in \eqref{eq:propagate} even for a small error propagated into a very long gap.
+
+For a join, the reference costs telescope to \(W(x)\) by \eqref{eq:telescope}. We add \eqref{eq:plus} at every cut. For a separation the first piece has excess at least \(d(x,a_1)\), each complete intermediate piece has excess at least \(d(a_i,a_{i+1})\), and the final piece has excess at least \(W(a_k)\). Indeed take increasingly long finite truncations, using \eqref{eq:lsc} on approaches and transitions and \eqref{eq:expansion} on exits. The extended pieces have convergent excess integrals by \eqref{eq:rot}, stability and their decaying inputs. The sum of the lower bounds is \(W(x)\). Subtracting \eqref{eq:minus} now gives \eqref{eq:lower} when all residences are ordinary.
+
+For the sign, suppose the itinerary has a crossing. Join only the two profiles adjacent to a given residence. At least one outer end is infinite. When both outer ends are infinite with limits \(b,c\), the new excess is at least \(d(b,c)=W(b)-W(c)\). With initial point \(x\) and right limit \(c\) the bound is \(d(x,c)=W(x)-W(c)\). With left limit \(b\) and a free end the bound is \(W(b)\). In each case the bound is the sum of the two original excesses. This follows from tightness and the same truncation argument. Applying \eqref{eq:plus} at arbitrarily large separation gives \(\om(L,R)\ge0\). Nonzero vectors in the two simple opposite eigenspaces have nonzero pairing by \eqref{eq:sym}. Thus the coefficient is positive. The same comparison will apply to the replacement join for a fast first entry.

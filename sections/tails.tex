@@ -1,0 +1,140 @@
+\section{The selection thresholds and the time of passage}\label{sec:tails}
+
+The scalar coordinate \(\sigma\) in \eqref{eq:sigma} determines both the first well and whether the entry has a slow tail. We now verify the reflection condition, locate the two thresholds along changes of spatial mean and deduce the results for exact finite-horizon minimizers.
+
+\subsection{The first coefficient and its reflection}
+
+By \eqref{eq:chosen}, the unique ray approaches \(a\) if and only if \(\sigma(x)\le q_a\). It is fast exactly when \(\sigma(x)\in\{q_a,0\}\). Indeed the graph motion is then constant and \eqref{eq:track} is faster than the slow rate. Otherwise its distance in \(q\) from its limiting well is bounded below by a positive multiple of \(\ee^{-\gamma_0 t}\) by \eqref{eq:slowdiff}. It cannot be canceled by the error in \eqref{eq:track}, and \eqref{eq:ufast} excludes a vanishing coefficient. Projection on \(\chi_*\) therefore identifies the sign of the incoming coefficient as negative below \(q_a\) and between \(q_a\) and zero, positive above zero.
+
+For a fast entry the strip and uniqueness requirements of Assumption~\ref{ass:tails} follow from Sections~\ref{sec:modes} and \ref{sec:center}. We prove
+\begin{equation}\label{eq:opposite}
+       S_\ell(E_+)=s_\ell E_-,\qquad s_\ell\longrightarrow-1
+                  \quad\text{uniformly as }(\eps,\beta)\to(0,0)
+\end{equation}
+for fast entries from the prescribed ball. This gives a strictly positive correction at either fast threshold by \eqref{eq:sig}.
+
+Take the field in \eqref{eq:reflect} for \(R=E_+\), and divide by \(\sup_{t\ge0}\ee^{-\lambda t}\norm{J(t)}\). Denote the normalized field again by \(J\). Uniformly for \(t\ge1\),
+\[
+      J(t)=c_+\ee^{\lambda t}E_++c_-\ee^{-\lambda t}E_-+O_{\Hi}(\ee^{-bt/2}).
+\]
+Indeed use the proof of \eqref{eq:jacexp} with initial line \(b/2\), final line \(-b/2\), and the bound \eqref{eq:ufast}. The source after cutoff is \(O_{\Hi}(\ee^{-(b-\lambda)t})\). The two line bounds are uniform although the angle between the eigenvectors tends to zero. The coefficients are separately bounded by first multiplying by \(\ee^{-\lambda t}\) and sending \(t\) to infinity, and then using the formula at \(t=1\).
+
+All fixed-window limits of these fields vanish by the proof of \eqref{eq:initiallip}. Indeed the initial state component is zero and normalization gives a bounded limiting field on the whole future since \(\lambda\to0\), so \eqref{eq:limitlin} and Lemma~\ref{lem:halfline} apply directly. Extract limiting coefficients. Since \(E_\pm\to E_0\), their limiting sum times \(E_0\) has norm at most \(K\ee^{-bt/2}\) at every fixed \(t\ge1\), hence the sum is zero. They cannot both vanish, since the expansion would then bound the weighted norms by less than \(1/2\) off a common compact interval for large indices, and compact convergence gives the same inside. This proves \eqref{eq:opposite} by taking the ratio. No uniform lower bound on the angle of the two eigenlines was used.
+
+\subsection{Strict change under a positive shift}
+
+We will show that for a fixed \(C_0\ge1\) and \(1\le v\le C_0\) almost everywhere there is \(c>0\) such that
+\begin{equation}\label{eq:increase}
+        \sigma(x+h_1 v)-\sigma(x)\ge c h_1\qquad (h_1>0)
+\end{equation}
+whenever both data lie in the enlarged ball, after reducing the parameter range. This gives a common transverse direction to the two level sets.
+
+First, every bounded solution of \eqref{eq:limitlin} with \(w(0)\ge0\) has \(w,r_1\ge0\). For this claim let \(\cT\) be the full-line forward response for \(L_0\) and put \(\mathsf P=\cT^*\Lambda_*N\cT\). This positive-kernel operator is self-adjoint on time \(L^2\), with \(I-\mathsf P\ge0\) by \eqref{eq:loss}. Its operator kernel \(\mathsf P(t,s)\) has norm at most \(K\ee^{-c|t-s|}\) by integrating the two stable heat bounds. Thus it acts also on bounded paths. For \(V=(B^*r_1)_-\) on positive times, extended by zero into the past, forward comparison gives \(w_-\le\cT V\) on the future. Backward comparison gives \(0\le V\le\mathsf P V\) on the whole line.
+
+Here \(V\) need only be bounded in time, and the norm bound need not be strict. Choose \(0\le\chi_l\le1\) equal to one up to \(l\), zero after \(2l\), Lipschitz with constant \(K/l\). By the inequality and symmetry,
+\begin{align}
+ 0\le\ip{(I-\mathsf P)\chi_l V}{\chi_l V}_{L^2}
+ &\le \tfrac12\iint_{\R^2}(\chi_l(t)-\chi_l(s))^2
+              \ip{V(t)}{\mathsf P(t,s)V(s)}\,\de t\,\de s
+ \le K/l .\label{eq:cutpos}
+\end{align}
+The last bound uses that at least one time lies in \([0,2l]\) and that \(|t-s|^2\ee^{-c|t-s|}\) is integrable in the lag. Pair \(\chi_l V\) with a nonnegative nonzero input supported in \([-1,0]\), using the \(I-\mathsf P\) form. By Cauchy--Schwarz and \eqref{eq:cutpos} the result tends to zero. But by disjoint supports and dominated convergence the limit is minus the pairing of that input with \(\mathsf P V\). This is strictly negative if \(V\ne0\), by strict positivity of both heat kernels through the nonzero multiplier \(N\). Thus \(V=0\), and both assertions follow from the heat formulas.
+
+If \eqref{eq:increase} fails along parameters tending to zero, take a sequence for which the ratio on the left divided by \(h_1\) tends to a nonpositive number. Boundedness of these ratios follows from Lipschitz continuity. Divide the differences of the two rays by \(h_1\). By \eqref{eq:growth} and \eqref{eq:initiallip}, after extraction we obtain a bounded solution of \eqref{eq:limitlin} with \(w(0)=v_\infty\ge1\), a weak limit in \(H\). For positive times use compactness of the heat image of the initial data. The source integrals over a short initial part are uniformly small in \(H\), which gives the limiting mild formulas. By the preceding positivity argument \(w(t)>0\) inside for every \(t>0\).
+
+If the limiting ratio is negative, \eqref{eq:slowdiff} and \eqref{eq:track} give \(\ip{\chi_*}{w(S_0+t)}\le-c\ee^{-\gamma_0 t}+K\ee^{-bt/3}\) for each fixed \(t>0\). For large \(t\) this contradicts positivity. If the ratio is zero, \eqref{eq:track}, \eqref{eq:slowdiff} and Lipschitz continuity of the selected graph give \(\norm{(w,r_1)(S_0+t)}\le K\ee^{-bt/3}\). The two limiting base states in the secant of \(h'\) tend uniformly to zero. This follows from the whole-line compactness argument preceding \eqref{eq:ufast}, also at the reference parameters. Hence \(K(t,\cdot)\ge(1-\eta)\Lambda_*N\) eventually for any \(\eta>0\). Use \eqref{eq:poslin} with \(\Lambda'=\Lambda_*\) and \(\mu_\eta<b/3\). The pair is a nonnegative supersolution there, and \(w\) at the initial cut dominates a positive heat image. The comparison following \eqref{eq:positivegap} contradicts the exponential upper bound. This proves \eqref{eq:increase}.
+\subsection{The two graphs and the exact minimizer}
+
+For a bounded function \(x\), write \(x=\xi+s\ind\), where \(s\) is its spatial mean, \(\ind\) is the constant function one and \(\xi\) has mean zero. The following result specifies the alternatives in Theorem~\ref{th:application}. In the switching case fix the phase of the crossing by \(q=q_a/2\), using \(q=\ip{\chi_*}y\). In a finite optimum take \(s_T\) to be a time hitting this level in the transition between the two long residences.
+
+Tracking begins at time \(S_0\) on the ray. By \eqref{eq:sigma} and \eqref{eq:rescaled}, the corresponding point on the solid branch of Figure~\ref{fig:curves} has \(X_1=\sigma(x)/|q_a|\). Fix a mean-zero \(\xi\) with \(\snorm\xi\le2K_0\). By \eqref{eq:increase}, \(\sigma(\xi+s\ind)\) increases strictly with \(s\) in the enlarged ball. Write \(\tau_a(\xi)\) and \(\tau_0(\xi)\) for the means at which \(\sigma\) takes the values \(q_a\) and zero, respectively.
+
+Figure~\ref{fig:thresholds} gives the exponent \(\alpha_1\) of the first residence in each case. When the minimizer switches, the exponent in the value correction depends on both residences and equals \((\alpha_1^{-1}+\lambda_0^{-1})^{-1}\) by Theorem~\ref{th:selection}.
+
+Within the prescribed ball switching occurs up to and including the disk. At \(\sigma=q_a\) the tracked motion stays at \(a\), whereas the finite-horizon minimizer later leaves a neighborhood of \(a\) for zero. The square marks fast entry at zero.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.78cm,y=1cm,font=\small]
+  \draw[inkblue,line width=1.1pt] (-2.46,0)--(-1,0);
+  \draw[black!75,line width=.75pt] (-1,0)--(2.46,0);
+  \fill[inkblue] (-1,0) circle[radius=2.9pt];
+  \fill[ochre] (1,0) ++(-2.6pt,-2.6pt) rectangle ++(5.2pt,5.2pt);
+  \foreach \pos/\level/\shift/\rate in {
+    -2/{\sigma<q_a}/{s<\tau_a}/{\lambda_a},
+    -1/{\sigma=q_a}/{s=\tau_a}/{2\lambda_a},
+     0/{q_a<\sigma<0}/{\tau_a<s<\tau_0}/{\lambda_0},
+     1/{\sigma=0}/{s=\tau_0}/{2\lambda_0},
+     2/{\sigma>0}/{s>\tau_0}/{\lambda_0}}
+  {
+    \node at (\pos,.41) {\(\level\)};
+    \node at (\pos,-.41) {\(\shift\)};
+    \node at (\pos,-.90) {\(\alpha_1=\rate\)};
+  }
+\end{tikzpicture}
+\caption{The five cases of Corollary~\ref{cor:application} in order of increasing mean (schematic).}\label{fig:thresholds}
+\end{figure}
+
+\begin{cor}\label{cor:application}
+In Theorem~\ref{th:application} one may choose the parameter ranges so that for each fixed \(\snorm x\le K_0\) the exact minimizer is unique for all sufficiently large \(T\). We have
+\begin{equation}\label{eq:tie}
+       d(x,a)+W(a)=d(x,0)+W(0)
+                \quad\Longleftrightarrow\quad
+                       \text{compulsory switching from \(a\) to zero}.
+\end{equation}
+Otherwise the left score is strictly larger. There are two graphs \(\tau_a(\xi)<\tau_0(\xi)\) for mean-zero \(\snorm\xi\le2K_0\), Lipschitz in \(H\), with common Lipschitz bound and \(c\eps\le\tau_0-\tau_a\le K\eps\). Put
+\[
+         \theta_{\iota}=\frac{\lambda_0}{\lambda_0+\iota\lambda_a},\qquad
+         \nu_{\iota}=\iota\lambda_a\theta_{\iota},\qquad F_T=V_T(x)-mT-W(x).
+\]
+For \(x\) in the prescribed ball the alternatives are as follows. Each \(C_x\) in the last column is strictly positive.
+\[
+\begin{array}{@{}lll@{}}
+ \toprule
+ \text{Mean at fixed }\xi&\text{Long-horizon minimizer}&
+                      \text{Equivalent of }F_T\\
+ \midrule
+ s<\tau_a       & a\to0,\quad s_T=\theta_1T+O(1)& C_x\ee^{-\nu_1 T}\\
+ s=\tau_a       & a\to0,\quad s_T=\theta_2T+O(1)& C_x\ee^{-\nu_2 T}\\
+ \tau_a<s<\tau_0& \text{one residence at zero}& C_x\ee^{-\lambda_0 T}\\
+ s=\tau_0       & \text{one residence at zero}& C_x\ee^{-2\lambda_0 T}\\
+ s>\tau_0       & \text{one residence at zero}&-C_x\ee^{-\lambda_0 T}\\
+ \bottomrule
+\end{array}
+\]
+More precisely, with the coefficients \(c_j\) of \eqref{eq:alpha} in the specified phase, for a switch with index \(\iota=1,2\),
+\begin{equation}\label{eq:timefull}
+ \begin{gathered}
+ L_x=\iota\lambda_a c_1,\quad R_0=\lambda_0 c_2,\qquad
+ s_T=\theta_{\iota}T+\frac{\log(L_x/R_0)}{\iota\lambda_a+\lambda_0}+o(1),\\
+       C_x=L_x^{\theta_{\iota}}R_0^{1-\theta_{\iota}}/\nu_{\iota},\qquad
+       \inf\spec\cQ_T\sim
+          \frac{\iota\lambda_a+\lambda_0}{\int_\R\norm{\dot u_1}^2\,\de t}
+                          \,\nu_{\iota} C_x\ee^{-\nu_{\iota} T}.
+ \end{gathered}
+\end{equation}
+For a single residence \(C_x=|c_1|\) and the second variation stays uniformly positive for large \(T\). In the table and \eqref{eq:timefull}, \(x,\eps,\beta\) are fixed as \(T\to\infty\).
+\end{cor}
+
+\begin{proof}
+For fixed \(\xi\) take \(|s|\le2K_0+1\). The data are in the enlarged ball. At the lower endpoint \(x\le-1\), at the upper \(x\ge1\). With \(\snorm a<1/2\) compare the lower datum to \(a\) and the upper to zero by \eqref{eq:increase} with \(h_1=1/2\) and a common sufficiently large \(C_0\) depending on \(K_0\). Since \(\sigma(a)=q_a,\ \sigma(0)=0\), both levels are strictly between the endpoint values. Define the graphs by
+\[
+     \sigma(\xi+\tau_a(\xi)\ind)=q_a,\qquad
+     \sigma(\xi+\tau_0(\xi)\ind)=0 .
+\]
+They exist and are unique by continuity and \eqref{eq:increase} with \(v=\ind\). The Lipschitz bound in \(H\) and strict lower bound on changes in \(s\) give the Lipschitz estimates for the two graphs by comparing at equal shifts. They give the two-sided gap estimate since \(|q_a|\) is comparable to \(\eps\) by \eqref{eq:tune} and \eqref{eq:center}.
+
+Every itinerary starts with the unique ray. Its limiting well is \(a\) exactly at or below the first graph by \eqref{eq:chosen}. The only exit comes from zero by Proposition~\ref{prop:exit}. The only possible crossing is \(a\to0\), and its profile is unique up to translation. Thus there is just one itinerary, and Theorem~\ref{th:profiles} applies to every sequence of exact minimizers. If the ray tends to \(a\), calibration gives equality of the scores by \eqref{eq:direction}. Conversely at a score tie one can approach \(a\) with excess tending to \(W(x)-W(a)\), replay its steady input for diverging times, then append optimal free suffixes of diverging duration. By \eqref{eq:replay} and \eqref{eq:expansion} the total errors tend to zero. There are interior times tending in state to \(a\), so the unique itinerary must use \(a\) by Theorem~\ref{th:profiles}. This proves \eqref{eq:tie}. Also \eqref{eq:attain} is equivalent to the ray tending to zero. Indeed the prefix defect of a path in \eqref{eq:attain} tends to zero by \eqref{eq:direction}, so all prefixes are calibrated. The converse follows from the same identity.
+
+The strict frequency tests, simple pairs and all profile conditions of Theorems~\ref{th:selection} and \ref{th:curvature} have now been proved. For the fast case use \eqref{eq:opposite}. For an ordinary singleton use the sign of its incoming coefficient, \eqref{eq:sig} and positivity of the exit coefficient. The two theorems give eventual uniqueness and all entries of the table. For two residences the exponents are \(\iota\lambda_a,\lambda_0\). Substitution into \eqref{eq:offset}, \eqref{eq:win} and \eqref{eq:eig} gives \eqref{eq:timefull}, since the matrix in \eqref{eq:matrix} then has size one.
+
+To justify the phase in the full limit, extract any sequence and translate its crossing limit to the specified level. The limiting \(q\) is strictly increasing there, so the finite trajectories hit this level nearby. All hits within the bounded crossing window differ by \(o(1)\), since every limit of such hits gives that same phase. Equivalently one may choose a hit closest to \(\theta_{\iota} T\), which by \eqref{eq:offset} lies a bounded distance from the crossing on every extraction. The estimates \eqref{eq:tube} on the two successive intervals, or the one interval in the other cases, follow from Corollary~\ref{cor:single}. Their constants may be chosen for all long horizons at this fixed datum. Indeed after removal of fixed strips from the ends of the indicated intervals the states must be in the small tubes of Lemma~\ref{lem:tube}. Failure for arbitrarily large strips would contradict the gap convergence on an extraction with these phases. Short horizons in the single-residence case are covered by the common bounds.
+
+For the first two rows Corollary~\ref{cor:budget} also gives the full range of fractions with approximate inputs. At error rate \(0\le\gamma<\nu_{\iota}\), the first fraction can be any point of
+\[
+                  [\,\gamma/(\iota\lambda_a),\,1-\gamma/\lambda_0\,].
+\]
+At \(\gamma\ge\nu_{\iota}\) only \(\theta_{\iota}\) is possible. These fractions refer to origins in Theorem~\ref{th:profiles}, so no phase regularity of the approximate input is needed. The itinerary is unique. Corollary~\ref{cor:norm} thus gives \eqref{eq:robust} at rate \(\nu_{\iota}\), with the full limit \eqref{eq:robustcost} at finite rescaled budget.
+
+The initial states \(a\) and zero have constant rays. They lie on their respective graphs and \(\theta_2\to1/3,\ \theta_1\to1/2\) by \eqref{eq:rates}. This proves Corollary~\ref{cor:application} and Theorem~\ref{th:application}.
+\end{proof}

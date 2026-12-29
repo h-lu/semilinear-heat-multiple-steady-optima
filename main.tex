@@ -1,0 +1,100 @@
+% All artwork is native TikZ. Omit the path-dependent trailer identifier.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem,booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{inkblue}{RGB}{23,76,130}
+\definecolor{ochre}{RGB}{167,70,12}
+\usepackage[unicode,colorlinks,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Global selection and switching times for semilinear heat control with several steady optima},
+ pdfauthor={Haibo Lu},pdfsubject={Long-horizon optimal control and the turnpike problem},
+ pdfkeywords={semilinear heat equation, global minimizers, turnpike, transition cost}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist[enumerate,1]{label=\textup{(\roman*)},ref=\textup{(\roman*)}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cplx}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Hy}{\mathcal H}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Dom}{\mathcal D}
+\newcommand{\Dobs}{C^*C}
+\newcommand{\Dact}{BB^*}
+\newcommand{\Hi}{\mathbb H}
+\newcommand{\V}{H^1_0(\Omega)}
+\newcommand{\Op}{H^2(\Omega)\cap H^1_0(\Omega)}
+\newcommand{\de}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\snorm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\FF}{\mathfrak F}
+\newcommand{\om}{\mathfrak s}
+\newcommand{\al}{\alpha}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lam}{\lambda}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cQ}{\mathcal Q}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\title{Global selection and switching times for semilinear heat control with several steady optima}
+\author{Haibo Lu\\ \normalsize Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\input{sections/intro}
+\input{sections/value}
+\input{sections/transitions}
+\input{sections/profiles}
+\input{sections/frequency}
+\input{sections/converse}
+\input{sections/dissipation}
+\input{sections/selection}
+\input{sections/interaction}
+\input{sections/reflection}
+\input{sections/tolerance}
+\input{sections/curvature}
+\input{sections/wells}
+\input{sections/modes}
+\input{sections/exit}
+\input{sections/center}
+\input{sections/tails}
+\input{sections/failure}
+\input{sections/discussion}
+\input{sections/references}
+\end{document}

@@ -1,0 +1,68 @@
+{
+  "boundary_signals": {
+    "cosine_cube_mean": "3/4",
+    "eleventh": 103950,
+    "fifth": 20,
+    "identity": "110 A5 - b_1^3/945 is a total derivative"
+  },
+  "energy_figure": {
+    "chosen_branch": "X_2 = -X_1 |X_1+1|",
+    "polynomial_identities_checked_on_arcs": 6,
+    "sign_of_horizontal_motion": "sign(X_2)",
+    "source": "sections/center.tex"
+  },
+  "join_and_reverse_join": {
+    "ordinary_signs": [
+      1,
+      -1
+    ],
+    "penalty_power": 8,
+    "penalty_residual_orders": [
+      "3/2",
+      "7/4"
+    ],
+    "reflected_signs": [
+      "1/2",
+      "-1/2"
+    ],
+    "strict_exponent_margins": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/16",
+      "1/8",
+      "1/4",
+      "1/2"
+    ]
+  },
+  "local": {
+    "symplectic_sign": "-2 lambda for unit state eigenvectors",
+    "well_curvature": "c3^2 eps^2/(2 c4)"
+  },
+  "norm_estimates": {
+    "high_amplitude_L1_source_order": "4",
+    "high_amplitude_L2_response_order": "11/5",
+    "period_control_Hessian": "1 - 2 tau"
+  },
+  "scalar_control": {
+    "constant": "lambda R^2",
+    "ordinary": "-2 lambda x R",
+    "transfer": "-lambda rho R^2"
+  },
+  "scope": "Finite exact identities only. Analytic PDE estimates are not tested.",
+  "symbolic_chain_lengths": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "symbolic_determinant_lengths": [
+    2,
+    3,
+    4,
+    5
+  ]
+}

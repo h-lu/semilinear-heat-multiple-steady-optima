@@ -1,0 +1,143 @@
+\section{Minimizing paths and their temporal limits}\label{sec:profiles}
+
+The transition tests describe possible visits at a prescribed error. To pass to exact minimizers we need a uniqueness property. A state reached along a history of positive duration with zero defect has a unique continuation of zero defect, even though the control reveals only a restriction of the adjoint.
+
+\subsection{A path with zero defect}
+
+We use the normalization of \(W\) fixed by Proposition~\ref{prop:value} on all time intervals, including those without a free endpoint.
+
+\begin{definition}\label{def:calibrated}
+A path is \emph{calibrated} if \(\mathcal R_{s,t}=0\) on every compact subinterval of its domain. A ray is a calibrated path on \([0,\infty)\). A complete path is defined on \(\R\). Boundedness of a path means boundedness of its state in \(H\).
+\end{definition}
+
+By concatenating unit arcs attaining \eqref{eq:dpp} we obtain a ray from every \(x\in H\). Additivity and nonnegativity of the defect justify the assertion on all subintervals and also allow forward extension of any calibrated segment.
+
+\begin{lemma}\label{lem:rays}
+Rays from a bounded \(H\)-ball have common bounds for the state in \(H\) and for the input in space-time sup norm. The state is bounded in sup norm from time one, or from zero on a bounded initial \(L^\infty\)-ball. On rays and on exact minimizers the equations
+\begin{equation}\label{eq:adj}
+ -p_t-\Delta p+f'(y)p=\beta C^*(Cy-z),\qquad
+ p|_{\partial\Omega}=0,\qquad u=-B^*p
+\end{equation}
+hold, with boundedness in the future on rays and \(p(T)=0\) on exact minimizers. For \(x\in H\) the adjoint and control equations are understood away from time zero in both problems.
+\end{lemma}
+
+\begin{proof}
+First, \(W(x)\ge-K(1+\norm x)\). Indeed for an optimum of length \(T\ge s\ge1\), \eqref{eq:delete} on \([0,s]\), with the remaining charge estimated by \eqref{eq:local} on unit pieces, gives
+\[
+ \int_0^s(\norm u^2+\norm y^2)\,\de t\le K(1+s+\norm x^2).
+\]
+We used \eqref{eq:statebound} for the state integral. At some cut in this interval the squared norm is at most \(K(1+\norm x^2/s)\). Use nonnegativity of the original prefix cost and Lemma~\ref{lem:time} at the cut to get \(g_T(x)\ge-K(1+s+\norm x^2/s)\). Take \(s=1+\norm x\) and \(T\to\infty\).
+
+A calibrated prefix ending at \(t\) has excess \(W(x)-W(y(t))\), hence error at most \(K(1+\norm x^2+\norm{y(t)})\). Equation \eqref{eq:local} bounds \(\norm{y(t)}^2\) by a constant times this last expression. Absorption gives the asserted \(H\)-bound and uniform local input energies.
+
+On a ray, perturb the input on a bounded time interval and keep the same input thereafter. Comparing defects up to a late time yields a cost increase bounded below by \(W(y(t))-W(\widetilde y(t))\), tending to zero by contraction. The cost difference converges absolutely on the tail. We can therefore repeat the two-sign argument of Lemma~\ref{lem:bounds} with the upper limit \(\infty\), first on compactly supported input variations. This gives the same sup bounds.
+
+For the adjoint on a ray, integrate backwards with zero terminal data at successively later times. Comparison, \eqref{eq:smooth} and contraction of the homogeneous equation give a unique bounded limit on every interval away from zero. For bounded initial data the potential is bounded also up to time zero. To obtain the control equation take a bounded variation \(v\) of compact time support in the bounded-state region. The state change \(w\) for increment \(h v\) satisfies \(\int\norm w^2\le K h^2\int\norm v^2\) by \eqref{eq:comparison}. Pair the difference equation with \(p\). The reaction remainder has integral against \(p\) of order \(h^2\) by Taylor's formula, and the final pairing vanishes at a free end or in the limit along a ray. The cost change is \(h\int\ip{u+B^*p}v+O(h^2)\). Both signs give \eqref{eq:adj}. The same calculation for steady inputs, using the elliptic equation, gives \(u_a=-B^*p_a\) in \eqref{eq:test}.
+\end{proof}
+
+On time windows with bounded data, \eqref{eq:heat} and \eqref{eq:adj} give compactness also in space. To see this, write each heat formula in its own time direction, with all lower order terms on the right. At a distance at least \(\sigma>0\) from the starting end of that equation, split the formula at a lag \(0<\tau<\sigma\). The recent integral is \(O(\tau)\) in sup norm. The earlier term lies in a relatively compact family in \(C_0(\overline\Omega)\) by positive-time smoothing. Here \(C_0\) denotes continuous functions vanishing on the boundary. Strong continuity of the semigroup on this compact closure gives a common time modulus. The same argument applies at an end with zero data. At the initial time the state may only be bounded measurable. For fixed \(x\), uniform convergence of inputs there implies uniform convergence of the states by \eqref{eq:comparison}. In particular the optimal control has the continuous representative in Theorem~\ref{th:uniform}. For translated windows we use either fixed end data or a positive margin in the appropriate time direction.
+
+\subsection{Recovery of the full adjoint}
+
+We give the two uniqueness arguments needed below. The first is an internal observation argument for a homogeneous heat equation. We include a weight adapted to the concentric balls. For general background on this method and on logarithmic convexity see \cite{Yamamoto,AN}.
+
+\begin{lemma}\label{lem:unique}
+Suppose \(v\) is a continuous \(H\)-valued mild solution of \(v_t-\Delta v+qv=0\) with zero Dirichlet data on an open time interval, \(q\) bounded, and \(v\) vanishes on \(\omega\) there. Then \(v=0\). The same holds backwards in time. Also, two space-time bounded state-adjoint pairs solving \eqref{eq:heat}, \eqref{eq:adj} and agreeing at one time agree throughout their common interval of boundedness.
+\end{lemma}
+
+\begin{proof}
+For the first assertion write \(\varrho=|\xi|\) for the spatial radius. On \(r/2<\varrho<R\) take
+\(\varphi=\varrho^{-1}-K(t-t_0)^2\), where \(t_0\) lies in the interval. Let \(\chi\) be a compactly supported smooth time cutoff equal to one near \(t_0\). For \(w=\ee^{\tau\varphi}\chi v\) the conjugated heat operator is \(S_\tau+A_\tau\) with
+\[
+ S_\tau=-\Delta-\tau^2|\nabla\varphi|^2-\tau\varphi_t,\qquad
+ A_\tau=\partial_t+2\tau\nabla\varphi\cdot\nabla+\tau\Delta\varphi .
+\]
+Using space-time integrals, integration by parts gives
+\begin{align*}
+ 2\ip{S_\tau w}{A_\tau w}
+ &=4\tau\int D^2\varphi(\nabla w,\nabla w)
+   +4\tau^3\int D^2\varphi(\nabla\varphi,\nabla\varphi)w^2\\
+ &\quad+\tau\int(\varphi_{tt}-\Delta^2\varphi)w^2
+   -2\tau\int_{\partial}\partial_{\boldsymbol n}\varphi\,
+                                  |\partial_{\boldsymbol n}w|^2 .
+\end{align*}
+The boundary term is nonnegative because \(w\) vanishes near the inner boundary and \(\partial_{\boldsymbol n}\varphi<0\) on the outer one. For these integrations, the heat equation gives local \(H^1_t L^2\cap L^2_t H^2\) regularity by the estimates in Section~\ref{sec:value} for bounded linear potentials. Smooth time approximation followed by Dirichlet spectral truncation on the annulus gives the identity by convergence in these norms, including convergence of the normal traces. The sign is taken after passage to the limit.
+
+With \(h=3\varrho^{-3}\), add the inequality
+\[
+ \norm{S_\tau w}^2\ge 2\tau\ip{S_\tau w}{h w}-\tau^2\norm{h w}^2 .
+\]
+This adds \(2\tau h\) to the gradient coefficient and subtracts \(2\tau^3 h|\nabla\varphi|^2\) from the coefficient of \(w^2\), up to a loss \(K_1(\tau+\tau^2)\norm w^2\) for fixed \(K\). The radial Hessian eigenvalue is \(2\varrho^{-3}\) and the tangential ones are \(-\varrho^{-3}\). Thus the gradient coefficient is positive and the remaining cubic term is \(2\tau^3\varrho^{-3}|\nabla\varphi|^2\). Absorbing the bounded potential for large \(\tau\) yields
+\[
+ c\tau^3\int \ee^{2\tau\varphi}|\chi v|^2
+              \le K_2\int\ee^{2\tau\varphi}|\chi'v|^2 .
+\]
+Choose \(K\) so that \(\max_{\supp\chi'}\varphi\), maximized over space as well, is strictly below the spatial minimum at \(t_0\). The separation persists on a smaller central time interval. Let \(\tau\to\infty\) and vary \(t_0\). Time reversal gives the backward assertion.
+For the second assertion put \(Z=(\delta y,\delta p)\), \(\mathcal D_0=\operatorname{diag}(\Delta,-\Delta)\) on \(\Hi=H\times H\). Then \(Z'=\mathcal D_0 Z+F_0\) with \(\norm{F_0}\le K\norm Z\) on the common bounded range. On a component where \(\norm Z>0\), set \(N_0=\ip{\mathcal D_0 Z}Z/\norm Z^2\). Self-adjointness gives
+\[
+ N_0'=
+ \frac{2\norm{(\mathcal D_0-N_0)Z}^2+2\ip{(\mathcal D_0-N_0)Z}{F_0}}
+      {\norm Z^2}\ge-K^2/2,\qquad
+ |(\log\norm Z)'-N_0|\le K .
+\]
+The quadratic differentiation follows by spectral projection and local \(H^1_t\Hi\cap L^2_t D(\mathcal D_0)\) regularity. From any interior point with finite \(N_0\) the first inequality bounds \(N_0\) above to its left and below to its right on bounded intervals. The second precludes \(\norm Z\to0\) at either finite end of the component, including an endpoint of continuity. The proof also applies to linear systems with the same diagonal and bounded lower order terms.
+\end{proof}
+
+If two rays share a state and input history of positive duration, their adjoint difference on that history solves a homogeneous backward equation and vanishes on \(\omega\) by \eqref{eq:adj}. Lemma~\ref{lem:unique} first identifies the entire adjoint there, then both trajectories thereafter. Any ray from the endpoint of a calibrated history can be appended to the history. Consequently there is a unique ray from every state with such a past. In particular a constant steady ray, when \(\rho=m\), is the only ray starting at its well.
+
+\subsection{Interior limits of genuine minimizers}
+
+Let \(\K\) denote the states at time zero on bounded complete calibrated paths. State convergence below is in \(H\) unless a stronger norm is specified.
+
+\begin{theorem}\label{th:interior}
+The set \(\K\) is compact and equals
+\begin{equation}\label{eq:K}
+         \{v:\exists a,b\in\A,\quad D_W(a,v)+D_W(v,b)=0\}.
+\end{equation}
+It contains \(\A\). Through each \(v\in\K\) there is just one such complete path with its bounded adjoint. These triples form precisely the possible limits on compact time windows about interior times of exact global minimizers with \(\sup_j\snorm{x_j}<\infty\). Every such sequence has a subsequence converging uniformly in space and time on compact windows. The realizing initial ball in the converse may depend on the path.
+\end{theorem}
+
+\begin{proof}
+Take an exact sequence as stated. Compactness of the state and adjoint on translated windows gives a subsequence and a bounded complete limit. All its subarcs have zero defect by \eqref{eq:prefix} and additivity. The same argument on initial windows from a fixed bounded \(x\) gives a ray with its unique bounded adjoint. At a point with calibrated past, all exact minimizers therefore converge to that ray on every fixed initial window.
+
+All bounded complete calibrated paths have common bounds. For each such path its mean cost on long intervals tends to \(\rho\) uniformly in the location by \eqref{eq:defect}, since \(W\) is bounded on its state range. By \eqref{eq:en1} it has arbitrarily early points with \(H\)-norm bounded by a constant independent of the path. Indeed the average of the squared state norm is bounded by a constant times the average control energy plus an initial charge divided by the length. Apply Lemma~\ref{lem:rays} from those points. Window compactness gives compactness of \(\K\) even in \(C_0(\overline\Omega)\). A point in \(\K\) has a calibrated past, so all future rays agree. The future determines the adjoint by boundedness, and Lemma~\ref{lem:unique} then gives uniqueness also in the past.
+
+Conversely, given such a complete path, start the finite problem at its state at time \(-j\). For this fixed initial point all minimizers approach the translated ray on \([0,2j]\). Choose \(T_j\ge3j\) so large that the uniform error there in the triple is at most \(1/j\), and center at \(j\). This proves exact realization with varying bounded initial data.
+
+For a path through \(v\in\K\), choose sequences of times tending to \(-\infty\) and \(+\infty\), one-separated on each side, with states converging to \(a,b\), respectively. Intervals between successive times on the same side have excess tending to zero. Lemma~\ref{lem:close} gives \(a,b\in\A\). Applying \eqref{eq:lsc} on the two sides of zero proves the condition in \eqref{eq:K}. Conversely that condition gives \(v\in \mathcal Z_0(a)\). Realize it by Proposition~\ref{prop:Z} and extract a limit on compact windows by \eqref{eq:local}, with weak input convergence. Lower semicontinuity, \eqref{eq:prefix} and nonnegative defect give a bounded complete calibrated path. Taking \(a=b=v\in\A\) proves the inclusion.
+\end{proof}
+
+\subsection{Profiles at a fixed initial state}
+
+We now keep \(x\) fixed and bounded and suppose \(I(x)\) is finite. In particular \(\rho=m\). We record the paths that can occur next to a long residence. All asymptotic limits in the following definition concern the state.
+
+\begin{definition}\label{def:profiles}
+An \emph{entry} is a ray from \(x\) tending to an active well in \(I(x)\). A \emph{crossing} is a bounded nonconstant complete calibrated path tending at its two ends to active wells. An \emph{exit} is a bounded path on \((-\infty,0]\) tending to an active well in the past, such that every suffix \([t,0]\) minimizes the free-terminal problem from its state at \(t\). An \emph{itinerary} consists of an entry, zero or more crossings and an exit with matching successive limits. Denote the profiles by \(Z_0,\ldots,Z_k\) in this order, and the common well of \(Z_{j-1}\) and \(Z_j\) by \(a_j\) for \(1\le j\le k\). Each crossing has an arbitrary fixed time origin.
+\end{definition}
+
+Every crossing has distinct end wells ordered by \(\prec\). Indeed calibration and \eqref{eq:lsc} give tightness. If the limits coincided, closing increasingly long central pieces would make each phase critical by Lemma~\ref{lem:close}. Each would be active by tightness from the starting well. A continuous path in the finite set would be constant. In particular \(k\le |I(x)|\). The excesses of the entry, crossings and exit are respectively
+\begin{equation}\label{eq:telescope}
+           W(x)-W(a_1),\quad W(a_j)-W(a_{j+1}),\quad W(a_k).
+\end{equation}
+These are limits over the infinite ends, by calibration and by \eqref{eq:expansion} on the suffixes of the exit. All profiles carry adjoints, bounded in the future for entries and crossings and with terminal value zero for exits. For exits use Lemma~\ref{lem:bounds} from arbitrarily early bounded initial states. At an infinite end, convergence of the state implies convergence of the full triple in sup norm to the steady triple. Translate to that end and use compactness and uniqueness of the bounded adjoint on the entire limiting constant state.
+
+For Theorem~\ref{th:profiles} we assume that the active set \(I(x)\) of the fixed bounded datum \(x\) is finite. The extraction applies to all controls with vanishing total error.
+\begin{theorem}\label{th:profiles}
+Every sequence from fixed bounded \(x\) with \(T\to\infty\) and \(\Delta_T\to0\) admits a subsequence, an itinerary and times
+\begin{equation}\label{eq:lengths}
+     0=t_0<t_1<\cdots<t_k=T,\qquad L_j=t_j-t_{j-1}\longrightarrow\infty ,
+\end{equation}
+with the following properties. On fixed windows at \(t_j\) the states converge in \(C(H)\) and the controls in time \(L^2(U)\) to profile \(Z_j\). In each gap, at times receding from its two ends the state approaches \(a_j\). For exact optimizers the convergence on windows and in the interiors of gaps holds for the full triple in spatial sup norm. Conversely any itinerary with any prescribed lengths as in \eqref{eq:lengths} can be realized in state and control with \(\Delta_T\to0\).
+\end{theorem}
+
+\begin{proof}
+First take initial and terminal limits. On any fixed window one can extract strong state and weak input limits by Section~\ref{sec:value}, including at the fixed initial datum. For initial or interior windows the limits are calibrated by \eqref{eq:prefix}. For terminal windows the suboptimality on a suffix is at most \(\Delta_T\), since we can replace that suffix. The finite value is continuous at the starting state, so the limit is optimal there. In all cases the costs converge by the defect or suffix equality, so convergence of the input norms gives strong convergence. Use a diagonal sequence of windows. For exact minimizers compactness of \eqref{eq:adj} gives the stronger convergence.
+
+Each infinite end of a limiting window path tends to one active well. For every fixed radius, the measure bound \eqref{eq:badtime} passes to the limit on arbitrarily long windows by first taking a smaller radius. A uniform time modulus then implies convergence in distance to \(I(x)\), and separation selects one well on that end.
+
+If some interior times stay a fixed positive distance from \(I(x)\), extract an entire profile at those centers. It is a crossing. Continue whenever such times can be chosen receding also from all previous centers. To see that this terminates, order any finite list of chosen centers chronologically after extraction. Choose cuts on both sides of each at slowly diverging offsets, close to its limiting wells and still ordered. The wells within each crossing are strictly ordered by \(\prec\). The wells between crossings are either equal or ordered by \(\prec\), by \eqref{eq:lsc} and \eqref{eq:prefix}. Thus at most \(|I(x)|-1\) centers can occur. On the final subsequence, times receding from adjacent centers in a gap approach the finite set. If different wells occurred in that gap, continuity would supply another center. Taking slowly diverging offsets from the two ends shows that both tails match the same well. This proves \eqref{eq:lengths}. For exact optimizers, translated triple limits in each such gap have constant state and the unique bounded adjoint, as for the profile tails.
+
+For the converse, cut each gap at its midpoint. Use the indicated translated profile inputs between successive cuts, starting at \(x\). The mismatches of the reference states at the cuts tend to zero. Contraction and \eqref{eq:replay} give the claimed convergence and an excess tending to the sum in \eqref{eq:telescope}, namely \(W(x)\). Apply Proposition~\ref{prop:value}.
+\end{proof}
+
+For later use, every ray from this \(x\) tends to a member of \(I(x)\). One can follow increasingly long prefixes and then use an increasingly long optimal suffix. By \eqref{eq:expansion} the errors tend to zero. The argument with \eqref{eq:badtime} just given applies to the ray. In particular, if no well admits both an entry and an exit, every sufficiently long exact minimizer must make an interior passage, in the sense of \eqref{eq:lengths}. The converse construction in Theorem~\ref{th:profiles} alone gives no preferred lengths.

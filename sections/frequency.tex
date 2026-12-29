@@ -1,0 +1,98 @@
+\section{From a frequency gap to exponential residence}\label{sec:frequency}
+
+Once an optimizer is known to be close to one well, the linearized equations there become relevant. An indefinite multiplier \(M_a\) can still give decay, since the allowed state variations depend on frequency.
+
+\subsection{Steady and periodic variations}
+
+In this section write \(A=A_a\), \(M=M_a\), \(Q=Q_a\) at a specified well. The operator \(A\ge\lambda_D I\) is self-adjoint. We use \(H^2(\Omega)\hookrightarrow L^\infty(\Omega)\) for \(n\le3\), in particular for \(p_a\). Since \(Q(\nu)-I\) is compact, is norm continuous in \(\nu\) and has norm at most \(\norm M/(\lambda_D^2+\nu^2)\), strict positivity on every nonzero vector at every frequency is equivalent to a common strict gap.
+
+\begin{lemma}\label{lem:harmonic}
+The steady Hessian on the input space is \(Q(0)\). If \(\rho=m\), then \(Q(\nu)\ge0\) for every real \(\nu\) at every well. In particular a negative direction of a single harmonic form implies \(\rho<m\).
+\end{lemma}
+
+\begin{proof}
+The elliptic implicit function theorem into \(\Op\) gives first and second state variations \(w=A^{-1}Bv\) and \(\xi=-A^{-1}(f''(a)w^2)\). Pair the latter equation with \(p_a\) to obtain the Hessian. At \(\nu>0\) use the periodic input \(u_a+\eta\Rea(\ee^{\ii\nu t}v)\), initially with \(v\) bounded and complex. The first state variation is \(w(t)=\Rea(\ee^{\ii\nu t}K_a(\nu)v)\). The second satisfies \(\xi_t+A\xi=-f''(a)w^2\) periodically. These differentiations follow in bounded periodic functions by inverting \(\partial_t+A\) by convolution from the infinite past. This inverse is bounded by heat comparison, and the nonlinear remainder in the state equation has zero derivative at zero. The implicit solution is the periodic response by uniqueness.
+
+The first cost derivative has mean zero. Pairing the second state equation with \(p_a\) over a period gives mean second derivative \(\tfrac12\ip{Q(\nu)v}v\). Density and conjugation give the test for all complex vectors and all frequencies. A strictly negative direction therefore yields a periodic input of mean less than \(m\).
+\end{proof}
+
+\subsection{An estimate on every subinterval}
+
+We will use the next estimate on full optimal trajectories, on their limiting profiles and on translated intervals. Its smallness condition involves only the state.
+
+\begin{lemma}\label{lem:tube}
+At a well with strict frequency test there exist \(h,\mu>0\) with the following property. On any interval \([l,r']\) of a solution of \eqref{eq:heat}, \eqref{eq:adj} with a common sup bound on the triple, if \(\snorm{y(t)-a}\le h\) throughout, then
+\begin{equation}\label{eq:tube}
+ \snorm{(y,u,p)(t)-(a,u_a,p_a)}
+       \le K(\ee^{-\mu(t-l)}+\ee^{-\mu(r'-t)}) .
+\end{equation}
+Constants are independent of the interval. If \(y(l)=a\), the first exponential may be omitted.
+\end{lemma}
+
+\begin{proof}
+Set \(w=y-a\), \(r_1=p_a-p\), \(v=u-u_a=B^*r_1\). With this sign convention,
+\begin{equation}\label{eq:dev}
+ w'=-Aw+Bv+F_1,\qquad r_1'=Ar_1+Mw+F_2,
+ \qquad
+ \norm{F_1}+\norm{F_2}\le Kh(\norm w+\norm{r_1}).
+\end{equation}
+Indeed \(F_1=-f(a+w)+f(a)+f'(a)w\) and
+\[
+ F_2=(f'(a+w)-f'(a))r_1
+       -(f'(a+w)-f'(a)-f''(a)w)p_a .
+\]
+For \(b<c\) in the interval put
+\[
+ E(t)=\norm{w(t)}^2+\norm{r_1(t)}^2,\quad
+ X=\int_b^c E,\qquad U_0=\int_b^c\norm v^2,\qquad D_0=E(b)+E(c).
+\]
+When \(w(b)=0\) take \(D_0=E(c)\). Forward convolution for \(w\) and backward convolution for \(r_1\) give
+\begin{equation}\label{eq:stable}
+                        X\le K(D_0+U_0).
+\end{equation}
+In fact the two time \(L^2\) norms are bounded successively by
+\(K(\norm{w(b)}+\sqrt{U_0}+h\sqrt X)\) and
+\(K(\norm{r_1(c)}+\norm w_{L^2_t H}+h\sqrt X)\). Choose \(h\) small.
+
+Extend \(v\) by zero to the line and let \(w_0(t)=\int_{-\infty}^t\ee^{-(t-s)A}Bv(s)\,\de s\).
+Plancherel and the strict test give
+\[
+ \gamma U_0\le U_0+\int_\R\ip{Mw_0}{w_0}\,\de t
+\]
+for some \(\gamma>0\). On \([b,c]\) the difference \(w-w_0\) has time \(L^2\) norm and final \(H\)-norm at most \(K(\sqrt{D_0}+h\sqrt X)\). The absolute value of the quadratic integral beyond \(c\) is at most \(K(D_0+h^2 X)\), since \(w_0(c)\) decays freely thereafter. This term must be retained for indefinite \(M\). Comparing the two quadratic integrals on \([b,c]\), for each \(\eta>0\) we obtain
+\[
+ \gamma U_0\le\int_b^c(\norm v^2+\ip{Mw}w)\,\de t
+                          +K_\eta D_0+(\eta+Kh)X .
+\]
+On the other hand, by \eqref{eq:dev},
+\[
+ \int_b^c(\norm v^2+\ip{Mw}w)\,\de t
+ =[\ip{r_1}w]_b^c-\int_b^c(\ip{r_1}{F_1}+\ip{F_2}w)\,\de t
+ \le D_0+KhX .
+\]
+Together with \eqref{eq:stable}, taking \(\eta\) and then \(h\) small gives
+\begin{equation}\label{eq:interval}
+                          \int_b^c E\le K_1 D_0 .
+\end{equation}
+
+For \(I(s)=\int_{l+s}^{r'-s}E\), \eqref{eq:interval} gives \(I\le-K_1 I'\). Also \(I(0)\) is bounded by the end norms. When \(w(l)=0\) use \(I(s)=\int_l^{r'-s}E\) and the one-sided form of \eqref{eq:interval}. In both cases \(I(s)\le K\ee^{-s/K_1}\). At a time with unit margins choose a point of small \(E\) by averaging in each adjacent unit interval. Propagate \(w\) forward and \(r_1\) backward to the given time, using \eqref{eq:dev} and Cauchy--Schwarz. This gives the claimed exponent, possibly reduced, for the pointwise \(H\)-norms. With one more unit of margin the heat formulas and \eqref{eq:smooth} upgrade these bounds to sup norms, using the pointwise \(H\)-bounds on the sources. In the one-sided case use \(w(l)=0\) for the first units. The remaining end strips are covered by the original bounds.
+\end{proof}
+\subsection{Application to the active wells}
+
+The cost of adding or removing even a long part of an optimal trajectory is exponentially small in excess if the cuts are deep in the same residence. We record the resulting estimate on the value.
+
+\begin{cor}\label{cor:single}
+Let \(x\) be fixed and bounded, \(I(x)\) finite, with strict frequency tests at all its members. The profiles of Definition~\ref{def:profiles} have exponential tails. For every extraction of exact minimizers as in Theorem~\ref{th:profiles}, \eqref{eq:tube} holds on each \([t_{j-1},t_j]\) at \(a_j\), with common constants for that sequence. Moreover
+\begin{equation}\label{eq:valrate}
+                       |V_T(x)-mT-W(x)|\le K\ee^{-\mu T}.
+\end{equation}
+If there are no tight transitions within \(I(x)\) between different wells, every global optimizer satisfies \eqref{eq:one} at some \(a\in I(x)\), with common constants. In particular a singleton selects the same well for all minimizers.
+\end{cor}
+
+\begin{proof}
+For each profile apply Lemma~\ref{lem:tube} on its tails, sending one endpoint to infinity. For the extracted sequence, the state stays in the tube on each gap except within fixed margins by Theorem~\ref{th:profiles}. Increase \(K\) to cover the margins. In the absence of tight transitions, \(\mathcal Z_0(x)=I(x)\). Proposition~\ref{prop:Z} and compactness give proximity of all optimal states to the union of arbitrarily small disjoint tubes, outside fixed end margins. This also holds in sup norm by compactness there. State continuity selects one tube throughout the middle. Lemma~\ref{lem:tube} and the uniform bounds give \eqref{eq:one}, including short horizons.
+
+For \eqref{eq:valrate} we need uniform constants before taking a subsequence. On \([1,T-1]\) the time outside fixed sup norm tubes about \(I(x)\) is bounded by \eqref{eq:badtime} and compactness in \(C_0(\overline\Omega)\). Choose disjoint outer balls of radius \(2h\) within the range of Lemma~\ref{lem:tube}, with closed inner balls of radius \(h\). Keep the closures of the time components in outer balls that meet an inner ball. Except possibly for the last component, each spends a fixed positive time outside the inner balls before reaching the outer radius, by the common time modulus. Thus at most \(N_0\) intervals suffice, with omitted length at most \(K_0'\), and \eqref{eq:tube} holds on each.
+
+Compare \(T'\ge T\) for large \(T\). In an optimizer of length \(T\) the midpoint of a longest retained interval is exponentially close in \(T\) to a well. Insert its steady input for \(T'-T\), then replay the suffix. Both excess errors are \(O(\ee^{-cT})\) by \eqref{eq:replay}. Conversely, in an optimizer of length \(T'\), reserve \(T/(4N_0)\) at each end of each retained interval, or the whole interval if shorter than the two margins together. The remaining middle portions have total length at least \(T'-K_0'-T/2\ge T'-T\). Delete at most one subinterval of each middle portion so as to remove exactly \(T'-T\). The two endpoints of each deletion are exponentially close in \(T\) to the same well. The removed excess is at least \(W(y_{\rm left})-W(y_{\rm right})\ge-K\ee^{-cT}\) by \eqref{eq:defect}. Replay the retained pieces continuously. The bounded number of mismatches costs \(O(\ee^{-cT})\) by contraction and \eqref{eq:replay}. Hence \(|g_{T'}(x)-g_T(x)|\le K\ee^{-cT}\). Let \(T'\to\infty\).
+\end{proof}
