@@ -4,6 +4,8 @@
 
 [Read the preprint (75 pages)](Turnpike.pdf) · [LaTeX source](main.tex) · [Source and reproduction archive](artifacts/Turnpike-source.zip) · [License](LICENSE.md)
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25776519) · [Hexagon preprint](https://hexagonmath.org/2612.11920v1)
+
 ## Problem and contributions
 
 Long-horizon optimal control often spends most of its duration near an optimal steady state (the turnpike phenomenon). But when several steady pairs have **exactly equal** running cost, which one is selected? Can an optimal trajectory spend macroscopic portions of its horizon at different optima even when it starts at one of them?
