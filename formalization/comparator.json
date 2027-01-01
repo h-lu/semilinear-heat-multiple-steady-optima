@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HeatSelection.theorem_1_1",
+    "HeatSelection.theorem_1_2",
+    "HeatSelection.theorem_1_3",
+    "HeatSelection.theorem_1_4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

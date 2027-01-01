@@ -1,0 +1,47 @@
+version: v0.4
+project:
+  name: Global selection and switching times for semilinear heat control with several steady optima
+  description: Complete Lean proofs of the four numbered principal theorems 1.1–1.4 in the frozen 75-page preprint.
+  authors: [Haibo Lu]
+  responsible_maintainers: [Haibo Lu]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.OC, math.AP]
+  msc2020: ['49K20', '35K58', '93C20']
+sources:
+  - title: Global selection and switching times for semilinear heat control with several steady optima
+    authors: [Haibo Lu]
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    location: https://github.com/h-lu/semilinear-heat-multiple-steady-optima/blob/79be55566faae59d772fb024c62332b99dce821c/Turnpike.pdf
+    note: Theorems 1.1–1.4, pages 2–5, original frozen edition.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.36.0 and locked Mathlib
+  notes: AI-assisted proof development and local verification. Hosted CI is tracked separately.
+review:
+  status: Local proof verification completed
+  notes: Independent statement review, exact frozen types, standard axioms, native kernel and Lean4Lean local replay. Hosted CI is pending.
+alignment:
+  statements:
+    - source: Theorem 1.1
+      lean: HeatSelection.theorem_1_1
+      module: Solution
+      status: proved
+    - source: Theorem 1.2
+      lean: HeatSelection.theorem_1_2
+      module: Solution
+      status: proved
+    - source: Theorem 1.3
+      lean: HeatSelection.theorem_1_3
+      module: Solution
+      status: proved
+    - source: Theorem 1.4
+      lean: HeatSelection.theorem_1_4
+      module: Solution
+      status: proved
